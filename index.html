@@ -240,8 +240,15 @@
 
                 <div class="visual-stage" id="cover-art">
                   <div class="visual-clouds" aria-hidden="true"></div>
-                  <div class="visual-wordmark" aria-hidden="true">
-                    <span>DRACOMANIA</span>
+                  <div class="visual-wordmark visual-banner" aria-hidden="true">
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/portada/dracomania-player-banner-960.webp?v=20260903a 960w, assets/portada/dracomania-player-banner-1440.webp?v=20260903a 1440w"
+                        sizes="(max-width: 900px) calc(100vw - 32px), 760px"
+                      />
+                      <img src="assets/portada/212.png" alt="" width="1920" height="1089" decoding="async" />
+                    </picture>
                   </div>
                   <div class="stage-glass"></div>
                   <div class="visual-rings" aria-hidden="true"></div>
