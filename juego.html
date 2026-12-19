@@ -252,6 +252,17 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--red)
 .fm-map.sel strong{color:#ffd9d9}
 .fm-map[disabled]{pointer-events:none}
 .fm-map[disabled]:not(.sel){opacity:.8}
+.fm-srvs{position:absolute;left:0;right:0;top:0;bottom:8cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;align-content:center;padding:0 1.5cqw}
+.fm-srv{display:flex;flex-direction:column;gap:.9cqw;align-items:center;padding:1.6cqw .8cqw;font:inherit;color:var(--bone2);background:linear-gradient(180deg,#1c0509,#0a0102);border:.35cqw solid #3a0a10;cursor:pointer;box-shadow:.5cqw .5cqw 0 #000;transition:transform .1s,border-color .1s}
+.fm-srv strong{font-weight:400;font-size:1.8cqw;color:#fff;text-shadow:.2cqw .2cqw 0 #000}
+.fm-srv em{font-style:normal;font-size:1.05cqw;color:var(--bone2)}
+.fm-srv .pips{display:grid;grid-template-columns:repeat(5,1fr);gap:.4cqw;width:80%}
+.fm-srv .pp{display:block;aspect-ratio:1;background:#1a0408;border:.15cqw solid #3a0a10}
+.fm-srv .pp.on{background:#d02020;border-color:#ff6a6a}
+.fm-srv.full .pp.on{background:#8a8a8a;border-color:#ccc}.fm-srv.full{opacity:.65}
+.fm-srv.here{border-color:#6fb3ff}
+.fm-srv.sel{border-color:#fff;background:linear-gradient(180deg,#42060f,#12020a);transform:translateY(-.8cqw) scale(1.03);box-shadow:.7cqw .7cqw 0 #000,0 0 3cqw rgba(255,20,40,.5)}
+.fm-srv-bar{gap:2cqw}.fm-srv-bar .fm-btn{width:20cqw}
 .fm-maps-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center}
 .fm-maps-bar .fm-btn{width:16cqw}
 .fm-cards{position:absolute;inset:0;display:flex;gap:3.5cqw;justify-content:center;align-items:stretch}
@@ -351,11 +362,12 @@ body.padmode #touch,body.padmode #fbtn{display:none!important}
 #btnM{display:none;top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:36px;height:36px;font-size:6px;background:rgba(20,3,3,.78)}
 body.touch.playing #btnM{display:grid}
 #btnF{right:max(18px,env(safe-area-inset-right));bottom:calc(max(22px,env(safe-area-inset-bottom)) + 102px);width:38px;height:38px;font-size:6px;background:rgba(20,3,3,.78)}
-#btnH,#btnC,#btnS{display:none;width:38px;height:38px;font-size:6px;background:rgba(20,3,3,.78)}
+#btnH,#btnC,#btnS,#btnN{display:none;width:38px;height:38px;font-size:6px;background:rgba(20,3,3,.78)}
 #btnH{right:calc(max(18px,env(safe-area-inset-right)) + 116px);bottom:max(34px,calc(env(safe-area-inset-bottom) + 16px));width:44px;height:44px;background:rgba(138,0,6,.85)}
 #btnC{top:calc(max(8px,env(safe-area-inset-top)) + 44px);right:max(12px,env(safe-area-inset-right))}
 #btnS{top:max(8px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 44px)}
-body.touch.playing.mp #btnH,body.touch.playing.mp #btnC,body.touch.playing.mp #btnS{display:grid}
+#btnN{top:calc(max(8px,env(safe-area-inset-top)) + 44px);right:calc(max(12px,env(safe-area-inset-right)) + 44px)}
+body.touch.playing.mp #btnH,body.touch.playing.mp #btnC,body.touch.playing.mp #btnS,body.touch.playing.mp #btnN{display:grid}
 #wm-chat{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,560px);z-index:70;display:flex;gap:6px}
 #wm-chat[hidden]{display:none}
 #wm-in{flex:1;min-width:0;font:inherit;font-size:max(16px,1.1vw);color:#fff;background:rgba(10,1,2,.94);border:3px solid var(--bone2);padding:10px;outline:none;text-transform:uppercase;-webkit-user-select:text;user-select:text;touch-action:auto}
@@ -419,6 +431,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
   <button class="tbtn" id="btnH" type="button">GOLPE</button>
   <button class="tbtn" id="btnC" type="button">CHAT</button>
   <button class="tbtn" id="btnS" type="button">SEGURO</button>
+  <button class="tbtn" id="btnN" type="button">MUNDOS</button>
 </div>
 <div id="wm-chat" hidden><input id="wm-in" type="text" maxlength="60" placeholder="ESCRIBE Y ENTER" autocomplete="off" spellcheck="false" autocapitalize="characters"><button id="wm-send" type="button">&gt;</button></div>
 
@@ -513,6 +526,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b><kbd>T</kbd></b><span>CHAT (ENTER ENVIA, ESC CIERRA)</span></div>
         <div class="r"><b><kbd>J</kbd></b><span>GOLPE A QUIEN TENGAS ENFRENTE</span></div>
         <div class="r"><b><kbd>B</kbd></b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
+        <div class="r"><b><kbd>N</kbd></b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10 JUGADORES)</span></div>
         <p>SI TE NOQUEAN REAPARECES SOLO EN LA CALLE. NO SE PUEDE ACTIVAR EL MODO SEGURO HASTA 6 S DESPUES DE UN GOLPE.</p>
       </section>
       <section data-tab="kb">
@@ -559,6 +573,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b>GOLPE</b><span>GOLPE A QUIEN TENGAS ENFRENTE</span></div>
         <div class="r"><b>CHAT</b><span>ESCRIBIR EN EL CHAT</span></div>
         <div class="r"><b>SEGURO</b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
+        <div class="r"><b>MUNDOS</b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10)</span></div>
       </section>
       <section data-tab="ph">
         <h3>PELEA &middot; TELEFONO</h3>
@@ -812,14 +827,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zf' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zf' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zg' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zg' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zf',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zg',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -850,19 +865,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zf',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zf',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zf',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zf',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zf',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zf',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zf',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zf',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zf',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zf',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zf',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zf',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zf',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zg',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zg',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zg',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zg',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zg',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zg',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zg',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zg',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zg',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zg',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zg',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zg',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zg',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -901,7 +916,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zf',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zg',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -4776,7 +4791,7 @@ window.addEventListener('keydown', e => {
   if (k === 'escape') { e.preventDefault(); openUI('exit'); return; }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   if ((k === '1' || k === '2') && !e.repeat) { equipSlot(Number(k)); return; }
-  if (WM.on && !e.repeat) { if (k === 'j') { wmAttack(); return; } if (k === 't') { e.preventDefault(); wmChatOpen(); return; } if (k === 'b') { wmToggleSafe(); return; } }
+  if (WM.on && !e.repeat) { if (k === 'j') { wmAttack(); return; } if (k === 't') { e.preventDefault(); wmChatOpen(); return; } if (k === 'b') { wmToggleSafe(); return; } if (k === 'n') { wmOpenServers(); return; } }
   if (player.sit && ['z', 'x', 'c', 'v'].includes(k)) {            // AJUSTE EN VIVO del sprite sentado (ver nota en SITADJ)
     if (k === 'z') SITADJ.Y -= 1; if (k === 'x') SITADJ.Y += 1;
     if (k === 'c') SITADJ.SCALE = Math.max(1, +(SITADJ.SCALE - 0.1).toFixed(2)); if (k === 'v') SITADJ.SCALE = +(SITADJ.SCALE + 0.1).toFixed(2);
@@ -5298,13 +5313,14 @@ function charStats(ci) { let hh = 0; for (const ch of CHARACTERS[ci].name) hh +=
 
 /* ---------- navegacion entre pantallas ---------- */
 function fmOpen(scr, o) { FM.open = true; fmEl.hidden = false; fmGo(scr, o); }
-function fmClose() { FM.open = false; fmEl.hidden = true; clearInterval(FM.timer); FM.timer = null; clearTimeout(FM.startT); }
+function fmClose() { if (FM.probe) { FM.probe.cancel(); FM.probe = null; } FM.open = false; fmEl.hidden = true; clearInterval(FM.timer); FM.timer = null; clearTimeout(FM.startT); }
 function fmGo(scr, o) {
+  if (FM.probe) { FM.probe.cancel(); FM.probe = null; }
   clearInterval(FM.timer); FM.timer = null; clearTimeout(FM.startT);
   FM.pv = []; FM.btns = []; FM.bi = 0; FM.scr = scr; FM.desc = null; FM.sel = scr === 'select' ? FM.sel : null; FM.input = null; FM.busy = false;
   fmBody.textContent = ''; fmStatus(''); fmSub.textContent = '';
   fmHint.textContent = GPD.mode ? 'CRUCETA: MOVER   ' + gF(0) + ': CONFIRMAR   ' + gF(1) + ': VOLVER' : isTouch ? '' : 'FLECHAS: MOVER   ENTER: CONFIRMAR   ESC: VOLVER';
-  ({ mode: fmScrMode, world: fmScrWorld, wname: fmScrWName, fight: fmScrFight, online: fmScrOnline, create: fmScrCreate, join: fmScrJoin, select: fmScrSelect, map: fmScrMap })[scr](o || {});
+  ({ mode: fmScrMode, world: fmScrWorld, wname: fmScrWName, wserv: fmScrWServ, fight: fmScrFight, online: fmScrOnline, create: fmScrCreate, join: fmScrJoin, select: fmScrSelect, map: fmScrMap })[scr](o || {});
   if (FM.pv.length) fmTimer();
   fmFocus(FM.bi);
   if (FM.input && !isTouch) setTimeout(() => { try { FM.input.focus(); FM.input.select(); } catch (e) {} }, 60);
@@ -5314,6 +5330,7 @@ function fmBack() {
   if (s === 'mode') fmClose();
   else if (s === 'world') fmGo('mode');
   else if (s === 'wname') fmGo('world');
+  else if (s === 'wserv') { if (FM.wsIg) fmClose(); else fmGo('wname'); }
   else if (s === 'fight') fmGo('mode');
   else if (s === 'online') fmGo('fight');
   else if (s === 'create' || s === 'join') { netClose(); fmGo('online'); }
@@ -5348,13 +5365,50 @@ function fmScrWorld() {
     ['VOLVER', () => fmGo('mode'), 'REGRESAR A LA ELECCION DE MODO.', 'alt'],
   ]);
 }
+function fmScrWServ(o) {
+  const ig = !!(o && o.ingame); FM.wsIg = ig;
+  fmTitle.textContent = 'ELIGE UN MUNDO';
+  const cnt = new Array(WM_SHARDS).fill(null), cards = [], pips = [], tx = [];
+  const paint = (i, done) => {
+    const n = cnt[i], full = n != null && n >= WM_MAX, here = ig && WM.on && WM.shard === i;
+    pips[i].forEach((p, k) => p.classList.toggle('on', n != null && k < n));
+    tx[i].textContent = n == null ? (done ? 'SIN RESPUESTA' : 'BUSCANDO...') : full ? 'LLENO ' + n + '/' + WM_MAX : n === 0 ? 'VACIO 0/' + WM_MAX : n + '/' + WM_MAX + (here ? ' AQUI' : '');
+    cards[i].classList.toggle('full', full); cards[i].classList.toggle('here', here);
+  };
+  const go = i => {
+    if (cnt[i] != null && cnt[i] >= WM_MAX && !(ig && WM.shard === i)) { fmStatus('ESE MUNDO ESTA LLENO. ELIGE OTRO', true); return; }
+    if (ig) { wmSwitch(i); return; }
+    WM.pick = i; WM.want = true; fmClose(); csWorld = true; openUI('chars');
+  };
+  for (let i = 0; i < WM_SHARDS; i++) {
+    const row = el('div', 'pips'), ps = []; for (let k = 0; k < WM_MAX; k++) { const sp = el('span', 'pp'); row.append(sp); ps.push(sp); }
+    const em = el('em', null, 'BUSCANDO...'); pips.push(ps); tx.push(em);
+    cards.push(fmBtn('fm-srv', [el('strong', null, 'MUNDO ' + (i + 1)), row, em], () => go(i)));
+  }
+  const best = () => { let b = -1; for (let i = 0; i < WM_SHARDS; i++) { const n = cnt[i]; if (n != null && n > 0 && n < WM_MAX && (b < 0 || n > cnt[b])) b = i; } if (b < 0) for (let i = 0; i < WM_SHARDS; i++) { if (cnt[i] === 0) { b = i; break; } } return b; };
+  const auto = fmBtn('fm-btn sm', [el('span', null, 'AUTOMATICO')], () => {
+    const b = best();
+    if (ig) { if (b >= 0) wmSwitch(b); else fmStatus('BUSCA SERVIDORES UN MOMENTO...', true); return; }
+    WM.pick = b; WM.want = true; fmClose(); csWorld = true; openUI('chars');
+  });
+  const run = () => {
+    for (let i = 0; i < WM_SHARDS; i++) { cnt[i] = null; paint(i, false); }
+    if (FM.probe) FM.probe.cancel();
+    fmStatus('BUSCANDO SERVIDORES...');
+    FM.probe = wmProbe((i, n) => { cnt[i] = n; paint(i, false); }, () => { for (let i = 0; i < WM_SHARDS; i++) paint(i, true); fmStatus('MAXIMO ' + WM_MAX + ' JUGADORES POR MUNDO'); });
+  };
+  const ref = fmBtn('fm-btn sm', [el('span', null, 'ACTUALIZAR')], run);
+  const back = fmBtn('fm-btn sm alt', [el('span', null, ig ? 'CERRAR' : 'VOLVER')], fmBack);
+  fmBody.append(el('div', 'fm-srvs', cards), el('div', 'fm-maps-bar fm-srv-bar', [auto, ref, back]));
+  run();
+}
 function fmScrWName() {
   fmTitle.textContent = 'MULTIJUGADOR';
   const inp = el('input', 'fm-in', null, { type: 'text', maxlength: '12', placeholder: 'TU NOMBRE (OPCIONAL)', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'characters' }); FM.input = inp;
   inp.value = WM.nick; inp.addEventListener('input', () => { inp.value = wmClean(inp.value, 12); });
-  const go = fmBtn('fm-btn', [el('span', null, 'ENTRAR AL MUNDO')], () => {
+  const go = fmBtn('fm-btn', [el('span', null, 'ELEGIR SERVIDOR')], () => {
     WM.nick = wmClean(inp.value, 12); try { localStorage.setItem('dracomania.nick', WM.nick); } catch (e) {}
-    WM.want = true; fmClose(); csWorld = true; openUI('chars');
+    fmGo('wserv');
   });
   const back = fmBtn('fm-btn alt', [el('span', null, 'VOLVER')], fmBack);
   fmBody.append(el('div', 'fm-form', [el('div', 'fm-lab', 'NOMBRE EN EL CHAT'), inp, go, back]));
@@ -5684,6 +5738,15 @@ function fmKey(e, k) {
     else if (k === 'backspace') { e.preventDefault(); fmSelCancel(); }
     return;
   }
+  if (FM.scr === 'wserv') {
+    const R = FM.bi; let n = R;
+    if (k === 'arrowright' || k === 'd') n = R + 1; else if (k === 'arrowleft' || k === 'a') n = R - 1;
+    else if (k === 'arrowdown' || k === 's') n = R < 4 ? R + 4 : R < 8 ? 8 + Math.min(R - 4, 2) : R;
+    else if (k === 'arrowup' || k === 'w') n = R >= 8 ? 4 + (R - 8) : R >= 4 ? R - 4 : R;
+    else if (k === 'enter' || k === ' ') { e.preventDefault(); if (FM.btns[FM.bi]) FM.btns[FM.bi].click(); return; }
+    else return;
+    e.preventDefault(); fmFocus(n); return;
+  }
   const hz = FM.scr === 'mode' || FM.scr === 'map';
   if (k === 'arrowdown' || k === 's' || (hz && (k === 'arrowright' || k === 'd'))) { e.preventDefault(); fmFocus(FM.bi + 1); }
   else if (k === 'arrowup' || k === 'w' || (hz && (k === 'arrowleft' || k === 'a'))) { e.preventDefault(); fmFocus(FM.bi - 1); }
@@ -5735,7 +5798,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zf';
+const BUILD = '20261219zg';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6027,10 +6090,10 @@ let hotNow = null;
    - Golpes: el que pega manda el golpe; la vida la lleva cada quien (el golpeado). MODO SEGURO = no pegas ni te pegan.
    - Al morir reapareces solo en la calle, con 2.5 s de proteccion.
    ===================================================================== */
-const WM_PFX = 'dracomania-mundo2-', WM_SHARDS = 6, WM_MAX = 8, WM_HP = 100, WM_DMG = 10;
+const WM_PFX = 'dracomania-mundo3-', WM_SHARDS = 8, WM_MAX = 10, WM_HP = 100, WM_DMG = 10;
 const WM = { want: false, on: false, status: '', hub: false, peer: null, conn: null, conns: new Map(), id: '0', nextId: 1, shard: 0, gen: 0,
   players: new Map(), name: '', nick: '', hp: WM_HP, safe: false, dead: false, deadT: 0, respawning: false, sp: 0, atk: 0, atkHit: false, cd: 0, tag: 0, regen: 0, kv: 0, hitCd: 0,
-  sendT: 0, snapT: 0, ver: 0, sentVer: 0, selfKey: '', selfVer: 0, kfT: 0, lastKey: '', hbT: 0, names: new Map(), _sck: null, lastRx: 0, tries: 0, log: [], bub: new Map(), fx: [], chatOpen: false, chatCd: 0, wsc: '' };
+  sendT: 0, snapT: 0, ver: 0, sentVer: 0, selfKey: '', selfVer: 0, kfT: 0, lastKey: '', hbT: 0, names: new Map(), _sck: null, lastRx: 0, tries: 0, log: [], bub: new Map(), fx: [], chatOpen: false, chatCd: 0, wsc: '', pick: -1, pg: 0 };
 try { WM.nick = localStorage.getItem('dracomania.nick') || ''; WM.safe = localStorage.getItem('dracomania.wsafe') === '1'; } catch (e) {}
 const wmIn = $('#wm-in'), wmBox = $('#wm-chat');
 function wmClean(s, n) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/Ñ/g, 'N').replace(/[^A-Z0-9 .,!?:;_+*#@()\/'"&%$-]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); }
@@ -6045,8 +6108,8 @@ function wmStart() {
   WM.name = wmClean(WM.nick, 12) || wmClean(CHARACTERS[curChar].name, 12) || 'JUGADOR';
   WM.players.clear(); WM.names.clear(); WM.lastKey = ''; WM.log = []; WM.bub.clear(); WM.fx = []; document.body.classList.add('mp');
   WM.status = 'CONECTANDO...'; wmLog('', 'CONECTANDO AL MUNDO...', P.bone2);
-  say('T CHAT   J GOLPE   B SEGURO', 3.5);
-  wmConnect(0);
+  say('T CHAT  J GOLPE  B SEGURO  N MUNDOS', 3.5);
+  wmConnect(WM.pick >= 0 ? WM.pick : 0);
 }
 function wmStop() {
   if (!WM.on) return;
@@ -6059,6 +6122,38 @@ function wmCloseNet() {
   try { if (c) c.close(); } catch (e) {} try { if (p) p.destroy(); } catch (e) {}
 }
 function wmGiveUp(msg) { say(msg || 'SIN CONEXION. SOLO.', 3); wmStop(); }
+
+/* ---------- selector de mundos (servidores de 10 jugadores) ---------- */
+function wmProbe(onRes, onEnd) {
+  const res = new Array(WM_SHARDS).fill(null); let ended = false, peer = null;
+  const fin = () => { if (ended) return; ended = true; clearTimeout(to); try { if (peer) peer.destroy(); } catch (e) {} if (onEnd) onEnd(res); };
+  const to = setTimeout(fin, 7000);
+  const set = (i, n) => { if (ended || i < 0 || i >= WM_SHARDS || res[i] != null) return; res[i] = n; onRes(i, n); if (res.every(x => x != null)) fin(); };
+  netLib().then(() => {
+    if (ended) return;
+    peer = new Peer(undefined, PEER_OPT);
+    peer.on('error', err => { const m = /mundo3-(\d+)/.exec(String((err && err.message) || '')); if (m) set(+m[1], 0); });
+    peer.on('open', () => {
+      for (let i = 0; i < WM_SHARDS; i++) {
+        let c; try { c = peer.connect(WM_PFX + i, { reliable: true }); } catch (e) { continue; }
+        c.on('open', () => { try { c.send({ t: 'q' }); } catch (e) {} });
+        c.on('data', m => { if (m && m.t === 'info') { set(i, Math.max(1, Math.min(WM_MAX, m.n | 0))); try { c.close(); } catch (e) {} } });
+        c.on('error', () => {});
+      }
+    });
+  }).catch(fin);
+  return { cancel: () => { ended = true; clearTimeout(to); try { if (peer) peer.destroy(); } catch (e) {} } };
+}
+function wmSwitch(i) {
+  fmClose();
+  if (WM.on && WM.hub !== undefined && i === WM.shard && WM.status === 'ONLINE') { say('YA ESTAS EN EL MUNDO ' + (i + 1), 2); return; }
+  wmStop(); WM.pick = i; wmStart();
+}
+function wmOpenServers(force) {
+  if (!force && (!WM.on || mode !== 'play' || ui.open || SP.on || fade.busy || WM.chatOpen)) return;
+  if (FM.open) return;
+  keys.clear(); fmOpen('wserv', { ingame: true });
+}
 function wmConnect(shard) {
   const gen = WM.gen; WM.shard = shard; WM.status = 'CONECTANDO...';
   netLib().then(() => { if (gen === WM.gen) wmTryHub(shard, gen); }).catch(() => { if (gen === WM.gen) wmGiveUp('NO HAY CONEXION. SOLO.'); });
@@ -6091,7 +6186,8 @@ function wmTryClient(shard, gen) {
   try { peer = new Peer(undefined, PEER_OPT); } catch (e) { wmRetry(gen, shard); return; }
   WM.peer = peer;
   const next = () => { if (done) return; done = true; clearTimeout(to); try { peer.destroy(); } catch (e) {} WM.peer = null; WM.conn = null;
-    if (shard + 1 >= WM_SHARDS) wmGiveUp('MUNDOS LLENOS. SOLO.'); else wmConnect(shard + 1); };
+    if (WM.pick >= 0) { wmGiveUp('MUNDO ' + (shard + 1) + ' LLENO (' + WM_MAX + '/' + WM_MAX + '). ELIGE OTRO'); setTimeout(() => { if (!WM.on && mode === 'play' && !FM.open) wmOpenServers(true); }, 700); }
+    else if (shard + 1 >= WM_SHARDS) wmGiveUp('MUNDOS LLENOS. SOLO.'); else wmConnect(shard + 1); };
   const same = () => { if (done) return; done = true; clearTimeout(to); try { peer.destroy(); } catch (e) {} WM.peer = null; WM.conn = null; wmRetry(gen, shard); };
   const to = setTimeout(() => { if (gen === WM.gen) { if (popen) next(); else same(); } }, 9000);
   peer.on('error', err => { if (gen !== WM.gen || peer !== WM.peer) return; if (!done) { if (err.type === 'peer-unavailable') same(); else same(); } });
@@ -6119,7 +6215,6 @@ function wmHubIncoming(c) {
   const gen = WM.gen; if (!WM.hub) return;
   c.on('open', () => {
     if (gen !== WM.gen) return;
-    if (WM.conns.size + 1 >= WM_MAX) { try { c.send({ t: 'full' }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 400); return; }
     const id = String(WM.nextId++); c.__id = id; WM.conns.set(id, { id, conn: c, st: null, n: '', last: performance.now(), chat: 0, hi: false });
   });
   c.on('data', m => wmHubData(c, m)); c.on('close', () => wmHubDrop(c)); c.on('error', () => wmHubDrop(c));
@@ -6133,8 +6228,15 @@ function wmSendTo(id, m) { const r = WM.conns.get(id); if (r) { try { r.conn.sen
 function wmBroadcast(m, except) { WM.conns.forEach((r, id) => { if (id !== except) { try { r.conn.send(m); } catch (e) {} } }); }
 function wmHubData(c, m) {
   const r = WM.conns.get(c.__id); if (!r || !m || typeof m !== 'object') return; r.last = performance.now();
+  if (m.t === 'q') {                                   /* consulta del selector de mundos: cuantos hay */
+    let hc = 1; WM.conns.forEach(x => { if (x.hi) hc++; });
+    try { c.send({ t: 'info', n: hc }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 500); return;
+  }
   if (m.t === 'hi') {
-    if (r.hi) return; r.hi = true; r.n = wmClean(m.n, 12) || 'JUGADOR';
+    if (r.hi) return;
+    { let hc = 0; WM.conns.forEach(x => { if (x.hi) hc++; });
+      if (hc + 1 >= WM_MAX) { try { c.send({ t: 'full' }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 400); return; } }
+    r.hi = true; r.n = wmClean(m.n, 12) || 'JUGADOR';
     try { c.send({ t: 'w', id: r.id, p: wmFull() }); } catch (e) {}
     wmBroadcast({ t: 'j', n: r.n, i: r.id }, r.id); wmLog('', r.n + ' ENTRO', P.bone2);
   } else if (!r.hi) return;
@@ -6265,6 +6367,7 @@ $('#wm-send').addEventListener('click', wmChatSend);
 $('#btnH').addEventListener('pointerdown', e => { e.preventDefault(); wmAttack(); });
 $('#btnC').addEventListener('pointerdown', e => { e.preventDefault(); if (WM.chatOpen) wmChatClose(); else wmChatOpen(); });
 $('#btnS').addEventListener('pointerdown', e => { e.preventDefault(); wmToggleSafe(); });
+$('#btnN').addEventListener('pointerdown', e => { e.preventDefault(); wmOpenServers(); });
 window.addEventListener('beforeunload', () => { try { if (WM.on) wmCloseNet(); } catch (e) {} });
 /* ---------- bucle ---------- */
 function wmTick(dt) {
@@ -6379,7 +6482,7 @@ function wmDrawLabels() {
 }
 function wmDrawHud() {
   if (!WM.on) return;
-  const n = WM.players.size + 1, st = WM.status === 'ONLINE' ? ('ONLINE ' + n) : WM.status;
+  const n = WM.players.size + 1, st = WM.status === 'ONLINE' ? ('M' + (WM.shard + 1) + ' ' + n + '/' + WM_MAX) : WM.status;
   R(170, 5, 140, 22, 'rgba(0,0,0,.6)');
   txt(st, 175, 8, WM.status === 'ONLINE' ? P.bone : P.bone2, 6);
   const tag = WM.safe ? 'SEGURO' : 'PVP'; txt(tag, 305 - tag.length * 6, 8, WM.safe ? '#6fb3ff' : P.red, 6);
