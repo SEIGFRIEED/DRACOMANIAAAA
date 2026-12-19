@@ -4796,3 +4796,61 @@
   padding: 6px 12px;
   flex: 1;
 }
+
+
+    /* =====================================================================
+       JUEGO.EXE en celular horizontal: pantalla completa real
+       (sin barra de titulo, sin bordes ni margenes: el juego usa toda la altura visible)
+       ===================================================================== */
+    .phone-game-exit {
+      display: none;
+      position: absolute;
+      z-index: 6;
+      top: 6px;
+      left: calc(var(--safe-left) + 6px);
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      font: 700 20px/1 Arial, sans-serif;
+      color: #ffd9d9;
+      background: rgba(20, 3, 3, .72);
+      border: 2px solid #8a0006;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body.is-phone-landscape.has-phone-fullscreen-window #window-juego.is-maximized {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: auto;
+      width: auto;
+      height: var(--app-height);
+      max-width: none;
+      max-height: none;
+    }
+
+    body.is-phone-landscape.has-phone-fullscreen-window #window-juego.is-maximized .system-window-card {
+      border: 0;
+      outline: 0;
+      box-shadow: none;
+      background: #000;
+    }
+
+    body.is-phone-landscape.has-phone-fullscreen-window #window-juego.is-maximized .xp-titlebar {
+      display: none;
+    }
+
+    body.is-phone-landscape.has-phone-fullscreen-window #window-juego.is-maximized .system-window-body {
+      border-top: 0;
+      box-sizing: border-box;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    body.is-phone-landscape.has-phone-fullscreen-window #window-juego.is-maximized .phone-game-exit {
+      display: flex;
+    }
