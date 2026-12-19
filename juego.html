@@ -812,14 +812,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219x' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219x' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219y' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219y' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219x',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219y',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -850,19 +850,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219x',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219x',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219x',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219x',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219x',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219x',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219x',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219x',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219x',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219x',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219x',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219x',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219x',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219y',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219y',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219y',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219y',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219y',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219y',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219y',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219y',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219y',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219y',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219y',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219y',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219y',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -901,7 +901,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219x',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219y',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -5757,6 +5757,11 @@ function netErrText(e) {
   if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') return 'SIN CONEXION CON EL SERVIDOR';
   return 'NO SE PUDO CONECTAR';
 }
+/* servidores ICE: STUN + TURN de respaldo para redes de celular / NAT estricto (sin TURN muchas conexiones fallan) */
+const PEER_OPT = { config: { iceServers: [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] },
+  { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp', 'turns:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }
+], iceCandidatePoolSize: 4 } };
 function netLib() {
   if (window.Peer) return Promise.resolve();
   return new Promise((res, rej) => {
@@ -5771,7 +5776,7 @@ function netHost(name) {
   return netLib().then(() => new Promise((resolve, reject) => {
     let tries = 0, opened = false;
     const attempt = () => {
-      const code = netCode(), peer = new Peer(NET_PFX + code); NET.peer = peer;
+      const code = netCode(), peer = new Peer(NET_PFX + code, PEER_OPT); NET.peer = peer;
       peer.on('open', () => {
         opened = true; NET.code = code; peer.on('connection', netIncoming); peer.on('disconnected', () => { try { if (!peer.destroyed) peer.reconnect(); } catch (e) {} });
         clearInterval(NET.pingT); NET.pingT = setInterval(() => { const ts = performance.now(); NET.peers.forEach(p => { try { if (netOpen(p)) p.conn.send({ t: 'ping', ts }); } catch (e) {} }); }, 2000);
@@ -5790,7 +5795,7 @@ function netJoin(code) {
   return netLib().then(() => new Promise((resolve, reject) => {
     const to = setTimeout(() => reject(Object.assign(new Error('timeout'), { type: 'timeout' })), 14000);
     NET.joinRes = () => { clearTimeout(to); resolve(); }; NET.joinRej = e => { clearTimeout(to); reject(e); };
-    const peer = new Peer(); NET.peer = peer;
+    const peer = new Peer(undefined, PEER_OPT); NET.peer = peer;
     peer.on('error', err => { if (NET.joinRej) NET.joinRej(err); });
     peer.on('open', () => { netSetup(peer.connect(NET_PFX + code, { reliable: true })); });
   }));
@@ -6032,7 +6037,7 @@ function wmRetry(gen, shard) {
 }
 function wmTryHub(shard, gen) {
   wmCloseNet(); let opened = false, peer;
-  try { peer = new Peer(WM_PFX + shard); } catch (e) { wmRetry(gen, shard); return; }
+  try { peer = new Peer(WM_PFX + shard, PEER_OPT); } catch (e) { wmRetry(gen, shard); return; }
   WM.peer = peer;
   peer.on('open', () => { if (gen !== WM.gen) { try { peer.destroy(); } catch (e) {} return; } opened = true; wmBecomeHub(peer, shard); });
   peer.on('error', err => {
@@ -6049,7 +6054,7 @@ function wmBecomeHub(peer, shard) {
 }
 function wmTryClient(shard, gen) {
   let done = false, peer;
-  try { peer = new Peer(); } catch (e) { wmRetry(gen, shard); return; }
+  try { peer = new Peer(undefined, PEER_OPT); } catch (e) { wmRetry(gen, shard); return; }
   WM.peer = peer;
   const next = () => { if (done) return; done = true; clearTimeout(to); try { peer.destroy(); } catch (e) {} WM.peer = null; WM.conn = null;
     if (shard + 1 >= WM_SHARDS) wmGiveUp('MUNDOS LLENOS. SOLO.'); else wmConnect(shard + 1); };
