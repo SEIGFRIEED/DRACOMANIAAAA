@@ -41,7 +41,7 @@ const albumConfig = {
   },
   game: {
     title: "Juego",
-    htmlSrc: "juego.html?v=20261219zb",
+    htmlSrc: "juego.html?v=20261219zc",
   },
   credits: {
     creador: ["@dracopulsee"],
@@ -2736,3 +2736,13 @@ function toGameToken(value) {
    ========================================================================== */
 
 init();
+
+/* mantiene el teclado dentro del juego: si el foco se queda en la pagina, WASD no mueve al personaje */
+(function keepGameFocus() {
+  const refocus = () => {
+    try { if (state.windows.juego?.open && !state.windows.juego.minimized) getGameFrame()?.contentWindow?.focus(); } catch (e) {}
+  };
+  document.addEventListener("pointerup", event => { if (event.target.closest && event.target.closest("#window-juego")) window.setTimeout(refocus, 30); });
+  document.getElementById("window-juego")?.addEventListener("pointerenter", refocus);
+  window.addEventListener("focus", () => window.setTimeout(refocus, 30));
+})();
