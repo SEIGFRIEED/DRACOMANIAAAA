@@ -47,21 +47,6 @@
       <div class="desktop-backdrop" aria-hidden="true"></div>
 
       <nav class="desktop-icons desktop-icons-left" aria-label="Accesos del sistema y programas">
-        <button class="desktop-icon game-target" data-program-launch="trash" data-game-id="desktop-trash" type="button">
-          <span class="desktop-icon-art icon-trash" aria-hidden="true"></span>
-          <span class="desktop-icon-label">TRASH</span>
-        </button>
-
-        <button
-          class="desktop-icon game-target"
-          data-program-launch="reproductor"
-          data-game-id="desktop-reproductor"
-          type="button"
-        >
-          <span class="desktop-icon-art icon-player" aria-hidden="true"></span>
-          <span class="desktop-icon-label">PREVIEW</span>
-        </button>
-
         <button
           class="desktop-icon game-target"
           data-program-launch="juego"
@@ -70,16 +55,6 @@
         >
           <span class="desktop-icon-art icon-game" aria-hidden="true"></span>
           <span class="desktop-icon-label">JUEGO.EXE</span>
-        </button>
-
-        <button
-          class="desktop-icon game-target"
-          data-program-launch="galeria"
-          data-game-id="desktop-galeria"
-          type="button"
-        >
-          <span class="desktop-icon-art icon-gallery" aria-hidden="true"></span>
-          <span class="desktop-icon-label">GALERIA</span>
         </button>
 
         <button
@@ -116,19 +91,9 @@
             </div>
 
             <div class="start-menu-main">
-              <button class="start-menu-item game-target" data-start-launch="reproductor" data-game-id="start-reproductor" type="button">
-                <span class="start-menu-item-art icon-player" aria-hidden="true"></span>
-                <span>DRACOMANIA PREVIEW</span>
-              </button>
-
               <button class="start-menu-item game-target" data-start-launch="juego" data-game-id="start-juego" type="button">
                 <span class="start-menu-item-art icon-game" aria-hidden="true"></span>
                 <span>DRACOMANIA JUEGO</span>
-              </button>
-
-              <button class="start-menu-item game-target" data-start-launch="galeria" data-game-id="start-galeria" type="button">
-                <span class="start-menu-item-art icon-gallery" aria-hidden="true"></span>
-                <span>DRACOMANIA GALERIA</span>
               </button>
 
               <button class="start-menu-item game-target" data-start-launch="boletas" data-game-id="start-boletas" type="button">
@@ -379,9 +344,7 @@
           </header>
 
           <div class="system-window-body">
-            <div class="coming-soon-panel game-target" data-game-id="game-coming-soon" tabindex="-1">
-              <span>COMING SOON</span>
-            </div>
+            <iframe class="system-program-frame" id="game-frame" title="JUEGO.EXE" src="juego.html?v=20261219w" allow="autoplay; fullscreen; microphone; gamepad"></iframe>
           </div>
         </section>
       </section>
@@ -503,6 +466,51 @@
                     </div>
                     <button class="store-add-button game-target" data-store-add="sawpulse-tee" data-game-id="store-add-sawpulse" type="button">AGREGAR</button>
                   </article>
+
+                  <article class="store-product" data-store-product="gorra" data-store-name="GORRA" data-store-price="3000" data-store-sizes="UNICA">
+                    <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
+                      <img src="assets/store/gorra.png?v=20261219w" alt="" width="512" height="512" />
+                    </div>
+                    <div class="store-product-copy">
+                      <h3>GORRA</h3>
+                      <p>TRUCKER BLANCA / MALLA CAFE</p>
+                      <div class="store-product-meta">
+                        <span>UNICA</span>
+                        <strong>RD$3,000</strong>
+                      </div>
+                    </div>
+                    <button class="store-add-button game-target" data-store-add="gorra" data-game-id="store-add-gorra" type="button">AGREGAR</button>
+                  </article>
+
+                  <article class="store-product" data-store-product="gorra-voltic-azul" data-store-name="GORRA VOLTIC AZUL" data-store-price="3000" data-store-sizes="UNICA">
+                    <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
+                      <img src="assets/store/gorra-voltic-azul.png?v=20261219w" alt="" width="512" height="512" />
+                    </div>
+                    <div class="store-product-copy">
+                      <h3>GORRA VOLTIC AZUL</h3>
+                      <p>TRUCKER AZUL Y BLANCA</p>
+                      <div class="store-product-meta">
+                        <span>UNICA</span>
+                        <strong>RD$3,000</strong>
+                      </div>
+                    </div>
+                    <button class="store-add-button game-target" data-store-add="gorra-voltic-azul" data-game-id="store-add-gorra-voltic-azul" type="button">AGREGAR</button>
+                  </article>
+
+                  <article class="store-product" data-store-product="gorra-voltic-cafe" data-store-name="GORRA VOLTIC CAFE" data-store-price="3000" data-store-sizes="UNICA">
+                    <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
+                      <img src="assets/store/gorra-voltic-cafe.png?v=20261219w" alt="" width="512" height="512" />
+                    </div>
+                    <div class="store-product-copy">
+                      <h3>GORRA VOLTIC CAFE</h3>
+                      <p>TRUCKER BLANCA / MALLA CAFE</p>
+                      <div class="store-product-meta">
+                        <span>UNICA</span>
+                        <strong>RD$3,000</strong>
+                      </div>
+                    </div>
+                    <button class="store-add-button game-target" data-store-add="gorra-voltic-cafe" data-game-id="store-add-gorra-voltic-cafe" type="button">AGREGAR</button>
+                  </article>
                 </section>
 
                 <aside class="store-bag-panel" aria-label="Resumen de bolsa">
@@ -623,6 +631,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=20260727b"></script>
+  <script src="script.js?v=20260727c"></script>
 </body>
 </html>

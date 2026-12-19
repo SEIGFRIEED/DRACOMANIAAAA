@@ -41,7 +41,7 @@ const albumConfig = {
   },
   game: {
     title: "Juego",
-    htmlSrc: "juego.html",
+    htmlSrc: "juego.html?v=20261219w",
   },
   credits: {
     creador: ["@dracopulsee"],
@@ -374,7 +374,7 @@ function revealDesktop() {
   playStartupSound();
   el.appShell.hidden = false;
   updateOrientationGate();
-  syncGameSelection("desktop-reproductor");
+  syncGameSelection("desktop-juego");
 }
 
 /* ==========================================================================
@@ -612,7 +612,7 @@ function openStartMenu() {
   state.startMenuOpen = true;
   el.startMenu.hidden = false;
   el.startButton.classList.add("is-open");
-  syncGameSelection("start-reproductor");
+  syncGameSelection("start-juego");
 }
 
 function closeStartMenu() {
@@ -720,6 +720,56 @@ function endWindowDrag() {
   document.body.classList.remove("window-dragging");
 }
 
+/* ---------- Puente con JUEGO.EXE (juego.html dentro de un iframe) ---------- */
+
+function getGameFrame() {
+  return document.getElementById("game-frame");
+}
+
+function pauseGameFrame() {
+  const frame = getGameFrame();
+  frame?.contentWindow?.postMessage({ source: "dracomania-host", type: "pause" }, "*");
+}
+
+window.addEventListener("message", event => {
+  const frame = getGameFrame();
+  if (!frame || event.source !== frame.contentWindow) return;
+
+  const msg = event.data;
+  if (!msg || msg.source !== "dracomania-game") return;
+
+  if (msg.type === "store-add" && getStoreProduct(msg.productId)) {
+    const times = Math.max(1, Math.min(99, Number(msg.quantity) || 1));
+    for (let i = 0; i < times; i += 1) addStoreProduct(msg.productId, msg.size);
+    return;
+  }
+
+  // Checkout dentro del juego: el juego manda la orden y la pagina la envia con el mismo servidor de correo.
+  if (msg.type === "store-order" && msg.order && typeof msg.order === "object") {
+    const reply = data => frame.contentWindow?.postMessage({ source: "dracomania-host", id: msg.id, ...data }, "*");
+    reply({ type: "store-order-ack" });
+    sendStoreOrderEmail(msg.order).then(result => {
+      reply({ type: "store-order-result", ok: !!result.ok, reason: result.reason || "" });
+    });
+    return;
+  }
+
+  if (msg.type === "store-clear") {
+    state.storeBag = [];
+    renderStoreBag();
+    return;
+  }
+
+  if (msg.type === "close-program" && msg.program === "juego") {
+    closeProgram("juego");
+    return;
+  }
+
+  if (msg.type === "open-program" && ["tienda", "trash", "boletas"].includes(msg.program)) {
+    openProgram(msg.program);
+  }
+});
+
 function openProgram(program) {
   if (!program || !el.windows[program]) return;
 
@@ -740,6 +790,10 @@ function openProgram(program) {
   syncWindowPresentation(program);
   renderTaskbarPrograms();
   syncGameSelection(getDefaultSelectionId(program));
+
+  if (program === "juego") {
+    window.setTimeout(() => getGameFrame()?.contentWindow?.focus(), 50);
+  }
 }
 
 function closeProgram(program) {
@@ -764,6 +818,10 @@ function closeProgram(program) {
     stopStoryVoice();
   }
 
+  if (program === "juego") {
+    pauseGameFrame();
+  }
+
   renderTaskbarPrograms();
   syncGameSelection(`desktop-${program}`);
 }
@@ -780,6 +838,7 @@ function minimizeProgram(program) {
   windowState.minimized = true;
   windowElement.hidden = true;
   windowElement.classList.remove("is-focused");
+  if (program === "juego") pauseGameFrame();
   renderTaskbarPrograms();
   syncGameSelection(`task-${program}`);
 }
@@ -914,7 +973,7 @@ function getFocusedProgram() {
 
 function getDefaultSelectionId(program) {
   if (program === "trash") return "trash-empty-state";
-  if (program === "juego") return "game-coming-soon";
+  if (program === "juego") return "task-juego";
   if (program === "galeria") return "gallery-scroll-view";
   if (program === "boletas") return "tickets-coming-soon";
   if (program === "tienda") return "store-window-main";
@@ -1769,7 +1828,7 @@ function getStoreProductSizes(product) {
     .filter(Boolean);
 }
 
-function addStoreProduct(productId) {
+function addStoreProduct(productId, requestedSize) {
   const product = getStoreProduct(productId);
   if (!(product instanceof HTMLElement)) return;
 
@@ -1777,7 +1836,7 @@ function addStoreProduct(productId) {
   if (!Number.isFinite(price)) return;
 
   const sizes = getStoreProductSizes(product);
-  const size = sizes[0] || "M";
+  const size = sizes.includes(requestedSize) ? requestedSize : (sizes[0] || "M");
   const existingItem = state.storeBag.find(item => item.productId === productId && item.size === size);
 
   if (existingItem) {
