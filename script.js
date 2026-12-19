@@ -41,7 +41,7 @@ const albumConfig = {
   },
   game: {
     title: "Juego",
-    htmlSrc: "juego.html?v=20261219zj",
+    htmlSrc: "juego.html?v=20261219zk",
   },
   credits: {
     creador: ["@dracopulsee"],

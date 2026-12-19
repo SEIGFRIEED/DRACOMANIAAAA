@@ -363,7 +363,8 @@ body.padmode #touch,body.padmode #fbtn{display:none!important}
 body.touch.playing #btnM{display:grid}
 #btnF{right:max(18px,env(safe-area-inset-right));bottom:calc(max(22px,env(safe-area-inset-bottom)) + 102px);width:38px;height:38px;font-size:6px;background:rgba(20,3,3,.78)}
 #btnG{display:none;right:calc(max(18px,env(safe-area-inset-right)) + 116px);bottom:calc(max(34px,calc(env(safe-area-inset-bottom) + 16px)) + 52px);width:44px;height:44px;font-size:6px;background:rgba(150,100,0,.92)}
-body.touch.playing.mp.gun #btnG{display:grid}
+#btnR{display:none;right:calc(max(18px,env(safe-area-inset-right)) + 168px);bottom:max(34px,calc(env(safe-area-inset-bottom) + 16px));width:44px;height:44px;font-size:5px;background:rgba(60,60,70,.92)}
+body.touch.playing.mp.gun #btnG,body.touch.playing.mp.gun #btnR{display:grid}
 #btnH,#btnC,#btnS,#btnN{display:none;width:38px;height:38px;font-size:6px;background:rgba(20,3,3,.78)}
 #btnH{right:calc(max(18px,env(safe-area-inset-right)) + 116px);bottom:max(34px,calc(env(safe-area-inset-bottom) + 16px));width:44px;height:44px;background:rgba(138,0,6,.85)}
 #btnC{top:calc(max(8px,env(safe-area-inset-top)) + 44px);right:max(12px,env(safe-area-inset-right))}
@@ -435,6 +436,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
   <button class="tbtn" id="btnS" type="button">SEGURO</button>
   <button class="tbtn" id="btnN" type="button">MUNDOS</button>
   <button class="tbtn" id="btnG" type="button">TIRO</button>
+  <button class="tbtn" id="btnR" type="button">RECARGAR</button>
 </div>
 <div id="wm-chat" hidden><input id="wm-in" type="text" maxlength="60" placeholder="ESCRIBE Y ENTER" autocomplete="off" spellcheck="false" autocapitalize="characters"><button id="wm-send" type="button">&gt;</button></div>
 
@@ -531,6 +533,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b><kbd>B</kbd></b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
         <div class="r"><b><kbd>N</kbd></b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10 JUGADORES)</span></div>
         <div class="r"><b><kbd>K</kbd></b><span>DISPARAR LA PISTOLA (ESCONDIDA EN EL CLUB DE LUCHA, FRENTE A LA JAULA)</span></div>
+        <div class="r"><b><kbd>R</kbd></b><span>RECARGAR LA PISTOLA (30 BALAS: CARGADOR DE 10 + 20 DE RESERVA)</span></div>
         <p>SI TE NOQUEAN REAPARECES SOLO EN LA CALLE. NO SE PUEDE ACTIVAR EL MODO SEGURO HASTA 6 S DESPUES DE UN GOLPE.</p>
       </section>
       <section data-tab="kb">
@@ -579,6 +582,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b>SEGURO</b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
         <div class="r"><b>MUNDOS</b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10)</span></div>
         <div class="r"><b>TIRO</b><span>DISPARAR LA PISTOLA (ESCONDIDA EN EL CLUB DE LUCHA)</span></div>
+        <div class="r"><b>RECARGAR</b><span>RECARGAR LA PISTOLA (30 BALAS EN TOTAL)</span></div>
       </section>
       <section data-tab="ph">
         <h3>PELEA &middot; TELEFONO</h3>
@@ -832,14 +836,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zj' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zj' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zk' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zk' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zj',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zk',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -870,19 +874,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zj',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zj',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zj',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zj',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zj',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zj',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zj',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zj',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zj',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zj',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zj',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zj',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zj',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zk',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zk',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zk',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zk',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zk',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zk',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zk',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zk',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zk',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zk',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zk',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zk',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zk',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -921,7 +925,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zj',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zk',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -4798,7 +4802,7 @@ window.addEventListener('keydown', e => {
   if (k === 'escape') { e.preventDefault(); openUI('exit'); return; }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   if ((k === '1' || k === '2') && !e.repeat) { equipSlot(Number(k)); return; }
-  if (WM.on && !e.repeat) { if (k === 'j') { wmAttack(); return; } if (k === 't') { e.preventDefault(); wmChatOpen(); return; } if (k === 'b') { wmToggleSafe(); return; } if (k === 'n') { wmOpenServers(); return; } if (k === 'k') { wmShoot(); return; } }
+  if (WM.on && !e.repeat) { if (k === 'j') { wmAttack(); return; } if (k === 't') { e.preventDefault(); wmChatOpen(); return; } if (k === 'b') { wmToggleSafe(); return; } if (k === 'n') { wmOpenServers(); return; } if (k === 'k') { wmShoot(); return; } if (k === 'r') { wmReload(); return; } }
   if (player.sit && ['z', 'x', 'c', 'v'].includes(k)) {            // AJUSTE EN VIVO del sprite sentado (ver nota en SITADJ)
     if (k === 'z') SITADJ.Y -= 1; if (k === 'x') SITADJ.Y += 1;
     if (k === 'c') SITADJ.SCALE = Math.max(1, +(SITADJ.SCALE - 0.1).toFixed(2)); if (k === 'v') SITADJ.SCALE = +(SITADJ.SCALE + 0.1).toFixed(2);
@@ -5805,7 +5809,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zj';
+const BUILD = '20261219zk';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6097,10 +6101,10 @@ let hotNow = null;
    - Golpes: el que pega manda el golpe; la vida la lleva cada quien (el golpeado). MODO SEGURO = no pegas ni te pegan.
    - Al morir reapareces solo en la calle, con 2.5 s de proteccion.
    ===================================================================== */
-const WM_PFX = 'dracomania-mundo3-', WM_SHARDS = 8, WM_MAX = 10, WM_HP = 100, WM_DMG = 10, GUN_AMMO = 6, GUN_DMG = 20, GUN_RANGE = 170, GUN_RESPAWN = 25;
+const WM_PFX = 'dracomania-mundo3-', WM_SHARDS = 8, WM_MAX = 10, WM_HP = 100, WM_DMG = 10, GUN_MAG = 10, GUN_RESERVE = 20, GUN_RELOAD = 1.3, GUN_DMG = 20, GUN_RANGE = 170, GUN_RESPAWN = 25;
 const WM = { want: false, on: false, status: '', hub: false, peer: null, conn: null, conns: new Map(), id: '0', nextId: 1, shard: 0, gen: 0,
   players: new Map(), name: '', nick: '', hp: WM_HP, safe: false, dead: false, deadT: 0, respawning: false, sp: 0, atk: 0, atkHit: false, cd: 0, tag: 0, regen: 0, kv: 0, hitCd: 0,
-  sendT: 0, snapT: 0, ver: 0, sentVer: 0, selfKey: '', selfVer: 0, kfT: 0, lastKey: '', hbT: 0, names: new Map(), _sck: null, lastRx: 0, tries: 0, log: [], bub: new Map(), fx: [], chatOpen: false, chatCd: 0, wsc: '', pick: -1, pg: 0, gun: null, ammo: 0, gunHolder: null, gunT: 0, gunSeq: 0, shootCd: 0, flash: 0, shots: [], gunPend: 0, gunHint: -1 };
+  sendT: 0, snapT: 0, ver: 0, sentVer: 0, selfKey: '', selfVer: 0, kfT: 0, lastKey: '', hbT: 0, names: new Map(), _sck: null, lastRx: 0, tries: 0, log: [], bub: new Map(), fx: [], chatOpen: false, chatCd: 0, wsc: '', pick: -1, pg: 0, gun: null, ammo: 0, reserve: 0, reload: 0, gunHolder: null, gunT: 0, gunSeq: 0, shootCd: 0, flash: 0, shots: [], gunPend: 0, gunHint: -1 };
 try { WM.nick = localStorage.getItem('dracomania.nick') || ''; WM.safe = localStorage.getItem('dracomania.wsafe') === '1'; } catch (e) {}
 const wmIn = $('#wm-in'), wmBox = $('#wm-chat');
 function wmClean(s, n) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/Ñ/g, 'N').replace(/[^A-Z0-9 .,!?:;_+*#@()\/'"&%$-]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); }
@@ -6113,14 +6117,14 @@ function wmStart() {
   if (WM.on) return;
   WM.on = true; WM.gen++; WM.hp = WM_HP; WM.dead = false; WM.respawning = false; WM.sp = 2; WM.atk = 0; WM.kv = 0; WM.tag = 0; WM.tries = 0;
   WM.name = wmClean(WM.nick, 12) || wmClean(CHARACTERS[curChar].name, 12) || 'JUGADOR';
-  WM.gun = null; WM.ammo = 0; WM.shots = []; WM.players.clear(); WM.names.clear(); WM.lastKey = ''; WM.log = []; WM.bub.clear(); WM.fx = []; document.body.classList.add('mp');
+  WM.gun = null; WM.ammo = 0; WM.reserve = 0; WM.reload = 0; WM.shots = []; WM.players.clear(); WM.names.clear(); WM.lastKey = ''; WM.log = []; WM.bub.clear(); WM.fx = []; document.body.classList.add('mp');
   WM.status = 'CONECTANDO...'; wmLog('', 'CONECTANDO AL MUNDO...', P.bone2);
   say('T CHAT  J GOLPE  B SEGURO  N MUNDOS', 3.5);
   wmConnect(WM.pick >= 0 ? WM.pick : 0);
 }
 function wmStop() {
   if (!WM.on) return;
-  WM.on = false; WM.gen++; wmChatClose(); wmCloseNet(); WM.players.clear(); WM.status = ''; WM.gun = null; WM.ammo = 0; WM.shots = []; WM.gunHolder = null; document.body.classList.remove('mp', 'gun');
+  WM.on = false; WM.gen++; wmChatClose(); wmCloseNet(); WM.players.clear(); WM.status = ''; WM.gun = null; WM.ammo = 0; WM.reserve = 0; WM.reload = 0; WM.shots = []; WM.gunHolder = null; document.body.classList.remove('mp', 'gun');
 }
 function wmCloseNet() {
   const c = WM.conn, p = WM.peer, all = [...WM.conns.values()];
@@ -6155,10 +6159,11 @@ function wmGunFree() { WM.gunHolder = null; WM.gunT = GUN_RESPAWN + Math.random(
 function wmGunEmpty() { if (WM.hub) { if (WM.gunHolder === '0') wmGunFree(); } else if (WM.conn && WM.conn.open) { try { WM.conn.send({ t: 'ge' }); } catch (e) {} } }
 function wmGotGun(id, n) {
   WM.gun = null; wmLog('', n + ' ENCONTRO LA PISTOLA', P.gold);
-  if (id === WM.id) { WM.ammo = GUN_AMMO; say('PISTOLA! K DISPARA (' + GUN_AMMO + ' BALAS)', 3.5); fightSfx('click'); }
+  if (id === WM.id) { WM.ammo = GUN_MAG; WM.reserve = GUN_RESERVE; WM.reload = 0; say('PISTOLA! ' + (GUN_MAG + GUN_RESERVE) + ' BALAS. K DISPARA  R RECARGA', 3.5); fightSfx('click'); }
 }
 function wmShoot() {
-  if (!WM.on || WM.ammo <= 0 || WM.shootCd > 0 || !wmCanAct()) return;
+  if (!WM.on || !wmHasGun() || WM.shootCd > 0 || !wmCanAct() || WM.reload > 0) return;
+  if (WM.ammo <= 0) { wmReload(); return; }
   if (WM.safe) { say('MODO SEGURO. [B] PARA PELEAR', 1.4); return; }
   WM.shootCd = 0.38; WM.ammo--; WM.sp = 0; WM.tag = 6; WM.flash = 0.1; fightSfx('shot');
   const sc = wmScene(), dir = player.dir; let hit = null, best = GUN_RANGE;
@@ -6172,7 +6177,12 @@ function wmShoot() {
   if (WM.hub) wmBroadcast({ t: 'sh', i: '0', sc, x: o.x, y: o.y, z: o.z, e: o.e });
   else if (WM.conn && WM.conn.open) { try { WM.conn.send({ t: 'sh', sc, x: o.x, y: o.y, z: o.z, e: o.e }); } catch (e) {} }
   if (hit) wmSendHit(hit, GUN_DMG);
-  if (WM.ammo <= 0) { say('SIN BALAS', 1.6); wmGunEmpty(); }
+  if (WM.ammo <= 0) { if (WM.reserve > 0) { say('CARGADOR VACIO. R RECARGA', 1.8); } else { say('SIN BALAS', 1.6); wmGunEmpty(); } }
+}
+function wmHasGun() { return WM.ammo > 0 || WM.reserve > 0; }
+function wmReload() {
+  if (!WM.on || !wmHasGun() || WM.reload > 0 || WM.ammo >= GUN_MAG || WM.reserve <= 0 || WM.dead || mode !== 'play') { if (WM.on && wmHasGun() && WM.reserve <= 0 && WM.ammo < GUN_MAG && !WM.reload) say('NO TIENES BALAS DE RESERVA', 1.4); return; }
+  WM.reload = GUN_RELOAD; fightSfx('click'); say('RECARGANDO...', GUN_RELOAD);
 }
 function wmGotShot(m) {
   if (String(m.i) === WM.id) return;
@@ -6183,10 +6193,11 @@ function wmGotShot(m) {
 function wmGunTick(dt) {
   if (WM.shootCd > 0) WM.shootCd -= dt; if (WM.flash > 0) WM.flash -= dt;
   WM.shots.forEach(q => q.t += dt); WM.shots = WM.shots.filter(q => q.t < 0.14);
-  document.body.classList.toggle('gun', WM.ammo > 0);
+  document.body.classList.toggle('gun', wmHasGun());
+  if (WM.reload > 0) { if (WM.dead || !wmHasGun()) WM.reload = 0; else { WM.reload -= dt; if (WM.reload <= 0) { WM.reload = 0; const t = Math.min(GUN_MAG - WM.ammo, WM.reserve); WM.ammo += t; WM.reserve -= t; fightSfx('click'); say('CARGADOR LISTO: ' + WM.ammo + ' | RESERVA ' + WM.reserve, 1.6); } } }
   if (WM.hub && !WM.gun && !WM.gunHolder && WM.gunT > 0) { WM.gunT -= dt; if (WM.gunT <= 0) wmGunSpawn(); }
   if (WM.gunPend > 0) WM.gunPend -= dt;
-  const q = WM.gun; if (!q || WM.ammo > 0 || WM.dead || mode !== 'play' || q.sc !== wmScene()) return;
+  const q = WM.gun; if (!q || wmHasGun() || WM.dead || mode !== 'play' || q.sc !== wmScene()) return;
   const dx = Math.abs(q.x - player.x), dy = Math.abs(q.y - player.y);
   if (dx < 70 && dy < 40 && WM.gunHint !== q.seq) { WM.gunHint = q.seq; say('ALGO BRILLA POR AQUI...', 2.2); }
   if (dx < 14 && dy < 10 && WM.gunPend <= 0) {
@@ -6227,7 +6238,7 @@ function wmDrawGunItem(x, y, z, dir, flash, ci) {        /* la pistola sale de l
 }
 function wmDrawGunWorld() {                              /* brillo del arma escondida y balas */
   if (!WM.on) return; const sc = wmScene(), q = WM.gun;
-  if (q && q.sc === sc && WM.ammo <= 0) {
+  if (q && q.sc === sc && !wmHasGun()) {
     const d = Math.abs(q.x - player.x), a = clamp(1 - (d - 25) / 55, 0, 1);
     if (a > 0.02) {
       const tw = 0.5 + 0.5 * Math.sin(time * 7), x = Math.round(q.x), y = Math.round(q.y);
@@ -6403,7 +6414,7 @@ function wmCleanState(m, r) {
 }
 function wmMyState() {
   return { i: WM.id, n: WM.name, c: curChar, sc: (mode === 'play' && !booth.inside) ? wmScene() : '', x: Math.round(player.x), y: Math.round(player.y), z: Math.round(player.z), d: player.dir, m: player.moving ? 1 : 0, r: player.run ? 1 : 0,
-    hp: Math.round(WM.hp), sf: WM.safe ? 1 : 0, at: WM.atk > 0 ? 1 : 0, dd: WM.dead ? 1 : 0, hu: player.hurt > 0 ? 1 : 0, sp: WM.sp > 0 ? 1 : 0, gn: WM.ammo > 0 ? 1 : 0 };
+    hp: Math.round(WM.hp), sf: WM.safe ? 1 : 0, at: WM.atk > 0 ? 1 : 0, dd: WM.dead ? 1 : 0, hu: player.hurt > 0 ? 1 : 0, sp: WM.sp > 0 ? 1 : 0, gn: wmHasGun() ? 1 : 0 };
 }
 function wmAllStates() { const a = [wmMyState()]; WM.conns.forEach(r => { if (r.st && r.hi) a.push(r.st); }); return a; }
 /* ---------- mensajes del cliente ---------- */
@@ -6465,7 +6476,7 @@ function wmGetHit(from, d, dir) {
   if (WM.hp <= 0) wmDie(from);
 }
 function wmDie(by) {
-  if (WM.ammo > 0) { WM.ammo = 0; wmGunEmpty(); }
+  if (wmHasGun()) { WM.ammo = 0; WM.reserve = 0; WM.reload = 0; wmGunEmpty(); }
   WM.hp = 0; WM.dead = true; WM.deadT = 3; WM.respawning = false; player.hurt = 0; WM.kv = 0; smk.on = false; fightSfx('ko');
   if (WM.hub) { const a = by === '0' ? WM.name : wmNameOf(by); const msg = { t: 'k', a, b: WM.name }; wmBroadcast(msg); wmGotKill(a, WM.name); }
   else if (WM.conn && WM.conn.open) { try { WM.conn.send({ t: 'k', by }); } catch (e) {} }
@@ -6495,6 +6506,7 @@ $('#btnC').addEventListener('pointerdown', e => { e.preventDefault(); if (WM.cha
 $('#btnS').addEventListener('pointerdown', e => { e.preventDefault(); wmToggleSafe(); });
 $('#btnN').addEventListener('pointerdown', e => { e.preventDefault(); wmOpenServers(); });
 $('#btnG').addEventListener('pointerdown', e => { e.preventDefault(); wmShoot(); });
+$('#btnR').addEventListener('pointerdown', e => { e.preventDefault(); wmReload(); });
 window.addEventListener('beforeunload', () => { try { if (WM.on) wmCloseNet(); } catch (e) {} });
 /* ---------- bucle ---------- */
 function wmTick(dt) {
@@ -6614,7 +6626,7 @@ function wmDrawHud() {
   R(170, 5, 140, 22, 'rgba(0,0,0,.6)');
   txt(st, 175, 8, WM.status === 'ONLINE' ? P.bone : P.bone2, 6);
   const tag = WM.safe ? 'SEGURO' : 'PVP'; txt(tag, 305 - tag.length * 6, 8, WM.safe ? '#6fb3ff' : P.red, 6);
-  if (WM.ammo > 0) { for (let i = 0; i < GUN_AMMO; i++) R(176 + i * 6, 28, 4, 7, i < WM.ammo ? '#ffd060' : '#3a2a10'); txt('K', 176 + GUN_AMMO * 6 + 3, 29, P.bone2, 6); }
+  if (wmHasGun()) { R(170, 27, 140, 10, '#0a0102'); for (let i = 0; i < GUN_MAG; i++) R(176 + i * 5, 28, 3, 7, i < WM.ammo ? '#ffd060' : '#3a2a10'); txt(WM.reload > 0 ? 'RECARGANDO' : 'X' + WM.reserve + '  R', 176 + GUN_MAG * 5 + 4, 29, WM.reload > 0 ? P.gold : P.bone, 6); }
   R(175, 18, 130, 6, '#000'); R(176, 19, 128, 4, '#3a0006'); R(176, 19, Math.round(128 * Math.max(0, WM.hp) / WM_HP), 4, WM.hp > 35 ? '#3ac04a' : '#d02020');
   const now = time, live = WM.chatOpen ? 10 : 6; let y = 38; const vis = WM.log.filter(l => WM.chatOpen || now - l.t < 9).slice(-live);
   vis.forEach(l => {
@@ -6728,7 +6740,7 @@ function render() {
   if (scene.dyn) scene.dyn();
   const list = scene.props.slice(); list.push({ y: player.y, draw: drawPlayer });
   if (WM.on) { const sc = wmScene(); WM.players.forEach(p => { if (p.sc === sc) { list.push({ y: p.y, draw: () => wmDrawRemote(p) }); if (p.gn && !p.dd) list.push({ y: p.y + 0.2, draw: () => wmDrawGunItem(p.x, p.y, p.z, p.d, time - (p.flS || -9) < 0.1, p.c) }); } });
-    if (WM.ammo > 0 && !WM.dead) list.push({ y: player.y + 0.2, draw: () => wmDrawGunItem(player.x, player.y, player.z, player.dir, WM.flash > 0, curChar) }); }
+    if (wmHasGun() && !WM.dead) list.push({ y: player.y + 0.2, draw: () => wmDrawGunItem(player.x, player.y, player.z, player.dir, WM.flash > 0, curChar) }); }
   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   if (WM.on) { wmDrawGunWorld(); wmDrawLabels(); }
   drawSmoke();
