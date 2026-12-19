@@ -530,7 +530,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b><kbd>J</kbd></b><span>GOLPE A QUIEN TENGAS ENFRENTE</span></div>
         <div class="r"><b><kbd>B</kbd></b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
         <div class="r"><b><kbd>N</kbd></b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10 JUGADORES)</span></div>
-        <div class="r"><b><kbd>K</kbd></b><span>DISPARAR LA PISTOLA (ESTA ESCONDIDA EN EL MUNDO: BUSCALA)</span></div>
+        <div class="r"><b><kbd>K</kbd></b><span>DISPARAR LA PISTOLA (ESCONDIDA EN EL CLUB DE LUCHA, FRENTE A LA JAULA)</span></div>
         <p>SI TE NOQUEAN REAPARECES SOLO EN LA CALLE. NO SE PUEDE ACTIVAR EL MODO SEGURO HASTA 6 S DESPUES DE UN GOLPE.</p>
       </section>
       <section data-tab="kb">
@@ -578,7 +578,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
         <div class="r"><b>CHAT</b><span>ESCRIBIR EN EL CHAT</span></div>
         <div class="r"><b>SEGURO</b><span>MODO SEGURO: NO PEGAS NI TE PEGAN</span></div>
         <div class="r"><b>MUNDOS</b><span>CAMBIAR DE MUNDO (SERVIDOR, MAXIMO 10)</span></div>
-        <div class="r"><b>TIRO</b><span>DISPARAR LA PISTOLA (ESCONDIDA EN EL MUNDO)</span></div>
+        <div class="r"><b>TIRO</b><span>DISPARAR LA PISTOLA (ESCONDIDA EN EL CLUB DE LUCHA)</span></div>
       </section>
       <section data-tab="ph">
         <h3>PELEA &middot; TELEFONO</h3>
@@ -832,14 +832,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zh' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zh' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zi' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zi' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zh',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zi',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -870,19 +870,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zh',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zh',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zh',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zh',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zh',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zh',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zh',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zh',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zh',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zh',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zh',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zh',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zh',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zi',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zi',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zi',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zi',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zi',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zi',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zi',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zi',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zi',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zi',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zi',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zi',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zi',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -921,7 +921,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zh',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zi',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -5805,7 +5805,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zh';
+const BUILD = '20261219zi';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6136,14 +6136,13 @@ function wmGunSet(a) {
   if (WM.gun && WM.gun.seq === (a[3] | 0)) return;
   WM.gun = { sc, x: +a[1] || 0, y: +a[2] || 0, seq: a[3] | 0 }; WM.gunHint = -1;
 }
-function wmGunSpawn() {                                  /* solo el anfitrion: elige un punto al azar */
-  const pool = ['street', 'street', 'street', 'street', 'cine', 'tienda', 'museo', 'club']; let q = null;
-  for (let k = 0; k < 60 && !q; k++) {
-    const sc = pool[(Math.random() * pool.length) | 0], S = SC[sc]; if (!S) continue;
-    const x = Math.round(50 + Math.random() * (S.w - 100)), y = Math.round(S.yMin + 6 + Math.random() * (S.yMax - S.yMin - 12));
-    if (collides(S, x, y) || (sc === 'street' && Math.abs(x - S.spawn.x) < 150)) continue; q = { sc, x, y };
+function wmGunSpawn() {                                  /* solo el anfitrion: siempre en la zona de lucha del club (frente a la jaula, entre las rejillas y el publico) */
+  const S = SC.club; let q = null;
+  for (let k = 0; k < 40 && !q; k++) {
+    const x = Math.round(358 + Math.random() * 226), y = Math.round(241 + Math.random() * 12);
+    if (!S || !collides(S, x, y)) q = { sc: 'club', x, y };
   }
-  if (!q) q = { sc: 'street', x: 1300, y: 220 };
+  if (!q) q = { sc: 'club', x: 470, y: 246 };
   q.seq = ++WM.gunSeq; WM.gun = q; WM.gunHolder = null; WM.gunT = 0;
   wmBroadcast({ t: 'gn', g: wmGunPack() });
 }
@@ -6195,11 +6194,32 @@ function wmGunTick(dt) {
     if (WM.hub) wmGunClaim('0', q.seq); else if (WM.conn && WM.conn.open) { try { WM.conn.send({ t: 'gp', seq: q.seq }); } catch (e) {} }
   }
 }
-function wmDrawGunItem(x, y, z, dir, flash) {            /* pistola pixel-art en la mano */
-  const gx = Math.round(x + dir * 5), gy = Math.round(y - z - 19), px = (o, w) => dir > 0 ? gx + o : gx - o - w;
-  R(px(0, 8), gy - 1, 8, 4, '#000'); R(px(1, 6), gy, 6, 2, '#4a4a52'); R(px(1, 5), gy, 5, 1, '#9a9aa6');
-  R(px(0, 3), gy + 2, 3, 4, '#000'); R(px(1, 2), gy + 2, 2, 3, '#6a3414'); R(px(3, 3), gy + 2, 1, 1, '#222');
-  if (flash) { R(px(8, 4), gy - 1, 4, 4, '#ffd060'); R(px(9, 2), gy - 2, 2, 6, '#fff3b0'); }
+const GUNLOOK = {};
+function gunLook(ci) {                                   /* colores de piel y manga del personaje (se leen del sprite) */
+  if (GUNLOOK[ci]) return GUNLOOK[ci];
+  const ch = CHARACTERS[ci] || {}, pal = ch.pal || {}; let skin = pal.skin || '#c89868', sleeve = pal.shirt || '#222222', ok = true;
+  try {
+    const key = spriteOf(ch);
+    if (key) {
+      if (!(IMG[key] && IMG[key].ok && IMG[key].el)) ok = false;
+      else {
+        const SP = SPRITES[key], SFm = SP.sf || SPR_FRAME, f = SP.F[SFm.idle] || SP.F[0], fw = f[2], fh = f[3];
+        const c = document.createElement('canvas'); c.width = fw; c.height = fh; const x = c.getContext('2d'); x.drawImage(IMG[key].el, f[0], f[1], fw, fh, 0, 0, fw, fh);
+        const d = x.getImageData(0, 0, fw, fh).data, sk = nearColor(d, fw, Math.round(fh * .12), Math.round(fh * .34), pal.skin || '#c89868');
+        const sl = sleeveColor(d, fw, fh, sk); skin = 'rgb(' + sk.join(',') + ')'; if (sl) sleeve = sl; else sleeve = skin;
+      }
+    }
+  } catch (e) {}
+  const r = { skin, sleeve }; if (ok) GUNLOOK[ci] = r; return r;
+}
+function wmDrawGunItem(x, y, z, dir, flash, ci) {        /* brazo estirado con la mano agarrando la pistola */
+  const L = gunLook(ci), k = Math.max(0.8, Math.min(1.2, wmHeight(ci) / 45)), X = Math.round(x), B = Math.round(y - z), h = n => Math.round(n * k);
+  const fx = (o, w) => dir > 0 ? X + o : X - o - w, Yh = B - h(21);        /* Yh: altura de la mano */
+  R(fx(8, 12), Yh - 8, 12, 5, '#000'); R(fx(9, 10), Yh - 7, 10, 3, '#4a4a52'); R(fx(9, 9), Yh - 7, 9, 1, '#a8a8b4'); R(fx(14, 3), Yh - 5, 3, 1, '#222'); R(fx(18, 2), Yh - 7, 2, 2, '#1c1c20');   /* corredera y canon */
+  R(fx(10, 4), Yh - 3, 4, 9, '#000'); R(fx(11, 2), Yh - 1, 2, 6, '#6a3414');                              /* empunadura */
+  R(fx(1, 9), Yh - 4, 9, 7, '#000'); R(fx(2, 8), Yh - 3, 8, 5, L.sleeve); R(fx(2, 3), Yh - 3, 3, 1, 'rgba(255,255,255,.12)');   /* brazo (manga) desde el hombro */
+  R(fx(8, 7), Yh - 4, 7, 7, '#000'); R(fx(9, 5), Yh - 3, 5, 5, L.skin); R(fx(12, 2), Yh - 3, 2, 1, 'rgba(255,255,255,.25)'); R(fx(9, 5), Yh + 1, 5, 1, 'rgba(0,0,0,.25)');   /* mano cerrada sobre la empunadura */
+  if (flash) { R(fx(20, 5), Yh - 9, 5, 6, '#ffd060'); R(fx(21, 3), Yh - 10, 3, 8, '#fff3b0'); R(fx(25, 3), Yh - 8, 3, 4, 'rgba(255,208,96,.7)'); }
 }
 function wmDrawGunWorld() {                              /* brillo del arma escondida y balas */
   if (!WM.on) return; const sc = wmScene(), q = WM.gun;
@@ -6703,8 +6723,8 @@ function render() {
   ctx.drawImage(scene.baked, 0, 0);
   if (scene.dyn) scene.dyn();
   const list = scene.props.slice(); list.push({ y: player.y, draw: drawPlayer });
-  if (WM.on) { const sc = wmScene(); WM.players.forEach(p => { if (p.sc === sc) { list.push({ y: p.y, draw: () => wmDrawRemote(p) }); if (p.gn && !p.dd) list.push({ y: p.y + 0.2, draw: () => wmDrawGunItem(p.x, p.y, p.z, p.d, time - (p.flS || -9) < 0.1) }); } });
-    if (WM.ammo > 0 && !WM.dead) list.push({ y: player.y + 0.2, draw: () => wmDrawGunItem(player.x, player.y, player.z, player.dir, WM.flash > 0) }); }
+  if (WM.on) { const sc = wmScene(); WM.players.forEach(p => { if (p.sc === sc) { list.push({ y: p.y, draw: () => wmDrawRemote(p) }); if (p.gn && !p.dd) list.push({ y: p.y + 0.2, draw: () => wmDrawGunItem(p.x, p.y, p.z, p.d, time - (p.flS || -9) < 0.1, p.c) }); } });
+    if (WM.ammo > 0 && !WM.dead) list.push({ y: player.y + 0.2, draw: () => wmDrawGunItem(player.x, player.y, player.z, player.dir, WM.flash > 0, curChar) }); }
   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   if (WM.on) { wmDrawGunWorld(); wmDrawLabels(); }
   drawSmoke();
