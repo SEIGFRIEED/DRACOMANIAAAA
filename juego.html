@@ -294,7 +294,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--red)
 /* seleccion de peleador */
 .fm-roster{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(15,1fr);gap:.55cqw}
 .fm-tile{position:relative;aspect-ratio:7.3/9.4;display:grid;place-items:center;padding:0;font:inherit;font-size:2.8cqw;color:var(--bone2);background:linear-gradient(180deg,#1a0409,#0b0204);border:.25cqw solid #3a0a10;cursor:pointer;overflow:hidden}
-.fm-tile canvas{width:auto;height:84%;image-rendering:pixelated;filter:brightness(.8)}
+.fm-tile canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:84%;max-width:92%;image-rendering:pixelated;filter:brightness(.8)}
 .fm-tile.cur{outline:.3cqw solid #fff;outline-offset:-.3cqw;z-index:1}
 .fm-tile.cur canvas,.fm-tile.c0 canvas,.fm-tile.c1 canvas{filter:none}
 .fm-tile.c0{border-color:var(--red);box-shadow:inset 0 0 1.4cqw rgba(255,20,40,.75)}
@@ -836,14 +836,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zl' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zl' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zm' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zm' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zl',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zm',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -874,19 +874,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zl',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zl',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zl',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zl',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zl',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zl',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zl',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zl',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zl',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zl',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zl',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zl',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zl',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zm',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zm',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zm',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zm',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zm',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zm',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zm',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zm',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zm',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zm',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zm',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zm',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zm',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -925,7 +925,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zl',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zm',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -2923,7 +2923,7 @@ const FIGHT_SETS = {
     anim: {"idle":[0,1,2,3,4,5],"run":[6,7,8,9],"retreat":[10,11,10,11],"jump":[12,12,12,13],"land":[0,14,15,15],"jab":[20,0,21,21],"jabB":[22,0,23,23],"heavy":[24,24,0,25],"heavyB":[26,26,0,27],"kick":[30,31],"highkick":[32,30,33],"crouch":[15,16],"roll":[18,19,18,19],"tumble":[38,38],"grab":[35,35,0],"throw":[24,25,0],"special":[28,29,34],"block":[17,17,17],"hurt":[37,36,36,37],"defeat":[39,39,39]} },
   wzzard: { img: 'wzzfight', size: [640, 90], F: [[0,0,23,43,10],[25,0,23,43,10],[50,0,23,43,10],[75,0,23,43,10],[100,0,23,43,10],[125,0,23,43,10],[150,0,28,40,14],[180,0,28,40,14],[210,0,28,40,14],[240,0,28,39,14],[270,0,23,43,11],[295,0,23,41,11],[320,0,24,45,11],[346,0,26,42,12],[374,0,27,32,13],[403,0,25,35,12],[430,0,25,33,12],[457,0,23,41,10],[482,0,25,19,12],[509,0,24,19,11],[535,0,24,43,11],[561,0,27,43,11],[590,0,24,43,11],[0,47,28,43,12],[30,47,27,43,13],[59,47,30,42,14],[91,47,27,36,13],[120,47,24,43,11],[146,47,23,43,11],[171,47,25,43,11],[198,47,23,43,11],[223,47,26,43,11],[251,47,25,43,11],[278,47,26,43,11],[306,47,30,38,13],[338,47,25,43,10],[365,47,26,39,12],[393,47,24,38,10],[419,47,31,34,17],[452,47,34,14,15]],
     anim: {"idle":[0,1,2,3,4,5],"run":[6,7,8,9],"retreat":[10,11,10,11],"jump":[12,12,12,13],"land":[0,14,15,15],"jab":[20,0,21,21],"jabB":[22,0,23,23],"heavy":[24,24,0,25],"heavyB":[26,26,0,27],"kick":[30,31],"highkick":[32,30,33],"crouch":[15,16],"roll":[18,19,18,19],"tumble":[38,38],"grab":[35,35,0],"throw":[24,25,0],"special":[28,29,34],"block":[17,17,17],"hurt":[37,36,36,37],"defeat":[39,39,39]} },
-  donjulio: { img: 'julfight', size: [640, 88], F: {"size":[640,88],"F":[[0,0,20,43,9],[22,0,19,43,9],[43,0,20,43,9],[65,0,20,43,8],[87,0,18,43,7],[107,0,21,43,9],[130,0,25,41,13],[157,0,25,39,13],[184,0,17,41,8],[203,0,25,41,13],[230,0,21,41,9],[253,0,25,41,10],[280,0,29,43,14],[311,0,29,40,15],[342,0,22,32,11],[366,0,21,35,9],[389,0,19,31,9],[410,0,17,42,8],[429,0,27,23,14],[458,0,27,23,14],[487,0,22,43,10],[511,0,28,43,11],[541,0,24,42,11],[567,0,27,42,11],[596,0,27,41,12],[0,45,29,41,13],[31,45,23,37,11],[56,45,22,43,10],[80,45,22,43,11],[104,45,29,43,13],[135,45,22,43,11],[159,45,28,43,12],[189,45,28,43,11],[219,45,28,43,11],[249,45,30,37,12],[281,45,27,42,11],[310,45,28,41,12],[340,45,22,39,10],[364,45,31,34,13],[397,45,32,12,14]],"rows":[25,15]}, anim: {"idle":[0,1,2,3,4,5],"run":[6,7,8,9],"retreat":[10,11,10,11],"jump":[12,12,12,13],"land":[0,14,15,15],"jab":[20,0,21,21],"jabB":[22,0,23,23],"heavy":[24,24,0,25],"heavyB":[26,26,0,27],"kick":[30,31],"highkick":[32,30,33],"crouch":[15,16],"roll":[18,19,18,19],"tumble":[38,38],"grab":[35,35,0],"throw":[24,25,0],"special":[28,29,34],"block":[17,17,17],"hurt":[37,36,36,37],"defeat":[39,39,39]} },
+  donjulio: { img: 'julfight', size: [640, 88], F: [[0,0,20,43,9],[22,0,19,43,9],[43,0,20,43,9],[65,0,20,43,8],[87,0,18,43,7],[107,0,21,43,9],[130,0,25,41,13],[157,0,25,39,13],[184,0,17,41,8],[203,0,25,41,13],[230,0,21,41,9],[253,0,25,41,10],[280,0,29,43,14],[311,0,29,40,15],[342,0,22,32,11],[366,0,21,35,9],[389,0,19,31,9],[410,0,17,42,8],[429,0,27,23,14],[458,0,27,23,14],[487,0,22,43,10],[511,0,28,43,11],[541,0,24,42,11],[567,0,27,42,11],[596,0,27,41,12],[0,45,29,41,13],[31,45,23,37,11],[56,45,22,43,10],[80,45,22,43,11],[104,45,29,43,13],[135,45,22,43,11],[159,45,28,43,12],[189,45,28,43,11],[219,45,28,43,11],[249,45,30,37,12],[281,45,27,42,11],[310,45,28,41,12],[340,45,22,39,10],[364,45,31,34,13],[397,45,32,12,14]], anim: {"idle":[0,1,2,3,4,5],"run":[6,7,8,9],"retreat":[10,11,10,11],"jump":[12,12,12,13],"land":[0,14,15,15],"jab":[20,0,21,21],"jabB":[22,0,23,23],"heavy":[24,24,0,25],"heavyB":[26,26,0,27],"kick":[30,31],"highkick":[32,30,33],"crouch":[15,16],"roll":[18,19,18,19],"tumble":[38,38],"grab":[35,35,0],"throw":[24,25,0],"special":[28,29,34],"block":[17,17,17],"hurt":[37,36,36,37],"defeat":[39,39,39]} },
   junaa: { img: 'junaafight2', size: [640, 89], F: [[0,0,23,43,10],[25,0,23,43,10],[50,0,23,43,10],[75,0,22,43,9],[99,0,23,43,10],[124,0,23,43,10],[149,0,26,40,13],[177,0,21,40,11],[200,0,24,38,13],[226,0,28,40,14],[256,0,24,42,10],[282,0,24,42,13],[308,0,29,44,14],[339,0,28,43,14],[369,0,21,34,10],[392,0,23,37,10],[417,0,22,34,10],[441,0,23,42,11],[466,0,28,19,13],[496,0,26,20,13],[524,0,23,43,10],[549,0,30,43,12],[581,0,23,43,12],[606,0,29,43,13],[0,46,32,41,14],[34,46,31,41,14],[67,46,23,36,11],[92,46,23,42,11],[117,46,24,43,12],[143,46,29,43,12],[174,46,24,43,12],[200,46,29,43,12],[231,46,30,43,12],[263,46,30,43,13],[295,46,32,36,12],[329,46,29,43,12],[360,46,28,42,12],[390,46,22,39,10],[414,46,31,33,13],[447,46,32,15,15]],
 
     anim: {"idle":[0,1,2,3,4,5],"run":[6,7,8,9],"retreat":[10,11,10,11],"jump":[12,12,12,13],"land":[0,14,15,15],"jab":[20,0,21,21],"jabB":[22,0,23,23],"heavy":[24,24,0,25],"heavyB":[26,26,0,27],"kick":[30,31],"highkick":[32,30,33],"crouch":[15,16],"roll":[18,19,18,19],"tumble":[38,38],"grab":[35,35,0],"throw":[24,25,0],"special":[28,29,34],"block":[17,17,17],"hurt":[37,36,36,37],"defeat":[39,39,39]} },
@@ -5809,7 +5809,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zl';
+const BUILD = '20261219zm';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
