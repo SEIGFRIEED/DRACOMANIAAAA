@@ -19,9 +19,9 @@
 html,body{width:100%;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font-family:'Press Start 2P',monospace;color:var(--bone)}
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#game{display:block;position:relative;z-index:1;image-rendering:pixelated;outline:none;background:#000;box-shadow:0 0 36px 8px rgba(0,0,0,.55)}
+#game{display:block;position:relative;z-index:1;image-rendering:pixelated;outline:none;background:#000}
 /* relleno de las franjas negras: copia borrosa del juego que se extiende por los lados (los personajes no se estiran) */
-#amb{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;filter:blur(14px) brightness(1.1) saturate(1.15)}
+#amb{display:none !important;position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;filter:blur(14px) brightness(1.1) saturate(1.15)}
 [hidden]{display:none !important}
 
 /* ---------- overlays ---------- */
@@ -838,15 +838,15 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zq' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zq' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zr' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zr' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
-  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zq',
+  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zr',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zq',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zr',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -877,19 +877,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zq',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zq',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zq',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zq',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zq',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zq',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zq',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zq',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zq',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zq',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zq',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zq',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zq',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zr',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zr',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zr',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zr',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zr',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zr',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zr',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zr',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zr',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zr',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zr',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zr',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zr',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -928,7 +928,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zq',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zr',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -948,7 +948,8 @@ const SLICES = 8;
 /* =====================================================================
    UTILIDADES
    ===================================================================== */
-const W = 480, H = 270;
+const W_MIN = 480, W_MAX = 680, H = 270;     // ancho logico dinamico: 480 (16:9) hasta 680 (ventanas muy anchas) - se ve MAS mapa a los lados, nunca se estira ni se difumina
+let W = W_MIN, UX = 0;                         // UX = desplazamiento de la interfaz centrada (HUD, menus) dentro del ancho extra
 const $ = s => document.querySelector(s);
 const cv = $('#game');
 const ctx = cv.getContext('2d');
@@ -2166,9 +2167,9 @@ function bakeStreet() {
   });
 }
 function initSkyAssets() {
-  farSky = genSky(3, 820, 40, 110, 20, 46, 150, '#14020a', .18);
-  midSky = genSky(9, 780, 50, 118, 26, 60, 172, '#0b0105', .1);
-  const r = rng(5); stars = Array.from({ length: 70 }, () => ({ x: r() * W, y: r() * 90, p: r() * 6, c: r() < .3 ? P.red : P.bone }));
+  farSky = genSky(3, 960, 40, 110, 20, 46, 150, '#14020a', .18);
+  midSky = genSky(9, 1240, 50, 118, 26, 60, 172, '#0b0105', .1);
+  const r = rng(5); stars = Array.from({ length: 70 }, () => ({ x: r() * W_MAX, y: r() * 90, p: r() * 6, c: r() < .3 ? P.red : P.bone }));
 }
 function streetBG(c) {
   ['#08000a', '#0c0008', '#12000a', '#1a0009', '#240009', '#2e0610', '#3a0812', '#4a0a14'].forEach((col, i) => R(0, i * 20, W, 20, col));
@@ -3058,8 +3059,31 @@ function hpBar(x, y, w, h, v, tr, rev) {
 }
 
 /* ---- escenario: el ring del club visto de lado, con plataformas ---- */
+const CLUB_EXT = 100;                           // el ring mide 480; a cada lado se dibuja 100 mas de pared y publico para las pantallas anchas
+function clubSides() {
+  const rnd = rng(7731), A = FA_MAPS[0].arena, EX = CLUB_EXT, br = ['#2c1214', '#34161a', '#26100f', '#3a1a1c', '#2a1012'];
+  [[-EX - 2, 0], [480, 480 + EX + 2]].forEach(([xa, xb]) => {
+    const w = xb - xa; g.save(); g.beginPath(); g.rect(xa, 0, w, H); g.clip();
+    R(xa, 0, w, H, '#06020a'); R(xa, 0, w, 204, '#1c0a0c');
+    for (let y = 0, r = 0; y < 204; y += 7, r++) for (let x = xa - 18 - (r % 2) * 9; x < xb; x += 18) R(x, y, 17, 6, br[(rnd() * 5) | 0]);
+    R(xa, 0, w, 204, 'rgba(0,0,0,.5)');
+    [-60, 540].forEach(lx => { if (lx < xa - 30 || lx > xb + 30) return; R(lx - 24, 4, 48, 5, '#1c1c20'); R(lx - 18, 9, 36, 3, '#fff2c8'); g.save(); g.globalAlpha = .12; disc(lx, 14, 42, '#ffd890'); g.globalAlpha = .07; disc(lx, 14, 84, '#ffd890'); g.restore(); });
+    [[178, .5], [192, .66], [206, .82]].forEach(([by, f], r) => {
+      for (let x = xa - 6 + (r % 2) * 8; x < xb + 10; x += 15) {
+        const sk = dimHex(FAN_SKIN[(rnd() * FAN_SKIN.length) | 0], f), sh = dimHex(FAN_SHIRT[(rnd() * FAN_SHIRT.length) | 0], f), xx = x + ((rnd() * 4 - 2) | 0);
+        R(xx - 7, by - 24, 14, 26, sh); R(xx - 4, by - 34, 9, 10, sk); R(xx - 5, by - 36, 11, 4, dimHex(FAN_HAIR[(rnd() * FAN_HAIR.length) | 0], f));
+        if (rnd() < .4) { R(xx - 10, by - 38, 3, 14, sk); R(xx - 10, by - 40, 3, 3, sk); }
+        if (rnd() < .3) { R(xx + 8, by - 36, 3, 12, sk); R(xx + 8, by - 38, 3, 3, sk); }
+      }
+    });
+    R(xa, A.floorY + 32, w, 16, 'rgba(0,0,0,.55)'); R(xa, A.floorY + 46, w, H, '#020002');
+    g.restore();
+  });
+}
 function bakeClubBG() {
-  return bake(W, H, () => {
+  const W = 480;                                  // (local) el ring en si mide 480; el lienzo es mas ancho por los lados
+  return bake(W + 2 * CLUB_EXT, H, () => {
+    g.translate(CLUB_EXT, 0); clubSides();
     const rnd = rng(11604), A = FA_MAPS[0].arena;
     R(0, 0, W, H, '#06020a'); R(0, 0, W, 204, '#1c0a0c');
     const br = ['#2c1214', '#34161a', '#26100f', '#3a1a1c', '#2a1012'];
@@ -3107,11 +3131,11 @@ function buildArenaBG() { faBG = faMapBG(FA.mapI || 0); }
    Para agregar otro mapa: una entrada aqui con su funcion bake (dibuja en coordenadas del mundo).
    ===================================================================== */
 const FA_MAPS = [
-  { id: 'club', name: 'RING DEL CLUB', sub: 'EL CLASICO', w: 480, top: 0, h: 270, walls: false, cx: 240, zmin: 1, zmax: 1,
+  { id: 'club', name: 'RING DEL CLUB', sub: 'EL CLASICO', w: 480, bx: -CLUB_EXT, vx0: -CLUB_EXT, vx1: 480 + CLUB_EXT, top: 0, h: 270, walls: false, cx: 240, zmin: 1, zmax: 1,
     arena: { floorY: 222, x0: 76, x1: 404, soft: [{ x0: 108, x1: 204, y: 130 }, { x0: 276, x1: 372, y: 130 }], bl: -30, br: 510, bt: -130, bb: 320 } },
-  { id: 'yamb', name: 'YAMB ROOFTOP', sub: 'ESCENARIO + KIOSKO', w: 860, top: -130, h: 400, walls: true, cx: 480, zmin: 0.68, zmax: 0.78,
+  { id: 'yamb', name: 'YAMB ROOFTOP', sub: 'ESCENARIO + KIOSKO', w: 860, bx: 0, vx0: 0, vx1: 860, top: -130, h: 400, walls: true, cx: 480, zmin: 0.68, zmax: 0.78,
     arena: { floorY: 222, x0: 24, x1: 836, soft: [{ x0: 30, x1: 232, y: 122, roof: true }, { x0: 300, x1: 396, y: 152 }, { x0: 564, x1: 660, y: 152 }], bl: -30, br: 890, bt: -130, bb: 320 } },
-  { id: 'trailer', name: 'TRAILER EN MOVIMIENTO', sub: 'ARRIBA DEL CAMION', w: 640, top: -130, h: 420, walls: false, cx: 296, zmin: 0.75, zmax: 0.8, pre: true,
+  { id: 'trailer', name: 'TRAILER EN MOVIMIENTO', sub: 'ARRIBA DEL CAMION', w: 640, bx: 0, vx0: 0, vx1: 640, top: -130, h: 420, walls: false, cx: 296, zmin: 0.75, zmax: 0.8, pre: true,
     arena: { floorY: 140, x0: 100, x1: 496, soft: [{ x0: 172, x1: 252, y: 98 }, { x0: 338, x1: 418, y: 98 }], bl: -80, br: 720, bt: -140, bb: 286 } },
 ];
 const faBGc = {};
@@ -3338,16 +3362,19 @@ const FA_MAP_DYN = { yamb: yambDyn, trailer: trailerDyn }, FA_MAP_FG = { yamb: y
 /* miniatura del selector de mapa: fondo animado + mapa horneado en una sola imagen */
 function faMapComposite(i) {
   const m = FA_MAPS[i]; if (m._cmp) return m._cmp; const bg = faMapBG(i);
-  return (m._cmp = bake(m.w, m.h, () => { g.save(); g.translate(0, -m.top); if (FA_MAP_PRE[m.id]) FA_MAP_PRE[m.id](2.2); g.drawImage(bg, 0, m.top); if (FA_MAP_DYN[m.id]) FA_MAP_DYN[m.id](2.2); g.restore(); }));
+  return (m._cmp = bake(m.w, m.h, () => { g.save(); g.translate(0, -m.top); if (FA_MAP_PRE[m.id]) FA_MAP_PRE[m.id](2.2); g.drawImage(bg, m.bx || 0, m.top); if (FA_MAP_DYN[m.id]) FA_MAP_DYN[m.id](2.2); g.restore(); }));
 }
 
 /* ---------- camara ---------- */
 const FA_CAM = { x: 240, y: 135, z: 1, init: false, last: 0 };
+const faVx = m => [m.vx0 != null ? m.vx0 : 0, m.vx1 != null ? m.vx1 : m.w];
+const faZoomLo = m => { const v = faVx(m); return Math.max(m.zmin, W / (v[1] - v[0])); };       // la camara nunca ensena mas alla del mapa
+const faCamX = (m, vw, x) => { const v = faVx(m); return (v[1] - v[0]) <= vw ? (v[0] + v[1]) / 2 : Math.max(v[0] + vw / 2, Math.min(v[1] - vw / 2, x)); };
 function faEndCam(c, m) {        // escena final: primero el perdedor en la carretera, luego la camara sube hasta el ganador
   const t = FA.phase === 'fend' ? FA.pt : 99, w = FA.res ? FA.res.w : 0, Wn = FA.f[w], Ls = FA.f[1 - w]; if (!Wn || !Ls) return;
   const u = clamp((t - 3.4) / 2.2, 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, z = 1.5, vw = W / z, vh = H / z;
   const x = Ls.x + (Wn.x - Ls.x) * e, y = (Ls.y - 30) + ((Wn.y - 38) - (Ls.y - 30)) * e;
-  c.z = z; c.x = clamp(x, vw / 2, m.w - vw / 2); c.y = clamp(y, m.top + vh / 2, m.top + m.h - vh / 2); c.init = true;
+  c.z = Math.max(z, faZoomLo(m)); c.x = faCamX(m, W / c.z, x); c.y = clamp(y, m.top + vh / 2, m.top + m.h - vh / 2); c.init = true;
 }
 function faCamStep() {
   const m = FA_MAPS[FA.mapI || 0], c = FA_CAM, f = FA.f; if (!f || f.length < 2) return;
@@ -3356,13 +3383,13 @@ function faCamStep() {
   const al = f.filter(q => q.st !== 'ko'), cf = al.length ? al : f, xs = cf.map(q => q.x), hd = cf.map(q => q.y - 84), ft = cf.map(q => q.y + 6);   // cabeza y pies de los que siguen en pie
   const minX = Math.min(...xs) - 185, maxX = Math.max(...xs) + 185, minY = Math.min(...hd) - 85, maxY = Math.max(...ft) + 50;   // margenes grandes = zoom mas suave
   let z = Math.min(W / Math.max(1, maxX - minX), H / Math.max(1, maxY - minY));
-  z = Math.max(m.zmin, Math.min(m.zmax, z)); z = Math.round(z * 20) / 20;
+  const zlo = faZoomLo(m); z = Math.max(m.zmin, Math.min(m.zmax, z)); z = Math.max(zlo, Math.round(z * 20) / 20);
   const spk = f.some(q => q.st === 'sp' && q.spx && (q.spx.ph === 'barr' || q.spx.ph === 'fin')); if (spk) z = Math.max(z, 1);       // durante el especial la camara se acerca al impacto
   const tx0 = (minX + maxX) / 2, ty0 = (minY + maxY) / 2;
   const k = c.init ? Math.min(1, dt * 6) : 1;
-  c.z += (z - c.z) * (c.init ? Math.min(1, dt * (spk ? 9 : 2.5)) : 1);
+  c.z += (z - c.z) * (c.init ? Math.min(1, dt * (spk ? 9 : 2.5)) : 1); if (c.z < zlo) c.z = zlo;
   const vw = W / c.z, vh = H / c.z;
-  const tx = Math.max(vw / 2, Math.min(m.w - vw / 2, tx0)), ty = Math.max(m.top + vh / 2, Math.min(m.top + m.h - vh / 2, ty0));
+  const tx = faCamX(m, vw, tx0), ty = Math.max(m.top + vh / 2, Math.min(m.top + m.h - vh / 2, ty0));
   c.x += (tx - c.x) * k; c.y += (ty - c.y) * k; c.init = true;
 }
 
@@ -4023,7 +4050,7 @@ function drawSpecialCut(c) {            // entrada del especial: banda a rayas p
   { const rr = rng(((tm * 24) | 0) * 977 + 13); for (let i = 0; i < 18; i++) { const y = top + 4 + rr() * (bh - 8), ln = 30 + rr() * 90, x0 = rr() * W; R(Math.round(x0), Math.round(y), Math.round(ln), 1 + ((rr() * 2) | 0), 'rgba(255,255,255,.75)'); } }
   const pf = spCutFrame(f);
   if (pf.F && pf.el && (pf.el.naturalWidth || pf.el.width)) {
-    const ks = pf.fr.gen ? 2 : 3, ease = 1 - Math.pow(1 - clamp(tm / 0.24, 0, 1), 3), cx = (side > 0 ? 96 : W - 96) - side * 190 * (1 - ease) - side * out * 260;
+    const ks = pf.fr.gen ? 2 : 3, ease = 1 - Math.pow(1 - clamp(tm / 0.24, 0, 1), 3), cx = (side > 0 ? 96 : 384) + UX - side * 190 * (1 - ease) - side * out * 260;
     if (mg) drawMagicCircle(Math.round(cx), top + (bh >> 1), 50 + Math.sin(tm * 8) * 2, tm * 1.6, 1);
     const cvs = faSil(pf.el, pf.F, null, pf.id), blk = faSil(pf.el, pf.F, '#000', pf.id), wh = tm < 0.14 ? faSil(pf.el, pf.F, '#fff', pf.id) : null;
     const dw = pf.F[2] * ks, dh = pf.F[3] * ks, dy = top + bh + 14 - dh, dx = -pf.F[4] * ks;
@@ -4032,7 +4059,7 @@ function drawSpecialCut(c) {            // entrada del especial: banda a rayas p
     g.drawImage(wh || cvs, dx, dy, dw, dh); g.restore();
   }
   if (open > 0.85) {
-    const e2 = 1 - Math.pow(1 - clamp(tm / 0.3, 0, 1), 3), tcx = Math.round((side > 0 ? 342 : 138) + (1 - e2) * side * 280 + side * out * 300), wob = ((tm * 30) | 0) % 2;
+    const e2 = 1 - Math.pow(1 - clamp(tm / 0.3, 0, 1), 3), tcx = Math.round(UX + (side > 0 ? 342 : 138) + (1 - e2) * side * 280 + side * out * 300), wob = ((tm * 30) | 0) % 2;
     const nm = f.name, sn = FA_SPNAME[nm] || 'SUPER GOLPE', sz1 = Math.min(22, Math.floor(250 / Math.max(1, nm.length))), sz2 = Math.min(12, Math.floor(250 / sn.length));
     tagTxt(nm, tcx, top + 12 + wob, CP[6], sz1, CP[7]);
     tagTxt(sn, tcx, top + 12 + sz1 + 14, '#fff', sz2, CP[8]);
@@ -4180,7 +4207,7 @@ function drawEndOverlay() {      // textos de la escena final: PERDISTE (rojo) s
   if (t < 0.4) R(0, 0, W, H, 'rgba(0,0,0,' + (1 - t / 0.4).toFixed(2) + ')');
 }
 function drawHud4() {                          // barras de 3 o 4 peleadores: una columna por jugador
-  const F = FA.f, n = F.length, cw = Math.floor(W / n), my = FA.my || 0, fl = ((time * 8) | 0) & 1, s = Math.max(0, Math.ceil(FA.rt));
+  const F = FA.f, n = F.length, cw = Math.floor(W_MIN / n), my = FA.my || 0, fl = ((time * 8) | 0) & 1, s = Math.max(0, Math.ceil(FA.rt));
   F.forEach((f, i) => {
     const x0 = i * cw + 4, w = cw - 8, c = faCol(f), dead = f.st === 'ko';
     R(i * cw, 0, cw, 34, 'rgba(0,0,0,.4)'); R(i * cw, 0, cw, 2, c);
@@ -4208,10 +4235,10 @@ function drawFightHUD() {
   R(210, 4, 60, 22, 'rgba(0,0,0,.65)'); txtS('ROUND ' + FA.round, 240, 6, P.bone2, 6, 'center'); txtS(((s / 60) | 0) + ':' + String(s % 60).padStart(2, '0'), 240, 15, FA.rt < 10 ? P.red : P.bone, 8, 'center');
   }
   if (FA.msgT > 0) txtS(FA.msg, 240, F.length > 2 ? 78 : 70, FA.msgCol, FA.msgSize || 14, 'center');
-  if (FA.cb && FA.cb.l > 0 && FA.cb.n >= 2) { if (F.length > 2) { const cw4 = Math.floor(W / F.length); txtS(FA.cb.n + ' GOLPES', FA.cb.slot * cw4 + 4, 48, P.gold, 8 + Math.min(4, FA.cb.n)); } else txtS(FA.cb.n + ' GOLPES', FA.cb.slot ? 470 : 10, 40, P.gold, 8 + Math.min(4, FA.cb.n), FA.cb.slot ? 'right' : 'left'); }
+  if (FA.cb && FA.cb.l > 0 && FA.cb.n >= 2) { if (F.length > 2) { const cw4 = Math.floor(W_MIN / F.length); txtS(FA.cb.n + ' GOLPES', FA.cb.slot * cw4 + 4, 48, P.gold, 8 + Math.min(4, FA.cb.n)); } else txtS(FA.cb.n + ' GOLPES', FA.cb.slot ? 470 : 10, 40, P.gold, 8 + Math.min(4, FA.cb.n), FA.cb.slot ? 'right' : 'left'); }
   if (FA.hint > 0 && FA.phase !== 'result') {
     const t = GPD.mode ? ('PALANCA MOVER  ' + gF(0) + ' SALTA  ' + gF(2) + ' GOLPE  ' + gF(3) + ' FUERTE  ' + gF(1) + ' ESQUIVA  ' + gL().lb + ' BLOQUEA  ' + gL().rb + ' ESPECIAL') : isTouch ? 'TOCA LOS BOTONES' : (FA.two ? 'P1: WASD + J K L I U     P2: FLECHAS + , . / ; ENTER' : 'A D MOVER  W SALTAR  J GOLPE  K FUERTE  L ESQUIVAR  I BLOQUEAR  U ESPECIAL');
-    R(0, 258, W, 12, 'rgba(0,0,0,.6)'); txtS(t, 240, 261, P.bone, 6, 'center');
+    R(-UX, 258, W, 12, 'rgba(0,0,0,.6)'); txtS(t, 240, 261, P.bone, 6, 'center');
   }
   if (isTouch) {
     if (!FA_DOM) FA_BTN.forEach(([id, x, y, w, h, label]) => { const on = (id === 'l' && FA.tl) || (id === 'r' && FA.tr) || (id === 'u' && FA.tu) || (id === 'd' && FA.td) || (id === 'block' && FA.tb) || (id === 'special' && FA.f[my] && FA.f[my].sp >= 100 && ((time * 6) | 0) % 2 === 0); R(x, y, w, h, on ? 'rgba(192,0,10,.55)' : 'rgba(0,0,0,.4)'); R(x, y, w, 1, P.bone2); R(x, y + h - 1, w, 1, P.bone2); txt(label, x + w / 2, y + h / 2 - 3, P.bone, 6, 'center'); });
@@ -4219,7 +4246,7 @@ function drawFightHUD() {
   }
   if (FA.phase === 'result') {
     const w = FA.res.w, me = my, win = FA.two ? true : FA.f[w].team === FA.f[me].team, nm = FA.f[w].name, mp4 = F.length > 2;
-    R(0, 0, W, H, 'rgba(0,0,0,.6)'); R(70, 62, 340, 150, '#0a0405'); R(70, 62, 340, 2, win ? P.gold : P.red); R(70, 210, 340, 2, win ? P.gold : P.red);
+    R(-UX, 0, W, H, 'rgba(0,0,0,.6)'); R(70, 62, 340, 150, '#0a0405'); R(70, 62, 340, 2, win ? P.gold : P.red); R(70, 210, 340, 2, win ? P.gold : P.red);
     txtS(FA.two ? 'GANA ' + nm : mp4 ? (win ? (FA.tm === 'teams' ? 'GANO TU EQUIPO' : 'GANASTE') : (FA.tm === 'teams' ? 'GANO EL EQUIPO ' + (FA.f[w].team + 1) : 'GANA ' + nm.slice(0, 12))) : (win ? 'GANASTE' : 'PERDISTE'), 240, 74, win ? P.gold : P.red, mp4 ? 14 : 18, 'center');
     if (mp4) F.forEach((q, i) => txtS('P' + (i + 1) + '  ' + q.name.slice(0, 12) + '   ' + q.wins, 240, 98 + i * 11, faCol(q), 7, 'center'));
     else txtS(FA.f[0].name + '  ' + FA.f[0].wins + ' - ' + FA.f[1].wins + '  ' + FA.f[1].name, 240, 108, P.bone, 8, 'center');
@@ -4230,7 +4257,8 @@ function drawFightHUD() {
   }
 }
 function drawFightPick() {
-  R(0, 0, W, H, '#000'); g.drawImage(faMapBG(0), 0, 0); R(0, 0, W, H, 'rgba(0,0,0,.6)');
+  R(0, 0, W, H, '#000'); g.drawImage(faMapBG(0), UX - CLUB_EXT, 0); R(0, 0, W, H, 'rgba(0,0,0,.6)');
+  g.save(); g.translate(UX, 0);
   const n1 = CHARACTERS[FA.c1].name, n2 = CHARACTERS[FA.c2].name;
   txtS('ELIGE TU PERSONAJE', 240, 8, P.bone, 10, 'center'); txtS('MAPA: < ' + FA_MAPS[FA.mapI || 0].name + ' >   [W][S]', 240, 24, P.gold, 6, 'center');
   faPortrait(FA.c1, 130, 196, 4, 1); faPortrait(FA.c2, 350, 196, 4, -1);
@@ -4241,6 +4269,7 @@ function drawFightPick() {
   txtS(GPD.mode ? ('IZQ/DER ELEGIR   ' + gL().lb + '/' + gL().rb + ' RIVAL   ' + gF(3) + ' 1/2 JUGADORES   ' + gF(0) + ' PELEAR') : isTouch ? 'TOCA UN LADO PARA CAMBIAR - CENTRO: PELEAR' : (FA.two ? '[A][D] P1    [<][>] P2    [TAB] 1 JUGADOR    [E] PELEAR' : '[A][D] TU    [<][>] RIVAL    [TAB] 2 JUGADORES    [E] PELEAR'), 240, 232, P.bone, 6, 'center');
   txtS(FA.two ? '2 JUGADORES' : '1 JUGADOR vs CPU', 240, 246, P.bone2, 6, 'center'); txtS(GPD.mode ? gF(1) + ' VOLVER' : '[ESC] VOLVER', 240, 258, P.bone2, 6, 'center');
   if (isTouch) { R(4, 4, 52, 12, 'rgba(0,0,0,.6)'); txt('SALIR', 30, 7, P.bone2, 5, 'center'); }
+  g.restore();
 }
 function renderFight() {
   g = ctx;
@@ -4253,7 +4282,7 @@ function renderFight() {
   g.imageSmoothingEnabled = cz < 0.995; g.imageSmoothingQuality = 'high';      // zoom fraccionario: reducir con suavizado (a 1x queda nitido)
   const mt = mp.id === 'trailer' ? trailerClock() : time; FA.cz = cz;
   if (FA_MAP_PRE[mp.id]) FA_MAP_PRE[mp.id](mt);
-  g.drawImage(faBG, 0, mp.top);
+  g.drawImage(faBG, mp.bx || 0, mp.top);
   if (mp.id === 'club') for (let i = 0; i < 3; i++) { const sd = Math.floor(time * 6) * 7 + i * 131; if (((sd >> 1) & 3) === 0) R((sd * 53) % 470, 120 + (sd * 17) % 60, 2, 2, '#fff'); }
   if (FA_MAP_DYN[mp.id]) FA_MAP_DYN[mp.id](mt, time);
   { const sf = FA.f.find(q => q.st === 'sp' && q.spx && (q.spx.ph === 'rush' || q.spx.ph === 'barr' || q.spx.ph === 'fin')); if (sf) drawSpBack(sf); }
@@ -4265,11 +4294,11 @@ function renderFight() {
   if (FA.cin) drawSpecialCut(FA.cin);
   if ((FA.flash || 0) > 0) R(0, 0, W, H, 'rgba(255,255,255,' + Math.min(0.5, FA.flash * 1.6).toFixed(2) + ')');
   if (FA.phase === 'ko') R(0, 0, W, H, 'rgba(192,0,10,' + Math.max(0, 0.25 - FA.pt * 0.12).toFixed(2) + ')');
-  if (FA.phase === 'fend') drawEndOverlay(); else drawFightHUD();
+  if (FA.phase === 'fend') drawEndOverlay(); else { g.save(); g.translate(UX, 0); drawFightHUD(); g.restore(); }
 }
 /* tactil */
 (function fightTouchInit() {
-  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width - UX, (e.clientY - r.top) * H / r.height]; };
   const setHold = (id, v) => { if (id === 'l') FA.tl = v; else if (id === 'r') FA.tr = v; else if (id === 'u') FA.tu = v; else if (id === 'd') FA.td = v; else if (id === 'block') FA.tb = v; };
   cv.addEventListener('pointerdown', e => {
     if (mode !== 'fight' || fade.busy) return; e.preventDefault();
@@ -4311,7 +4340,12 @@ function renderFight() {
   }, 80);
 })();
 
-function clampCam(x) { return clamp(x, 0, Math.max(0, scene.w - W)); }
+function clampCam(x) { return scene.w <= W ? (scene.w - W) / 2 : clamp(x, 0, scene.w - W); }
+function sceneSides() {            // sala mas angosta que la pantalla: la pared y el piso se prolongan con la propia sala (columna de pared limpia), mas oscuro hacia afuera
+  const b = scene.baked, c = Math.round(cam), L = -c, Rg = c + W - scene.w;
+  if (L > 0) { ctx.drawImage(b, 2, 0, 1, b.height, -L, 0, L, b.height); R(-L, 0, L, H, 'rgba(0,0,0,.4)'); }
+  if (Rg > 0) { ctx.drawImage(b, scene.w - 4, 0, 1, b.height, scene.w, 0, Rg, b.height); R(scene.w, 0, Rg, H, 'rgba(0,0,0,.4)'); }
+}
 function setScene(id, spawn) {
   scene = SC[id]; const s = spawn || scene.spawn;
   player.sit = null; smk.on = false; smokeP.length = 0; booth.inside = false; high.n = 0; high.lvl = 0; high.hal.length = 0;
@@ -4795,7 +4829,7 @@ $('#lf-buy').addEventListener('click', () => {
 });
 $('#lf-equip').addEventListener('click', () => equipSlot(LEAF_ORDER.indexOf(leafView) + 1));
 /* barra de items (arriba al centro): 1 = cigarro, 2 = bate */
-const hbRect = i => ({ x: 218 + i * 26, y: 4, w: 22, h: 22 });
+const hbRect = i => ({ x: (W >> 1) - 22 + i * 26, y: 4, w: 22, h: 22 });
 const hbVisible = () => leaf.inv.cigarro + leaf.inv.bate > 0 || !!leaf.eq;
 function drawHotbar() {
   if (!hbVisible()) return;
@@ -4855,6 +4889,7 @@ function spKey(e, k) {
 function drawSmokePicker() {
   g = ctx;
   R(0, 0, W, H, 'rgba(0,0,0,.8)');
+  g.save(); g.translate(UX, 0);
   txtS(SP.shop ? 'ELIGE QUE COMPRAR' : 'ELIGE QUE FUMAR', 240, 8, P.bone, 10, 'center'); txtS('CARRITO LEAFWOODS', 240, 24, P.bone2, 6, 'center');
   { const t = String(leaf.coins); txtS(t, 472, 10, P.gold, 8, 'right'); drawCoin(472 - t.length * 8 - 13, 8, 11); }
   const blink = Math.floor(SP.t * 2.5) % 2 === 0;
@@ -4878,10 +4913,11 @@ function drawSmokePicker() {
   txtS(GPD.mode ? ('IZQ/DER ELEGIR    ' + gF(0) + (SP.shop ? ' COMPRAR' : ' FUMAR') + '    ' + gL().lb + '/' + gL().rb + ' DIRECTO') : SP.shop ? (isTouch ? 'TOCA UNO PARA ELEGIR - TOCA OTRA VEZ PARA COMPRAR' : '[A][D] ELEGIR    [E] COMPRAR    [1][2] DIRECTO') : (isTouch ? 'TOCA UNO PARA ELEGIR - TOCA OTRA VEZ PARA FUMAR' : '[A][D] ELEGIR    [E] FUMAR    [1][2] DIRECTO'), 240, 240, P.bone, 6, 'center');
   txtS(GPD.mode ? gF(1) + ' VOLVER' : '[ESC] VOLVER', 240, 254, P.bone2, 6, 'center');
   if (isTouch) { R(4, 4, 52, 12, 'rgba(0,0,0,.6)'); txt('SALIR', 30, 7, P.bone2, 5, 'center'); }
+  g.restore();
 }
 cv.addEventListener('pointerdown', e => {
   if (!SP.on || mode !== 'play') return; e.preventDefault();
-  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width - UX, y = (e.clientY - r.top) * H / r.height;
   if (x < 60 && y < 20) { SP.on = false; return; }
   const t = x < 240 ? 0 : 1; if (SP.sel === t) spConfirm(); else SP.sel = t;
 });
@@ -5751,7 +5787,7 @@ function fmMapThumb(cn, i) {
     c.fillStyle = '#10101a'; [[.25, .25], [.75, .25], [.5, .5], [.25, .75], [.75, .75]].forEach(([u, v]) => { c.beginPath(); c.arc(x + s * u, y + (s - 8) * v, 8, 0, 7); c.fill(); }); return;
   }
   const m = FA_MAPS[i], bg = FA_MAP_PRE[m.id] ? faMapComposite(i) : faMapBG(i), sh = m.h, sw = Math.min(m.w, Math.round(sh * 16 / 9)), sx = i === 0 ? 0 : (m.id === 'trailer' ? 40 : 20);
-  if (m.id === 'club') c.drawImage(bg, 0, 0, m.w, m.h, 0, 0, cn.width, cn.height);
+  if (m.id === 'club') c.drawImage(bg, CLUB_EXT, 0, m.w, m.h, 0, 0, cn.width, cn.height);
   else if (m.id === 'trailer') c.drawImage(bg, 0, 40, 640, 360, 0, 0, cn.width, cn.height);
   else c.drawImage(bg, sx, 0, sw, sh, 0, 0, cn.width, cn.height);
 }
@@ -5963,7 +5999,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zq';
+const BUILD = '20261219zr';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6777,11 +6813,13 @@ function wmDrawLabels() {
 function wmDrawHud() {
   if (!WM.on) return;
   const n = WM.players.size + 1, st = WM.status === 'ONLINE' ? ('M' + (WM.shard + 1) + ' ' + n + '/' + WM_MAX) : WM.status;
+  g.save(); g.translate(UX, 0);
   R(170, 5, 140, 22, 'rgba(0,0,0,.6)');
   txt(st, 175, 8, WM.status === 'ONLINE' ? P.bone : P.bone2, 6);
   const tag = WM.safe ? 'SEGURO' : 'PVP'; txt(tag, 305 - tag.length * 6, 8, WM.safe ? '#6fb3ff' : P.red, 6);
   if (wmHasGun()) { R(170, 27, 140, 10, '#0a0102'); for (let i = 0; i < GUN_MAG; i++) R(176 + i * 5, 28, 3, 7, i < WM.ammo ? '#ffd060' : '#3a2a10'); txt(WM.reload > 0 ? 'RECARGANDO' : 'X' + WM.reserve + '  R', 176 + GUN_MAG * 5 + 4, 29, WM.reload > 0 ? P.gold : P.bone, 6); }
   R(175, 18, 130, 6, '#000'); R(176, 19, 128, 4, '#3a0006'); R(176, 19, Math.round(128 * Math.max(0, WM.hp) / WM_HP), 4, WM.hp > 35 ? '#3ac04a' : '#d02020');
+  g.restore();
   const now = time, live = WM.chatOpen ? 10 : 6; let y = 38; const vis = WM.log.filter(l => WM.chatOpen || now - l.t < 9).slice(-live);
   vis.forEach(l => {
     const a = WM.chatOpen ? 1 : clamp((9 - (now - l.t)) / 2, 0, 1), s = (l.n ? l.n + ': ' : '') + l.m, bw = s.length * 6 + 6;
@@ -6790,7 +6828,7 @@ function wmDrawHud() {
     g.globalAlpha = 1; y += 10;
   });
   if (WM.dead) {
-    R(0, 100, W, 46, 'rgba(0,0,0,.7)'); txtS('TE NOQUEARON', 240, 108, P.red, 10, 'center'); txtS('REAPARECES EN ' + Math.max(1, Math.ceil(WM.deadT)), 240, 126, P.bone, 7, 'center');
+    R(0, 100, W, 46, 'rgba(0,0,0,.7)'); txtS('TE NOQUEARON', W >> 1, 108, P.red, 10, 'center'); txtS('REAPARECES EN ' + Math.max(1, Math.ceil(WM.deadT)), W >> 1, 126, P.bone, 7, 'center');
   }
 }
 
@@ -6891,6 +6929,7 @@ function render() {
   if (scene.bg) scene.bg(cam);
   ctx.save(); ctx.translate(-Math.round(cam), 0);
   ctx.drawImage(scene.baked, 0, 0);
+  if (cam < 0 || cam + W > scene.w) sceneSides();
   if (scene.dyn) scene.dyn();
   const list = scene.props.slice(); list.push({ y: player.y, draw: drawPlayer });
   if (WM.on) { const sc = wmScene(); WM.players.forEach(p => { if (p.sc === sc) { list.push({ y: p.y, draw: () => wmDrawRemote(p) }); if (p.gn && !p.dd) list.push({ y: p.y + 0.2, draw: () => wmDrawGunItem(p.x, p.y, p.z, p.d, time - (p.flS || -9) < 0.1, p.c) }); } });
@@ -6916,7 +6955,6 @@ function frame(ts) {
   if (mode !== bgmLastMode) { if (mode === 'title' && bgm.paused) { try { bgm.currentTime = 0; } catch (e) {} } bgmLastMode = mode; bgmSync(); }
   try { gpdPoll(); } catch (err) { console.error(err); }
   try { update(dt); render(); } catch (err) { console.error(err); }
-  try { ambTick(); } catch (err) { console.error(err); }
   requestAnimationFrame(frame);
 }
 
@@ -6935,9 +6973,18 @@ function ambTick() {
   if (dy > 0.5) { ambC.drawImage(cv, 0, 0, W, 8, dx, 0, dw, dy); ambC.drawImage(cv, 0, H - 8, W, 8, dx, dy + dh, dw, ah - dy - dh); }
 }
 
+function setW(w) {                 // ancho logico segun la proporcion de la ventana: la ventana ancha ve mas mundo real a los lados
+  if (w === W) return;
+  W = w; UX = Math.floor((W - W_MIN) / 2);
+  cv.width = W; ctx.imageSmoothingEnabled = false;
+  hiBuf.width = W; hiX.imageSmoothingEnabled = false;
+  if (scan) buildOverlays();
+  if (scene && mode !== 'fight') cam = clampCam(player.x - W / 2);
+}
 function layout() {
   const vw = window.innerWidth, vh = window.innerHeight;
-  let s = Math.min(vw / W, vh / H); if (s >= 2) s = Math.floor(s);
+  setW(clamp(Math.round(vw / (vh / H)), W_MIN, W_MAX));
+  const s = Math.min(vw / W, vh / H);
   cv.style.width = Math.round(W * s) + 'px'; cv.style.height = Math.round(H * s) + 'px';
   const vv = window.visualViewport, ds = document.documentElement.style; ds.setProperty('--vvh', Math.round(vv ? vv.height : vh) + 'px'); ds.setProperty('--vvt', Math.round(vv ? vv.offsetTop : 0) + 'px');
 }
