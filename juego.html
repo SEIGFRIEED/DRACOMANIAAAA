@@ -19,7 +19,9 @@
 html,body{width:100%;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font-family:'Press Start 2P',monospace;color:var(--bone)}
 #stage{position:fixed;inset:0;display:grid;place-items:center}
-#game{display:block;image-rendering:pixelated;outline:none;background:#000}
+#game{display:block;position:relative;z-index:1;image-rendering:pixelated;outline:none;background:#000;box-shadow:0 0 36px 8px rgba(0,0,0,.55)}
+/* relleno de las franjas negras: copia borrosa del juego que se extiende por los lados (los personajes no se estiran) */
+#amb{position:absolute;left:-24px;top:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none;filter:blur(14px) brightness(1.1) saturate(1.15)}
 [hidden]{display:none !important}
 
 /* ---------- overlays ---------- */
@@ -422,7 +424,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="game" width="480" height="270" tabindex="0"></canvas></div>
+<div id="stage"><canvas id="amb" aria-hidden="true"></canvas><canvas id="game" width="480" height="270" tabindex="0"></canvas></div>
 
 <div id="touch" aria-hidden="true">
   <div id="joy"><div id="knob"></div></div>
@@ -836,14 +838,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zn' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zn' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zo' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zo' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zn',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zo',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -874,19 +876,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zn',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zn',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zn',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zn',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zn',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zn',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zn',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zn',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zn',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zn',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zn',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zn',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zn',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zo',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zo',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zo',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zo',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zo',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zo',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zo',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zo',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zo',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zo',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zo',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zo',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zo',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -925,7 +927,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zn',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zo',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -5815,7 +5817,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zn';
+const BUILD = '20261219zo';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6768,7 +6770,23 @@ function frame(ts) {
   if (mode !== bgmLastMode) { if (mode === 'title' && bgm.paused) { try { bgm.currentTime = 0; } catch (e) {} } bgmLastMode = mode; bgmSync(); }
   try { gpdPoll(); } catch (err) { console.error(err); }
   try { update(dt); render(); } catch (err) { console.error(err); }
+  try { ambTick(); } catch (err) { console.error(err); }
   requestAnimationFrame(frame);
+}
+
+/* franjas laterales/superiores: se rellenan con los bordes del propio juego, difuminados (cada 3 cuadros) */
+const ambCv = document.getElementById('amb'), ambC = ambCv.getContext('2d'); let ambN = 0;
+function ambTick() {
+  if ((ambN++ % 3) !== 0) return;
+  const vw = window.innerWidth, vh = window.innerHeight, cw = parseFloat(cv.style.width) || vw, ch = parseFloat(cv.style.height) || vh;
+  if (vw - cw < 2 && vh - ch < 2) { ambCv.hidden = true; return; } ambCv.hidden = false;
+  const aw = 96, ah = Math.max(8, Math.round(aw * vh / vw));
+  if (ambCv.width !== aw || ambCv.height !== ah) { ambCv.width = aw; ambCv.height = ah; }
+  const sx = aw / vw, sy = ah / vh, dw = cw * sx, dh = ch * sy, dx = (aw - dw) / 2, dy = (ah - dh) / 2;
+  ambC.imageSmoothingEnabled = true; ambC.clearRect(0, 0, aw, ah);
+  ambC.drawImage(cv, dx, dy, dw, dh);
+  if (dx > 0.5) { ambC.drawImage(cv, 0, 0, 12, H, 0, dy, dx, dh); ambC.drawImage(cv, W - 12, 0, 12, H, dx + dw, dy, aw - dx - dw, dh); }
+  if (dy > 0.5) { ambC.drawImage(cv, 0, 0, W, 8, dx, 0, dw, dy); ambC.drawImage(cv, 0, H - 8, W, 8, dx, dy + dh, dw, ah - dy - dh); }
 }
 
 function layout() {
