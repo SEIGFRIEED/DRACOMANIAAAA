@@ -318,7 +318,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--red)
 .fm-pan4.off{opacity:.45}
 .fm-pan4 .fm-cv{width:9.2cqw;height:8.2cqw;align-self:flex-end;flex:none}
 .fm-pan4 .inf{flex:1;min-width:0;display:flex;flex-direction:column;gap:.7cqw}
-.fm-pan4 .pan-tag{font-size:.85cqw;color:var(--pc)}
+.fm-pan4 .pan-tag{font-size:.85cqw;line-height:1.35;color:var(--pc)}
 .fm-pan4 .pan-name{font-size:1.4cqw}
 .fm-pan4 .pan-st{font-size:.9cqw}
 .fm-bar4{position:absolute;left:0;right:0;top:36cqw;display:flex;gap:1.4cqw;justify-content:center;align-items:center}
@@ -836,14 +836,14 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zm' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zm' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zn' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zn' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zm',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zn',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -874,19 +874,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zm',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zm',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zm',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zm',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zm',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zm',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zm',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zm',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zm',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zm',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zm',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zm',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zm',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zn',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zn',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zn',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zn',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zn',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zn',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zn',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zn',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zn',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zn',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zn',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zn',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zn',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -925,7 +925,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zm',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zn',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -5528,6 +5528,13 @@ function fmScrSelect(o) {
 }
 
 /* ---------- SALA ONLINE: hasta 4 jugadores ---------- */
+/* nombre en los paneles de 4 jugadores (angostos): se achica segun el largo y, si tiene espacio, pasa a dos lineas */
+function fmFitName4(el, txt) {
+  el.textContent = txt;
+  const words = txt.split(' '), wrap = txt.length > 8 && words.length > 1, L = wrap ? Math.max.apply(null, words.map(w => w.length)) : Math.max(1, txt.length);
+  el.style.whiteSpace = wrap ? 'normal' : 'nowrap'; el.style.lineHeight = wrap ? '1.15' : '';
+  el.style.fontSize = Math.min(1.5, 10 / L).toFixed(2) + 'cqw';
+}
 function fmScrSelectNet(o) {
   const kind = o.kind, host = kind === 'host', me = host ? 0 : NET.my; FM.kind = kind;
   const kp = FM.keep && FM.keep.kind === kind ? FM.keep.c : null, L = NET.lob;
@@ -5580,8 +5587,7 @@ function fmSelRefreshNet(S) {
     const sl = S.slots[i], p = FM.pan[i], ci = sl.ci, h = here(i);
     p.root.classList.toggle('act', i === S.me); p.root.classList.toggle('off', !h);
     p.tag.textContent = (teams ? 'EQ ' + (i < 2 ? 1 : 2) + ' - ' : '') + 'J' + (i + 1) + (i === 0 ? ' ANFITRION' : '') + (i === S.me ? ' - TU' : '');
-    p.name.textContent = !h ? 'LIBRE' : ci >= 0 ? CHARACTERS[ci].name : ci === -2 ? 'ALEATORIO' : '???';
-    p.name.style.fontSize = Math.min(1.5, 13 / Math.max(1, p.name.textContent.length)).toFixed(2) + 'cqw';
+    fmFitName4(p.name, !h ? 'LIBRE' : ci >= 0 ? CHARACTERS[ci].name : ci === -2 ? 'ALEATORIO' : '???');
     p.st.textContent = !h ? 'ESPERANDO...' : sl.locked ? 'LISTO' : 'ELIGIENDO...'; p.st.classList.toggle('ok', h && !!sl.locked);
   });
   const lbl = FM.btnMain && FM.btnMain.firstChild; if (lbl) lbl.textContent = S.slots[S.me].locked ? 'CANCELAR' : 'LISTO';
@@ -5809,7 +5815,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zm';
+const BUILD = '20261219zn';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
