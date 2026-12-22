@@ -2746,3 +2746,134 @@ init();
   document.getElementById("window-juego")?.addEventListener("pointerenter", refocus);
   window.addEventListener("focus", () => window.setTimeout(refocus, 30));
 })();
+
+/* ===== INSTALAR APP + service worker (no toca el juego) ===== */
+(function () {
+  "use strict";
+
+  // 1) Service worker: permite instalar la web y abrirla sin internet si ya se visito
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  var dialog = document.getElementById("install-dialog");
+  if (!dialog) return;
+  var lead = document.getElementById("install-lead");
+  var steps = document.getElementById("install-steps");
+  var note = document.getElementById("install-note");
+  var goBtn = document.getElementById("install-go");
+  var openers = Array.prototype.slice.call(document.querySelectorAll("[data-install-open]"));
+  var deferred = null;
+
+  function isStandalone() {
+    try {
+      if (window.navigator.standalone === true) return true;
+      return ["standalone", "fullscreen", "minimal-ui"].some(function (m) {
+        return window.matchMedia("(display-mode: " + m + ")").matches;
+      });
+    } catch (e) { return false; }
+  }
+
+  function platform() {
+    var ua = navigator.userAgent || "";
+    var iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/.test(ua) || iPadOS) return "ios";
+    if (/Android/.test(ua)) return "android";
+    return "desktop";
+  }
+
+  function refreshOpeners() {
+    var hide = isStandalone();
+    openers.forEach(function (b) { b.hidden = hide; });
+  }
+
+  function fill(text, list, noteText) {
+    lead.textContent = text;
+    steps.innerHTML = "";
+    (list || []).forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      steps.appendChild(li);
+    });
+    note.textContent = noteText || "";
+  }
+
+  function render() {
+    var p = platform();
+    var inApp = /FBAN|FBAV|Instagram|TikTok|Line\/|; wv\)/.test(navigator.userAgent || "");
+    goBtn.hidden = true;
+    if (deferred) {
+      fill("Instala DRACOMANIA como app: queda en tu pantalla de inicio y abre a pantalla completa.", [], "");
+      goBtn.hidden = false;
+    } else if (p === "ios") {
+      fill("En iPhone / iPad se instala desde Safari:", [
+        "Abre dracomania.com en Safari (no dentro de Instagram, TikTok ni otro navegador).",
+        "Toca el botón Compartir (el cuadrito con la flecha hacia arriba).",
+        "Baja y toca 'Añadir a pantalla de inicio'.",
+        "Toca 'Añadir'. Listo: aparece el ícono de DRACOMANIA."
+      ], inApp ? "Parece que estás dentro de otra app: abre el enlace en Safari." : "");
+    } else if (p === "android") {
+      fill("En Android se instala desde Chrome:", [
+        "Toca el menú de los tres puntos (arriba a la derecha).",
+        "Toca 'Instalar app' o 'Añadir a pantalla de inicio'.",
+        "Confirma. Aparece el ícono de DRACOMANIA."
+      ], inApp ? "Parece que estás dentro de otra app: abre el enlace en Chrome." : "Si no aparece la opción, recarga la página e intenta de nuevo.");
+    } else {
+      fill("En PC se instala desde Chrome o Edge:", [
+        "Busca el ícono de instalar al final de la barra de direcciones, o abre el menú del navegador.",
+        "Elige 'Instalar DRACOMANIA'.",
+        "Se abre como programa propio y queda en tu escritorio."
+      ], "Firefox y Safari de Mac no instalan webs como app.");
+    }
+  }
+
+  function open() { render(); dialog.hidden = false; }
+  function close() { dialog.hidden = true; }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!dialog.hidden) render();
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferred = null;
+    refreshOpeners();
+    close();
+  });
+
+  openers.forEach(function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var menu = document.getElementById("start-menu");
+      var sb = document.getElementById("start-button");
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        if (sb) sb.classList.remove("is-open");
+      }
+      open();
+    });
+  });
+
+  Array.prototype.forEach.call(dialog.querySelectorAll("[data-install-close]"), function (b) {
+    b.addEventListener("click", close);
+  });
+  dialog.addEventListener("click", function (ev) { if (ev.target === dialog) close(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !dialog.hidden) close(); });
+
+  goBtn.addEventListener("click", function () {
+    if (!deferred) return;
+    var d = deferred;
+    deferred = null;
+    goBtn.hidden = true;
+    d.prompt();
+    if (d.userChoice) d.userChoice.then(function () { refreshOpeners(); close(); }).catch(function () {});
+  });
+
+  refreshOpeners();
+  try {
+    window.matchMedia("(display-mode: standalone)").addEventListener("change", refreshOpeners);
+  } catch (e) {}
+})();

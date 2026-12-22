@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219zs" />
+  <link rel="stylesheet" href="styles.css?v=20261219zt" />
 </head>
 <body>
   <section class="orientation-gate" id="orientation-gate" aria-live="polite" hidden>
@@ -83,6 +83,17 @@
           <span class="desktop-icon-art icon-store" aria-hidden="true"></span>
           <span class="desktop-icon-label">TIENDA</span>
         </button>
+
+        <button
+          class="desktop-icon game-target"
+          data-install-open
+          data-game-id="desktop-instalar"
+          type="button"
+          hidden
+        >
+          <span class="desktop-icon-art icon-install" aria-hidden="true"></span>
+          <span class="desktop-icon-label">INSTALAR</span>
+        </button>
       </nav>
 
       <footer class="desktop-taskbar-shell">
@@ -111,6 +122,11 @@
               <button class="start-menu-item game-target" data-start-launch="tienda" data-game-id="start-tienda" type="button">
                 <span class="start-menu-item-art icon-store" aria-hidden="true"></span>
                 <span>DRACOMANIA TIENDA</span>
+              </button>
+
+              <button class="start-menu-item game-target" data-install-open data-game-id="start-instalar" type="button" hidden>
+                <span class="start-menu-item-art icon-install" aria-hidden="true"></span>
+                <span>INSTALAR APP</span>
               </button>
             </div>
           </div>
@@ -352,7 +368,7 @@
           </header>
 
           <div class="system-window-body">
-            <iframe class="system-program-frame" id="game-frame" title="JUEGO.EXE" src="juego.html?v=20261219zs" allow="autoplay; fullscreen; microphone; gamepad"></iframe>
+            <iframe class="system-program-frame" id="game-frame" title="JUEGO.EXE" src="juego.html?v=20261219zt" allow="autoplay; fullscreen; microphone; gamepad"></iframe>
           </div>
         </section>
       </section>
@@ -477,7 +493,7 @@
 
                   <article class="store-product" data-store-product="gorra" data-store-name="GORRA" data-store-price="3000" data-store-sizes="UNICA">
                     <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
-                      <img src="assets/store/gorra.png?v=20261219zs" alt="" width="512" height="512" />
+                      <img src="assets/store/gorra.png?v=20261219zt" alt="" width="512" height="512" />
                     </div>
                     <div class="store-product-copy">
                       <h3>GORRA</h3>
@@ -492,7 +508,7 @@
 
                   <article class="store-product" data-store-product="gorra-voltic-azul" data-store-name="GORRA VOLTIC AZUL" data-store-price="3000" data-store-sizes="UNICA">
                     <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
-                      <img src="assets/store/gorra-voltic-azul.png?v=20261219zs" alt="" width="512" height="512" />
+                      <img src="assets/store/gorra-voltic-azul.png?v=20261219zt" alt="" width="512" height="512" />
                     </div>
                     <div class="store-product-copy">
                       <h3>GORRA VOLTIC AZUL</h3>
@@ -507,7 +523,7 @@
 
                   <article class="store-product" data-store-product="gorra-voltic-cafe" data-store-name="GORRA VOLTIC CAFE" data-store-price="3000" data-store-sizes="UNICA">
                     <div class="store-product-preview store-product-photo store-product-photo-transparent" aria-hidden="true">
-                      <img src="assets/store/gorra-voltic-cafe.png?v=20261219zs" alt="" width="512" height="512" />
+                      <img src="assets/store/gorra-voltic-cafe.png?v=20261219zt" alt="" width="512" height="512" />
                     </div>
                     <div class="store-product-copy">
                       <h3>GORRA VOLTIC CAFE</h3>
@@ -639,6 +655,29 @@
     </section>
   </main>
 
-  <script src="script.js?v=20260727c"></script>
+  <div class="install-dialog" id="install-dialog" role="dialog" aria-modal="true" aria-labelledby="install-title" hidden>
+    <div class="install-card">
+      <header class="xp-titlebar">
+        <div class="xp-title-left">
+          <span class="xp-app-icon" aria-hidden="true"></span>
+          <span id="install-title">INSTALAR.EXE</span>
+        </div>
+        <div class="xp-window-actions">
+          <button class="xp-action xp-close" data-install-close type="button" aria-label="Cerrar">&times;</button>
+        </div>
+      </header>
+      <div class="install-body">
+        <p class="install-lead" id="install-lead"></p>
+        <ol class="install-steps" id="install-steps"></ol>
+        <p class="install-note" id="install-note"></p>
+        <div class="install-actions">
+          <button class="install-btn install-btn-main" id="install-go" type="button" hidden>INSTALAR AHORA</button>
+          <button class="install-btn" data-install-close type="button">CERRAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261219zt"></script>
 </body>
 </html>
