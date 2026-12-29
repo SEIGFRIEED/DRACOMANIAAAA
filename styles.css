@@ -31,7 +31,7 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --taskbar-height: 40px;
-      --site-cursor: url("assets/system/site-cursor.png?v=20260615a") 1 1, auto;
+      --site-cursor: url("assets/system/site-cursor-hand.png?v=20261229a") 1 1, auto;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -4859,9 +4859,9 @@
     .icon-install {
       width: 48px;
       height: 48px;
-      background: center / contain no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%23000'/><rect x='1' y='1' width='14' height='14' fill='%23c0000a'/><rect x='2' y='2' width='12' height='12' fill='%23240002'/><rect x='7' y='3' width='2' height='5' fill='%23c4b49a'/><rect x='5' y='8' width='6' height='1' fill='%23c4b49a'/><rect x='6' y='9' width='4' height='1' fill='%23c4b49a'/><rect x='7' y='10' width='2' height='1' fill='%23c4b49a'/><rect x='4' y='12' width='8' height='1' fill='%23c4b49a'/><rect x='4' y='11' width='1' height='1' fill='%23c4b49a'/><rect x='11' y='11' width='1' height='1' fill='%23c4b49a'/></svg>");
+      background: center / contain no-repeat url("assets/system/install-icon-24.svg?v=20261229a");
       image-rendering: pixelated;
-      filter: drop-shadow(2px 2px 0 #000000);
+      filter: none;
     }
 
     .icon-install::before,
@@ -4872,6 +4872,7 @@
     .start-menu-item .icon-install {
       width: 32px;
       height: 32px;
+      background-image: url("assets/system/install-icon.svg?v=20261229a");
     }
 
     .desktop-icon[hidden],
