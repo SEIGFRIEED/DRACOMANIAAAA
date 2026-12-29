@@ -808,20 +808,19 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
   </div>
 </div>
 
-<!-- SKATES (tienda) -->
+<!-- PATINETAS (tienda) -->
 <div class="ov" id="ov-skate" hidden>
   <div class="win">
-    <div class="tb"><span>SKATES.EXE</span><button class="btn xs" data-close type="button" aria-label="Cerrar">&times;</button></div>
+    <div class="tb"><span>PATINETAS.EXE</span><button class="btn xs" data-close type="button" aria-label="Cerrar">&times;</button></div>
     <div class="body">
-      <div class="sh-img"><canvas id="sk-icon" width="24" height="24" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
+      <div class="sh-img"><canvas id="sk-icon" width="48" height="48" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
       <div class="sh-info">
-        <div class="k">DRACOMANIA SHOP</div>
-        <h3>SKATES</h3>
+        <div class="row" style="align-items:center;flex-wrap:nowrap"><button class="btn xs" id="sk-prev" type="button" aria-label="Anterior">&lt;</button><h3 id="sk-name" style="flex:1;text-align:center">-</h3><button class="btn xs" id="sk-next" type="button" aria-label="Siguiente">&gt;</button></div>
         <div class="sh-price" id="sk-price">40 VOLTIC COINS</div>
         <div class="k" id="sk-have"></div>
         <div class="row">
           <button class="btn pri" id="sk-buy" type="button">COMPRAR</button>
-          <button class="btn" id="sk-equip" type="button">PONER [3]</button>
+          <button class="btn" id="sk-equip" type="button">USAR [3]</button>
           <button class="btn" data-close type="button">CERRAR</button>
         </div>
         <p id="sk-msg" style="font-size:11px;font-weight:700;color:#000080;min-height:14px"></p>
@@ -878,15 +877,15 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zy' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zy' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zz' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zz' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
-  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zy',
+  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zz',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zy',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zz',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -917,19 +916,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zy',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zy',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zy',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zy',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zy',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zy',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zy',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zy',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zy',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zy',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zy',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zy',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zy',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zz',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zz',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zz',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zz',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zz',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zz',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zz',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zz',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zz',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zz',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zz',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zz',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zz',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -968,7 +967,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zy',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zz',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -1086,7 +1085,26 @@ function imgCover(o, x, y, w, h, sy0, sh0) {
 let time = 0, mode = 'title', cam = 0, scene = null;
 const SC = {};
 const player = { x: 90, y: 214, z: 0, vz: 0, dir: 1, anim: 0, moving: false, run: false, hurt: 0, skl: 0 };
-const skv = { x: 0, y: 0 };      // velocidad al patinar (skates)
+const skv = { x: 0, y: 0 };      // velocidad al patinar (patineta)
+const SKL = 6;                   // el sprite sube 6 px: patineta debajo de los pies
+const BOARD_ORDER = ['voltic', 'dracomania', 'volticmania', 'pulse'];
+const BOARD_DEF = {
+  voltic:      { name: 'VOLTIC BOARD',      price: 40, deck: '#17181c', edge: '#34363e', band: '#8c8a52', logo: 'volticlogo', tint: null },
+  dracomania:  { name: 'DRACOMANIA BOARD',  price: 40, deck: '#b0000c', edge: '#e0202c', band: '#1a0002', logo: 'logoMini',   tint: '#f2eee4' },
+  volticmania: { name: 'VOLTICMANIA BOARD', price: 40, deck: '#1b3f9a', edge: '#3a66d0', band: '#f2eee4', logo: 'volticlogo', tint: '#f2eee4' },
+  pulse:       { name: 'PULSE BOARD',       price: 40, deck: '#d8cfb8', edge: '#f2ecdc', band: '#14090a', logo: 'volticlogo', tint: '#14090a' },
+};
+/* logo del diseno ya reducido a su tamano final (suavizado una sola vez, luego se dibuja 1:1 sin borrosidad) */
+const logoPxCache = {};
+function logoPx(id, sz) {
+  const k = id + sz; if (logoPxCache[k]) return logoPxCache[k];
+  const d = BOARD_DEF[id], src = d && IMG[d.logo]; if (!src || !src.ok || !src.el.naturalWidth) return null;
+  const c = document.createElement('canvas'); c.width = sz; c.height = sz; const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  const sc = Math.min(sz / src.el.naturalWidth, sz / src.el.naturalHeight), w = src.el.naturalWidth * sc, h = src.el.naturalHeight * sc;
+  x.drawImage(src.el, (sz - w) / 2, (sz - h) / 2, w, h);
+  if (d.tint) { x.globalCompositeOperation = 'source-in'; x.fillStyle = d.tint; x.fillRect(0, 0, sz, sz); }
+  return (logoPxCache[k] = c);
+}
 const ui = { open: null };
 const booth = { inside: false, rec: false, mr: null, stream: null, chunks: [], takes: [], n: 0, t0: 0, ctxA: null, an: null, data: null, level: 0, bg: false, wasPlaying: false, pb: null, pbId: 0 };
 const smk = { kind: 'cigarro', left: 0, on: false, puffT: 0, next: 2, emit: 0, exhaled: true, hm: 0 };
@@ -1339,21 +1357,22 @@ function drawSprite(key, x, y, dir, idx, z, lift) {
   g.drawImage(IMG[key].el, f[0], f[1], f[2], f[3], -f[4], -f[3], f[2], f[3]);
   g.restore();
 }
-/* SKATES: placa + 4 ruedas rojas DEBAJO de los pies (el sprite sube 4 px). x,y = pies; z = salto */
-function drawSkates(x, y, z, rolling, run) {
-  const bx = Math.round(x), by = Math.round(y - (z || 0)), ph = rolling ? (Math.floor(time * (run ? 18 : 11)) & 1) : 0;
-  R(bx - 8, by - 4, 16, 1, '#000'); R(bx - 7, by - 4, 14, 1, '#a8a8b0');
-  [-7, -3, 1, 5].forEach((o, i) => {
-    R(bx + o, by - 3, 3, 3, P.red); R(bx + o, by - 3, 1, 1, '#ff6a6a');
-    R(bx + o, by - 1, 1, 1, '#000'); R(bx + o + 2, by - 1, 1, 1, '#000');
-    R(bx + o + 1, by - 2, 1, 1, ((i + ph) & 1) ? '#f2eee4' : '#4a0004');
+/* PATINETA: tabla + 2 ruedas DEBAJO de los pies (el sprite sube SKL px). x,y = pies; z = salto; id = diseno */
+function drawSkates(x, y, z, rolling, run, id) {
+  const d = BOARD_DEF[id] || BOARD_DEF.voltic, bx = Math.round(x), by = Math.round(y - (z || 0)), ph = rolling ? (Math.floor(time * (run ? 18 : 11)) & 1) : 0;
+  R(bx - 12, by - 7, 2, 1, d.deck); R(bx + 10, by - 7, 2, 1, d.deck);                  // punta y cola levantadas
+  R(bx - 11, by - 6, 22, 1, d.edge); R(bx - 11, by - 5, 22, 1, d.deck); R(bx - 11, by - 5, 3, 1, d.band); R(bx + 8, by - 5, 3, 1, d.band);
+  [-8, 5].forEach(o => {
+    R(bx + o + 1, by - 4, 2, 1, '#9a9aa2');                                            // eje
+    R(bx + o + 1, by - 3, 2, 1, '#f2eee4'); R(bx + o, by - 2, 4, 1, '#f2eee4'); R(bx + o + 1, by - 1, 2, 1, '#f2eee4');
+    R(bx + o + 1 + ph, by - 2, 1, 1, '#8a8a92');                                       // buje (gira al rodar)
   });
 }
 function drawPlayer() {
   if (!WM.on) { drawPlayer0(); return; }
   if (booth.inside) return;
   const key = spriteOf(CHARACTERS[curChar]); if (WM.sp > 0 && Math.floor(time * 10) % 2) g.globalAlpha = 0.4;
-  if (key && !player.sit) { const pose = wmPose(key, { dead: WM.dead, deadAge: 3 - WM.deadT, atking: WM.atk > 0, atkAge: 0.34 - WM.atk, hurtAge: player.hurt > 0 ? 0.35 - player.hurt : -1 }); if (pose) { const L = player.skl | 0; wmDrawPose(key, pose, player.x, player.y, player.dir, player.z, L); if (L && !WM.dead) drawSkates(player.x, player.y, player.z, false, false); g.globalAlpha = 1; return; } }
+  if (key && !player.sit) { const pose = wmPose(key, { dead: WM.dead, deadAge: 3 - WM.deadT, atking: WM.atk > 0, atkAge: 0.34 - WM.atk, hurtAge: player.hurt > 0 ? 0.35 - player.hurt : -1 }); if (pose) { const L = player.skl | 0; wmDrawPose(key, pose, player.x, player.y, player.dir, player.z, L); if (L && !WM.dead) drawSkates(player.x, player.y, player.z, false, false, leaf.skate.board); g.globalAlpha = 1; return; } }
   if (!key && WM.dead) { g.save(); g.translate(Math.round(player.x), Math.round(player.y)); g.rotate(-Math.PI / 2 * player.dir); drawChar(0, 0, player.dir, 0, false, PAL_PLAYER, 0); g.restore(); g.globalAlpha = 1; return; }
   drawPlayer0(); g.globalAlpha = 1;
 }
@@ -1366,7 +1385,7 @@ function drawPlayer0() {
   if (ssNow) drawStandSmoke(ssNow);
   else if (key) drawSprite(key, player.x, player.y, player.dir, sprIdx(key, player.moving, player.run, Math.floor(player.anim), player.z, player.vz, player.hurt), player.z, L);
   else drawChar(player.x, player.y, player.dir, Math.floor(player.anim), player.moving, PAL_PLAYER, player.z + L);
-  if (L) drawSkates(player.x, player.y, player.z, player.moving || Math.hypot(skv.x, skv.y) > 8, player.run);
+  if (L) drawSkates(player.x, player.y, player.z, player.moving || Math.hypot(skv.x, skv.y) > 8, player.run, leaf.skate.board);
   drawHeld();
 }
 /* Parado: el cigarro / bate va PEGADO A LA BOCA (la boca se busca en el cuadro actual del sprite). */
@@ -2500,6 +2519,44 @@ function buildEstudio() {
 /* =====================================================================
    ESCENA: TIENDA
    ===================================================================== */
+/* PARED DE PATINETAS (estilo tienda de skate): tablas horizontales colgadas de dos rieles, con sus ruedas */
+const WALL_COLS = [['voltic', 'stripes', 'dracomania', 'half', 'pulse', 'check', 'volticmania', 'olive', 'voltic'],
+                   ['dracomania', 'olive', 'pulse', 'stripes', 'volticmania', 'half', 'voltic', 'check', 'dracomania']];
+const WALL_RAIL = [58, 108], WALL_Y0 = 40, WALL_PITCH = 13, WALL_BW = 42, WALL_BH = 9;
+function deckPaint(x, y, kind) {
+  const w = WALL_BW, h = WALL_BH, ins = [2, 1, 0, 0, 0, 0, 0, 1, 2], d = BOARD_DEF[kind];
+  R(x + 2, y - 1, w - 4, 1, '#000'); R(x + 2, y + h, w - 4, 1, '#000'); ins.forEach((e, j) => R(x + e - 1, y + j, w - 2 * e + 2, 1, '#000'));
+  const col = (i, j) => {
+    if (d) return (i < 4 || i >= w - 4) && j >= 3 && j <= 5 ? d.band : (j === 0 ? d.edge : d.deck);
+    if (kind === 'stripes') return Math.floor(i / 3) % 2 ? '#17181c' : '#b0000c';
+    if (kind === 'half') return i === 20 || i === 21 ? '#f2eee4' : (i < 21 ? '#17181c' : '#b0000c');
+    if (kind === 'check') return (Math.floor(i / 3) + Math.floor(j / 3)) % 2 ? '#14090a' : '#e8e2d2';
+    return (j >= 3 && j <= 5) ? '#14090a' : '#8c8a52';          // olive
+  };
+  ins.forEach((e, j) => { let i = e; while (i < w - e) { const c = col(i, j); let k = i + 1; while (k < w - e && col(k, j) === c) k++; R(x + i, y + j, k - i, 1, c); i = k; } });
+  R(x + 2, y + h - 1, w - 4, 1, 'rgba(0,0,0,.35)');
+}
+function boardWallBake() {
+  R(48, 32, 116, 3, '#5a3a22'); R(48, 32, 116, 1, '#8a6a48'); R(49, 35, 113, 124, '#1c0e0a');
+  for (let x = 57; x < 160; x += 8) R(x, 35, 1, 124, '#150a07');
+  R(48, 158, 116, 3, '#5a3a22'); R(48, 158, 116, 1, '#8a6a48'); R(46, 35, 3, 125, '#3a2418'); R(161, 35, 3, 125, '#3a2418');
+  WALL_RAIL.forEach((rx, c) => {
+    R(rx, 36, 2, 122, '#1b1b1e'); R(rx, 36, 1, 122, '#3a3a40');
+    WALL_COLS[c].forEach((kind, r) => {
+      const y = WALL_Y0 + r * WALL_PITCH;
+      deckPaint(rx + 4, y, kind);
+      R(rx - 1, y + 2, 5, 5, '#000'); R(rx, y + 3, 4, 3, '#8a8a92'); R(rx, y + 3, 4, 1, '#b8b8c0');       // soporte (ejes)
+      [y, y + 6].forEach(wy => { R(rx - 4, wy, 4, 3, '#000'); R(rx - 3, wy, 3, 3, '#f2eee4'); R(rx - 3, wy, 1, 1, '#fff'); R(rx - 2, wy + 1, 1, 1, '#8a8a92'); });   // 2 ruedas por tabla
+    });
+  });
+}
+function boardWallDyn() {
+  g.imageSmoothingEnabled = false;
+  WALL_RAIL.forEach((rx, c) => WALL_COLS[c].forEach((kind, r) => {
+    if (!BOARD_DEF[kind]) return;
+    const lg = logoPx(kind, 8); if (lg) g.drawImage(lg, rx + 4 + ((WALL_BW - 8) >> 1), WALL_Y0 + r * WALL_PITCH);
+  }));
+}
 function bakeTienda() {
   return bake(560, 270, () => {
     const rnd = rng(21);
@@ -2511,11 +2568,13 @@ function bakeTienda() {
     R(120, 186, 300, 62, '#3a0408'); R(124, 190, 292, 54, '#4a0509'); for (let x = 128; x < 412; x += 12) { R(x, 194, 4, 4, '#6a0a10'); R(x + 6, 236, 4, 4, '#6a0a10'); }
     // estantes
     [[56, 94, 98], [56, 128, 98], [436, 94, 108], [436, 128, 108]].forEach(([sx, sy, sw], k) => {
+      if (k < 2) return;      // los estantes de la izquierda ahora son la pared de patinetas
       R(sx, sy, sw, 3, '#5a3a22'); R(sx, sy + 3, sw, 1, '#000');
       const cols = [['#111', P.red], [P.bone, '#111'], [P.red2, P.bone], ['#222', P.bone]];
       for (let i = 0, x = sx + 4; x < sx + sw - 16; i++, x += 16) { const c = cols[(i + k) % 4]; R(x, sy - 8, 14, 8, c[0]); R(x, sy - 5, 14, 1, c[1]); R(x + 1, sy - 15, 12, 7, cols[(i + k + 1) % 4][0]); }
     });
-    R(52, 88, 4, 52, '#3a2418'); R(152, 88, 4, 52, '#3a2418'); R(432, 88, 4, 52, '#3a2418'); R(544, 88, 4, 52, '#3a2418');
+    R(432, 88, 4, 52, '#3a2418'); R(544, 88, 4, 52, '#3a2418');
+    boardWallBake();
     // marcos de producto
     R(270 - 28, 34, 56, 66, '#000'); R(270 - 25, 37, 50, 60, '#1a1a1c'); R(266, 22, 8, 12, '#2a2a2a');
     [200, 340].forEach(cx => { R(cx - 33, 34, 66, 66, '#000'); R(cx - 30, 37, 60, 60, '#1a1a1c'); R(cx - 4, 22, 8, 12, '#2a2a2a'); });
@@ -2531,6 +2590,8 @@ function bakeTienda() {
   });
 }
 function tiendaDyn() {
+  boardWallDyn();
+  txt('E', 105, 21 + Math.round(Math.sin(time * 4 + 1) * 1.5), P.red, 8, 'center');
   neon('DRACOMANIA SHOP', 280, 8, P.red, '#ff2030', 10);
   txt('CAJA', 498, 67, P.bone, 8, 'center');
   [['volticmania', 200, '#111', P.red], ['sawpulse', 340, P.bone, '#111']].forEach(([k, cx, col, pr]) => {
@@ -2562,15 +2623,8 @@ function capStand(x, y, imgKey, price) {
   R(x - 11, y - 18, 22, 9, P.bone); R(x - 11, y - 18, 22, 1, '#fff'); txt(price, x, y - 16, '#111', 6, 'center');
   txt('E', x, y - 80 + Math.round(Math.sin(time * 4) * 1.5), P.red, 8, 'center');
 }
-function skateStand(x, y) {
-  R(x - 13, y - 2, 26, 3, '#1a1a1a'); R(x - 3, y - 24, 6, 22, '#6a4a30'); R(x - 3, y - 24, 2, 22, '#8a6a48'); R(x - 17, y - 29, 34, 5, '#3a2418'); R(x - 17, y - 29, 34, 1, '#7a5a40');
-  g.imageSmoothingEnabled = false; g.drawImage(getSkateIcon(), x - 24, y - 76, 48, 48);
-  R(x - 12, y - 18, 24, 9, P.bone); R(x - 12, y - 18, 24, 1, '#fff'); drawCoin(x - 10, y - 17, 7); txt('40', x + 5, y - 16, '#111', 6, 'center');
-  txt('E', x, y - 92 + Math.round(Math.sin(time * 4 + 1) * 1.5), P.red, 8, 'center');
-}
 function buildTienda() {
   const props = [];
-  props.push({ y: 222, draw: () => skateStand(146, 222) });
   props.push({ y: 222, draw: () => capStand2(270, 222) });
   props.push({ y: 222, draw: () => rackDraw(200, 222, '#111', P.red, '1800') });
   props.push({ y: 222, draw: () => rackDraw(340, 222, P.bone, '#111', '1800') });
@@ -2587,7 +2641,7 @@ function buildTienda() {
   const mannequin = cycler(['SOY UN MANIQUI. NO TENGO OPINIONES SOBRE LA SENAL.']);
   return {
     name: 'TIENDA DE ROPA', w: 560, yMin: 188, yMax: 250, spawn: { x: 72, y: 212 }, baked: bakeTienda(), dyn: tiendaDyn, props,
-    solids: [{ x: 253, y: 217, w: 34, h: 5 }, { x: 190, y: 217, w: 20, h: 5 }, { x: 330, y: 217, w: 20, h: 5 }, { x: 468, y: 210, w: 86, h: 6 }, { x: 82, y: 227, w: 16, h: 5 }, { x: 134, y: 217, w: 24, h: 5 }],
+    solids: [{ x: 253, y: 217, w: 34, h: 5 }, { x: 190, y: 217, w: 20, h: 5 }, { x: 330, y: 217, w: 20, h: 5 }, { x: 468, y: 210, w: 86, h: 6 }, { x: 82, y: 227, w: 16, h: 5 }],
     hot: [
       { x: 27, w: 52, label: 'SALIR A LA CALLE', act: () => leave('tienda', 900) },
       { x: 200, w: 56, label: 'VER VOLTICMANIA', act: () => openShop('volticmania-tee') },
@@ -2596,7 +2650,7 @@ function buildTienda() {
       { x: 283, w: 26, label: 'VER GORRA VOLTIC CAFE', act: () => openShop('gorra-voltic-cafe') },
       { x: 490, w: 70, label: 'IR A CAJA', act: goCheckout },
       { x: 90, w: 30, label: 'MIRAR', act: mannequin },
-      { x: 146, w: 40, label: 'VER SKATES', act: () => openSkate() },
+      { x: 120, w: 90, label: 'VER PATINETAS', act: () => openSkate() },
       { x: 402, w: 44, label: 'ENTRAR AL VESTIDOR', act: () => openVestidor() },
       { x: 478, w: 18, y0: 186, y1: 204, label: 'HABLAR', act: cashier },
     ],
@@ -4850,8 +4904,8 @@ const LEAF_ITEMS = {
 };
 // PERSONAJES BLOQUEADOS: precio en Voltic Coins (se desbloquean una sola vez y quedan guardados)
 const CHAR_LOCK = { 'JUNAA': 100, 'LITTLE LOVE': 100, 'BRONCO': 25, 'LITTLE DEMON': 50, 'FELONIA': 50, 'LULOWORLD': 50 };
-const leaf = { inv: { cigarro: 0, bate: 0 }, eq: null, coins: 5, unlocked: [], skate: { own: false, on: false }, ward: { own: [], wear: {} } };
-try { const sv = JSON.parse(localStorage.getItem('dracomania.leaf') || 'null'); if (sv) { leaf.inv.cigarro = (sv.inv && sv.inv.cigarro) | 0; leaf.inv.bate = (sv.inv && sv.inv.bate) | 0; leaf.eq = LEAF_ITEMS[sv.eq] ? sv.eq : null; if (Number.isFinite(sv.coins)) leaf.coins = Math.max(0, sv.coins | 0); if (Array.isArray(sv.unlocked)) leaf.unlocked = sv.unlocked.filter(n => CHAR_LOCK[n]); if (sv.skate && sv.skate.own) { leaf.skate.own = true; leaf.skate.on = !!sv.skate.on; } if (sv.ward) { if (Array.isArray(sv.ward.own)) leaf.ward.own = sv.ward.own.filter(x => typeof x === 'string').slice(0, 200); if (sv.ward.wear && typeof sv.ward.wear === 'object') Object.keys(sv.ward.wear).slice(0, 60).forEach(n => { if (typeof sv.ward.wear[n] === 'string') leaf.ward.wear[n] = sv.ward.wear[n]; }); } } } catch (e) {}
+const leaf = { inv: { cigarro: 0, bate: 0 }, eq: null, coins: 5, unlocked: [], skate: { own: [], board: null, on: false }, ward: { own: [], wear: {} } };
+try { const sv = JSON.parse(localStorage.getItem('dracomania.leaf') || 'null'); if (sv) { leaf.inv.cigarro = (sv.inv && sv.inv.cigarro) | 0; leaf.inv.bate = (sv.inv && sv.inv.bate) | 0; leaf.eq = LEAF_ITEMS[sv.eq] ? sv.eq : null; if (Number.isFinite(sv.coins)) leaf.coins = Math.max(0, sv.coins | 0); if (Array.isArray(sv.unlocked)) leaf.unlocked = sv.unlocked.filter(n => CHAR_LOCK[n]); if (sv.skate) { const o = sv.skate.own; if (Array.isArray(o)) leaf.skate.own = o.filter((v, i) => typeof v === 'string' && /^[a-z0-9_-]{1,20}$/.test(v) && o.indexOf(v) === i).slice(0, 20); else if (o === true) leaf.skate.own = ['voltic']; leaf.skate.board = leaf.skate.own.indexOf(sv.skate.board) >= 0 ? sv.skate.board : (leaf.skate.own[0] || null); leaf.skate.on = !!sv.skate.on && leaf.skate.own.length > 0; } if (sv.ward) { if (Array.isArray(sv.ward.own)) leaf.ward.own = sv.ward.own.filter(x => typeof x === 'string').slice(0, 200); if (sv.ward.wear && typeof sv.ward.wear === 'object') Object.keys(sv.ward.wear).slice(0, 60).forEach(n => { if (typeof sv.ward.wear[n] === 'string') leaf.ward.wear[n] = sv.ward.wear[n]; }); } } } catch (e) {}
 function drawCoin(x, y, sz) { const im = IMG.voltic; if (im && im.el && im.el.complete && im.el.naturalWidth) { g.imageSmoothingEnabled = false; g.drawImage(im.el, Math.round(x), Math.round(y), sz, sz); } }
 function coinAward(n) { leaf.coins += n; leafSave(); FA.coinGain = (FA.coinGain || 0) + n; fightSfx('coin', true); }
 function drawCoinHud() { const t = String(leaf.coins), w = t.length * 6 + 18; R(6, 22, w, 12, 'rgba(0,0,0,.6)'); drawCoin(9, 23, 10); txt(t, 22, 25, P.gold, 6); }
@@ -4896,8 +4950,9 @@ $('#lf-buy').addEventListener('click', () => {
 });
 $('#lf-equip').addEventListener('click', () => equipSlot(LEAF_ORDER.indexOf(leafView) + 1));
 /* barra de items (arriba al centro): 1 = cigarro, 2 = bate */
-const hbRect = i => ({ x: (W >> 1) - 22 - (leaf.skate.own ? 13 : 0) + i * 26, y: 4, w: 22, h: 22 });
-const hbVisible = () => leaf.inv.cigarro + leaf.inv.bate > 0 || !!leaf.eq || leaf.skate.own;
+const hasBoard = () => leaf.skate.own.length > 0;
+const hbRect = i => ({ x: (W >> 1) - 22 - (hasBoard() ? 13 : 0) + i * 26, y: 4, w: 22, h: 22 });
+const hbVisible = () => leaf.inv.cigarro + leaf.inv.bate > 0 || !!leaf.eq || hasBoard();
 function drawHotbar() {
   if (!hbVisible()) return;
   LEAF_ORDER.forEach((k, i) => {
@@ -4908,11 +4963,11 @@ function drawHotbar() {
     txt(String(i + 1), b.x + 2, b.y + 2, sel ? P.bone : P.bone2, 5); txt(String(n), b.x + b.w - 2, b.y + b.h - 7, n > 0 ? '#9adf8a' : P.bone2, 5, 'right');
     if (smk.on && smk.kind === k && smk.dur) { R(b.x, b.y + b.h + 3, b.w, 2, '#2a0408'); R(b.x, b.y + b.h + 3, Math.round(b.w * clamp(smk.left / smk.dur, 0, 1)), 2, '#ff7a20'); }
   });
-  if (leaf.skate.own) {
+  if (hasBoard()) {
     const b = hbRect(2), sel = leaf.skate.on;
     R(b.x - 1, b.y - 1, b.w + 2, b.h + 2, '#000'); R(b.x, b.y, b.w, b.h, sel ? '#3a0a10' : 'rgba(13,2,2,.85)');
     R(b.x, b.y, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y + b.h - 1, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y, 1, b.h, sel ? P.red : P.red3); R(b.x + b.w - 1, b.y, 1, b.h, sel ? P.red : P.red3);
-    g.save(); g.globalAlpha = sel ? 1 : 0.55; g.drawImage(getSkateIcon(), b.x + 3, b.y + 3, 16, 16); g.restore();
+    const ic = getBoardIcon(leaf.skate.board || BOARD_ORDER[0], 20); if (ic) { g.save(); g.globalAlpha = sel ? 1 : 0.55; g.drawImage(ic, b.x + 1, b.y + 1); g.restore(); }
     txt('3', b.x + 2, b.y + 2, sel ? P.bone : P.bone2, 5);
   }
 }
@@ -4920,49 +4975,63 @@ cv.addEventListener('pointerdown', e => {
   if (mode !== 'play' || ui.open || fade.busy || SP.on || !hbVisible()) return;
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
   LEAF_ORDER.forEach((k, i) => { const b = hbRect(i); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) equipSlot(i + 1); });
-  if (leaf.skate.own) { const b = hbRect(2); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) equipSkate(); }
+  if (hasBoard()) { const b = hbRect(2); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) equipSkate(); }
 });
 
 /* =====================================================================
-   SKATES (tienda de ropa, 40 Voltic Coins)  tecla 3 = poner / quitar
+   PATINETAS (tienda de ropa: pared de tablas colgadas, 40 Voltic Coins)  tecla 3 = subirte / bajarte
    ===================================================================== */
-const SKATE_PRICE = 40;
-function bakeSkateIcon() {
-  return bake(24, 24, () => {
-    R(4, 2, 11, 12, '#000'); R(4, 11, 19, 7, '#000');
-    R(5, 3, 9, 10, '#26262c'); R(5, 12, 17, 5, '#26262c'); R(5, 3, 9, 2, P.red);
-    R(9, 6, 3, 1, P.bone); R(9, 8, 3, 1, P.bone); R(9, 10, 3, 1, P.bone);
-    R(18, 13, 3, 2, '#4a4a54'); R(5, 16, 17, 1, P.bone2);
-    R(4, 17, 19, 2, '#000'); R(5, 17, 17, 1, '#a8a8b0');
-    [6, 10, 14, 18].forEach(wx => R(wx - 1, 18, 5, 5, '#000'));
-    [6, 10, 14, 18].forEach(wx => { R(wx, 19, 3, 3, P.red); R(wx, 19, 1, 1, '#ff6a6a'); R(wx + 1, 20, 1, 1, P.bone); });
+/* vista de abajo de la tabla: ruedas, ejes y el grafico con el logo. sz 48 (ventana) o 20 (barra de items) */
+const boardIcons = {};
+function getBoardIcon(id, sz) {
+  sz = sz || 48; const k = id + sz; if (boardIcons[k]) return boardIcons[k];
+  const d = BOARD_DEF[id]; if (!d) return null;
+  const lg = logoPx(id, 18), pill = (x, y, w, h, r, c) => { for (let i = 0; i < h; i++) { const t = Math.min(i, h - 1 - i), e = t < r ? r - Math.round(Math.sqrt(r * r - (r - t - 0.5) * (r - t - 0.5))) : 0; R(x + e, y + i, w - 2 * e, 1, c); } };
+  const big = bake(48, 48, () => {
+    [[9, 11], [9, 35]].forEach(([wx, ty]) => { [wx, wx + 25].forEach(x0 => { R(x0, ty - 2, 5, 10, '#000'); R(x0 + 1, ty - 1, 3, 8, '#f2eee4'); R(x0 + 1, ty + 1, 1, 4, '#8a8a92'); }); });
+    pill(13, 1, 22, 46, 10, '#000'); pill(14, 2, 20, 44, 9, d.deck);
+    R(14, 9, 20, 2, d.edge); R(14, 5, 20, 3, d.band); R(14, 40, 20, 3, d.band); R(15, 12, 1, 24, d.edge);
+    [11, 35].forEach(ty => { R(11, ty - 1, 26, 4, '#000'); R(12, ty, 24, 2, '#8a8a92'); R(12, ty, 24, 1, '#b8b8c0'); });
+    if (lg) g.drawImage(lg, 15, 15);
   });
+  if (!lg) return big;                  // el logo todavia no cargo: no lo guardamos, se vuelve a hacer
+  if (sz === 48) return (boardIcons[k] = big);
+  const sm = document.createElement('canvas'); sm.width = sz; sm.height = sz; const x = sm.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, sz, sz);
+  return (boardIcons[k] = sm);
 }
-let skateIcon = null;
-function getSkateIcon() { return skateIcon || (skateIcon = bakeSkateIcon()); }
 function equipSkate() {
-  if (!leaf.skate.own) return;
+  if (!hasBoard()) return;
+  if (!leaf.skate.board || leaf.skate.own.indexOf(leaf.skate.board) < 0) leaf.skate.board = leaf.skate.own[0];
   leaf.skate.on = !leaf.skate.on; skv.x = skv.y = 0;
-  say(leaf.skate.on ? 'SKATES PUESTOS. [3]' : 'SKATES GUARDADOS.', 1.5);
+  say(leaf.skate.on ? 'PATINETA LISTA. [3]' : 'PATINETA GUARDADA.', 1.5);
   leafSave(); if (ui.open === 'skate') renderSkate();
 }
+let skView = 0;
 function skMsg(t) { $('#sk-msg').textContent = t; }
 function renderSkate() {
-  const own = leaf.skate.own;
-  $('#sk-price').textContent = SKATE_PRICE + ' VOLTIC COINS   |   TIENES ' + leaf.coins;
-  $('#sk-have').textContent = own ? (leaf.skate.on ? 'TUYOS   [PUESTOS]' : 'TUYOS') : '';
-  const cx = $('#sk-icon').getContext('2d'); cx.imageSmoothingEnabled = false; cx.clearRect(0, 0, 24, 24); cx.drawImage(getSkateIcon(), 0, 0);
-  const buy = $('#sk-buy'); buy.textContent = own ? 'COMPRADOS' : 'COMPRAR'; buy.disabled = own || leaf.coins < SKATE_PRICE; buy.style.opacity = buy.disabled ? .5 : 1;
-  const eq = $('#sk-equip'); eq.textContent = (leaf.skate.on ? 'QUITAR [' : 'PONER [') + '3]'; eq.disabled = !own; eq.style.opacity = eq.disabled ? .5 : 1;
+  const id = BOARD_ORDER[skView], d = BOARD_DEF[id], own = leaf.skate.own.indexOf(id) >= 0, inUse = leaf.skate.on && leaf.skate.board === id;
+  $('#sk-name').textContent = d.name;
+  $('#sk-price').textContent = d.price + ' VOLTIC COINS   |   TIENES ' + leaf.coins;
+  $('#sk-have').textContent = own ? (inUse ? 'TUYA   [EN USO]' : 'TUYA') : '';
+  const cx = $('#sk-icon').getContext('2d'); cx.imageSmoothingEnabled = false; cx.clearRect(0, 0, 48, 48); const ic = getBoardIcon(id, 48); if (ic) cx.drawImage(ic, 0, 0);
+  const buy = $('#sk-buy'); buy.textContent = own ? 'COMPRADA' : 'COMPRAR'; buy.disabled = own || leaf.coins < d.price; buy.style.opacity = buy.disabled ? .5 : 1;
+  const eq = $('#sk-equip'); eq.textContent = (inUse ? 'QUITAR [' : 'USAR [') + '3]'; eq.disabled = !own; eq.style.opacity = eq.disabled ? .5 : 1;
 }
 function openSkate() { skMsg(''); renderSkate(); openUI('skate'); }
+function skStep(n) { skView = (skView + n + BOARD_ORDER.length) % BOARD_ORDER.length; skMsg(''); renderSkate(); }
+$('#sk-prev').addEventListener('click', () => skStep(-1));
+$('#sk-next').addEventListener('click', () => skStep(1));
 $('#sk-buy').addEventListener('click', () => {
-  if (leaf.skate.own) return;
-  if (leaf.coins < SKATE_PRICE) { fightSfx('error', true); skMsg('TE FALTAN ' + (SKATE_PRICE - leaf.coins) + ' COINS.'); return; }
-  leaf.coins -= SKATE_PRICE; leaf.skate.own = true; leaf.skate.on = true; skv.x = skv.y = 0; leafSave();
-  skMsg('LISTO. YA PATINAS.'); renderSkate();
+  const id = BOARD_ORDER[skView], d = BOARD_DEF[id]; if (leaf.skate.own.indexOf(id) >= 0) return;
+  if (leaf.coins < d.price) { fightSfx('error', true); skMsg('TE FALTAN ' + (d.price - leaf.coins) + ' COINS.'); return; }
+  leaf.coins -= d.price; leaf.skate.own.push(id); leaf.skate.board = id; leaf.skate.on = true; skv.x = skv.y = 0; leafSave();
+  skMsg('LISTA. YA PATINAS.'); renderSkate();
 });
-$('#sk-equip').addEventListener('click', equipSkate);
+$('#sk-equip').addEventListener('click', () => {
+  const id = BOARD_ORDER[skView]; if (leaf.skate.own.indexOf(id) < 0) return;
+  if (leaf.skate.on && leaf.skate.board === id) leaf.skate.on = false; else { leaf.skate.board = id; leaf.skate.on = true; }
+  skv.x = skv.y = 0; leafSave(); renderSkate();
+});
 
 /* =====================================================================
    VESTIDOR (dentro de la tienda): cambiar la ropa de los personajes
@@ -6150,7 +6219,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zy';
+const BUILD = '20261219zz';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6730,13 +6799,13 @@ function wmHubData(c, m) {
 function wmSck() { return WM._sck || (WM._sck = Object.keys(SC)); }
 function wmPack(o) {
   return [o.c | 0, wmSck().indexOf(o.sc), o.x | 0, o.y | 0, o.z | 0, o.d < 0 ? 0 : 1, (o.m ? 1 : 0) | (o.r ? 2 : 0) | (o.sf ? 4 : 0) | (o.at ? 8 : 0) | (o.dd ? 16 : 0) | (o.hu ? 32 : 0) | (o.sp ? 64 : 0) | (o.gn ? 128 : 0) |
-    (o.si ? 256 : 0) | (((o.sk | 0) & 3) << 9) | (((o.hk | 0) & 3) << 11) | (((o.lf | 0) & 31) << 13) | (o.fg ? 262144 : 0) | (o.ks ? 524288 : 0), o.hp | 0];   /* bits 8+: sentado, pose de fumar, cigarro/bate en la mano, altura del asiento, peleando */
+    (o.si ? 256 : 0) | (((o.sk | 0) & 3) << 9) | (((o.hk | 0) & 3) << 11) | (((o.lf | 0) & 31) << 13) | (o.fg ? 262144 : 0) | (o.ks ? 524288 : 0) | (((o.kb | 0) & 3) << 20), o.hp | 0];   /* bits 8+: sentado, pose de fumar, cigarro/bate en la mano, altura del asiento, peleando */
 }
 function wmUnpack(a, id, n) {
   if (!Array.isArray(a) || a.length < 8) return null;
   const c = a[0] | 0, f = a[6] | 0;
   return { i: id, n, c: c >= 0 && c < CHARACTERS.length ? c : 0, sc: wmSck()[a[1] | 0] || '', x: clamp(+a[2] || 0, 0, 4000), y: clamp(+a[3] || 0, 0, 400), z: clamp(+a[4] || 0, 0, 200),
-    d: a[5] ? 1 : -1, m: f & 1, r: (f >> 1) & 1, sf: (f >> 2) & 1, at: (f >> 3) & 1, dd: (f >> 4) & 1, hu: (f >> 5) & 1, sp: (f >> 6) & 1, gn: (f >> 7) & 1, si: (f >> 8) & 1, sk: (f >> 9) & 3, hk: (f >> 11) & 3, lf: (f >> 13) & 31, fg: (f >> 18) & 1, ks: (f >> 19) & 1, hp: clamp(+a[7] || 0, 0, WM_HP) };
+    d: a[5] ? 1 : -1, m: f & 1, r: (f >> 1) & 1, sf: (f >> 2) & 1, at: (f >> 3) & 1, dd: (f >> 4) & 1, hu: (f >> 5) & 1, sp: (f >> 6) & 1, gn: (f >> 7) & 1, si: (f >> 8) & 1, sk: (f >> 9) & 3, hk: (f >> 11) & 3, lf: (f >> 13) & 31, fg: (f >> 18) & 1, ks: (f >> 19) & 1, kb: (f >> 20) & 3, hp: clamp(+a[7] || 0, 0, WM_HP) };
 }
 function wmFull() { return wmAllStates().map(o => [String(o.i), o.n].concat(wmPack(o))); }          /* lista completa con nombres (entrada y cada 1.5 s) */
 function wmDecode(list, named) {
@@ -6752,12 +6821,12 @@ function wmDecode(list, named) {
 }
 function wmCleanState(m, r) {
   return { i: r.id, n: r.n, c: (m.c | 0) >= 0 && (m.c | 0) < CHARACTERS.length ? (m.c | 0) : 0, sc: SC[m.sc] ? m.sc : '', x: clamp(+m.x || 0, 0, 4000), y: clamp(+m.y || 0, 0, 400), z: clamp(+m.z || 0, 0, 200),
-    d: m.d < 0 ? -1 : 1, m: m.m ? 1 : 0, r: m.r ? 1 : 0, hp: clamp(+m.hp || 0, 0, WM_HP), sf: m.sf ? 1 : 0, at: m.at ? 1 : 0, dd: m.dd ? 1 : 0, hu: m.hu ? 1 : 0, sp: m.sp ? 1 : 0, ks: m.ks ? 1 : 0 };
+    d: m.d < 0 ? -1 : 1, m: m.m ? 1 : 0, r: m.r ? 1 : 0, hp: clamp(+m.hp || 0, 0, WM_HP), sf: m.sf ? 1 : 0, at: m.at ? 1 : 0, dd: m.dd ? 1 : 0, hu: m.hu ? 1 : 0, sp: m.sp ? 1 : 0, ks: m.ks ? 1 : 0, kb: (m.kb | 0) & 3 };
 }
 function wmMyState() {
   return { i: WM.id, n: WM.name, c: curChar, sc: ((mode === 'play' || mode === 'fight') && !booth.inside) ? wmScene() : '', x: Math.round(player.x), y: Math.round(player.y), z: Math.round(player.z), d: player.dir, m: player.moving ? 1 : 0, r: player.run ? 1 : 0,
     hp: Math.round(WM.hp), sf: WM.safe ? 1 : 0, at: WM.atk > 0 ? 1 : 0, dd: WM.dead ? 1 : 0, hu: player.hurt > 0 ? 1 : 0, sp: WM.sp > 0 ? 1 : 0, gn: wmHasGun() ? 1 : 0,
-    si: player.sit ? 1 : 0, lf: player.sit ? clamp(Math.round(player.sit.lift || 0), 0, 31) : 0, sk: wmSmokeCode(), hk: wmHeldCode(), fg: mode === 'fight' ? 1 : 0, ks: (leaf.skate.on && !player.sit && mode === 'play') ? 1 : 0 };
+    si: player.sit ? 1 : 0, lf: player.sit ? clamp(Math.round(player.sit.lift || 0), 0, 31) : 0, sk: wmSmokeCode(), hk: wmHeldCode(), fg: mode === 'fight' ? 1 : 0, ks: (leaf.skate.on && !player.sit && mode === 'play') ? 1 : 0, kb: Math.max(0, BOARD_ORDER.indexOf(leaf.skate.board)) };
 }
 function wmSmokeCode() { if (!smk.on) return 0; return smk.puffT > 0.4 ? 1 : (smk.puffT > 0 ? 2 : 3); }          /* 0 apagado | 1 calada | 2 exhala | 3 pausa (igual que sitPose) */
 function wmHeldCode() { const k = smk.on ? smk.kind : leaf.eq; if (!k || (!smk.on && !(leaf.inv[k] > 0))) return 0; return k === 'bate' ? 2 : 1; }   /* 0 nada | 1 cigarro | 2 bate en la mano */
@@ -6785,7 +6854,7 @@ function wmApplySnap(list, prune) {
     let p = WM.players.get(id);
     if (!p) { p = { id, x: s.x, y: s.y, z: s.z, a: 0, atS: 0, ddS: 0, huS: 0, wasAt: 0, wasDd: 0, wasHu: 0, sc: s.sc }; WM.players.set(id, p); }
     if (p.sc !== s.sc) { p.x = s.x; p.y = s.y; }
-    Object.assign(p, { n: s.n, c: s.c, sc: s.sc, tx: s.x, ty: s.y, tz: s.z, d: s.d, m: s.m, r: s.r, hp: s.hp, sf: s.sf, at: s.at, dd: s.dd, hu: s.hu, sp: s.sp, si: s.si, sk: s.sk, hk: s.hk, lf: s.lf, fg: s.fg, ks: s.ks });
+    Object.assign(p, { n: s.n, c: s.c, sc: s.sc, tx: s.x, ty: s.y, tz: s.z, d: s.d, m: s.m, r: s.r, hp: s.hp, sf: s.sf, at: s.at, dd: s.dd, hu: s.hu, sp: s.sp, si: s.si, sk: s.sk, hk: s.hk, lf: s.lf, fg: s.fg, ks: s.ks, kb: s.kb });
     if (s.sk && !p.wasSk) p.skS = time; p.wasSk = s.sk ? 1 : 0;
     if (s.at && !p.wasAt) p.atS = time; p.wasAt = s.at;
     if (s.dd && !p.wasDd) p.ddS = time; p.wasDd = s.dd;
@@ -6915,7 +6984,7 @@ function wmAs(p, fn) {
   const sv = { x: player.x, y: player.y, z: player.z, d: player.dir, m: player.moving, r: player.run, a: player.anim, h: player.hurt, v: player.vz, s: player.sit,
     cc: curChar, eq: leaf.eq, so: smk.on, sk: smk.kind, sp: smk.puffT, sh: smk.hm, sl: smk.left, sd: smk.dur, kl: player.skl };
   player.x = p.x; player.y = p.y; player.z = p.z || 0; player.dir = p.d; player.moving = !!p.m; player.run = !!p.r; player.anim = p.a || 0; player.hurt = p.hu ? 0.3 : 0; player.vz = 0;
-  player.sit = p.si ? { x: p.x, y: p.y, lift: p.lf || 0 } : null; player.skl = (p.ks && !p.si && !p.dd) ? 4 : 0;
+  player.sit = p.si ? { x: p.x, y: p.y, lift: p.lf || 0 } : null; player.skl = (p.ks && !p.si && !p.dd) ? SKL : 0;
   curChar = p.c; leaf.eq = p.hk ? kind : null; if (p.hk) leaf.inv[kind] = Math.max(1, iv | 0);
   const dur = (LEAF_ITEMS[kind] || {}).dur || 150;
   smk.on = p.sk > 0; smk.kind = kind; smk.puffT = p.sk === 1 ? 1 : (p.sk === 2 ? 0.2 : 0); smk.hm = p.hm || 0; smk.dur = dur; smk.left = smk.on ? Math.max(0, dur - (time - (p.skS || time))) : dur;
@@ -6967,7 +7036,7 @@ function wmDrawRemote(p) {
   const ch = CHARACTERS[p.c]; if (!ch) return; const key = spriteOf(ch);
   const blink = p.sp && Math.floor(time * 10) % 2; if (blink) g.globalAlpha = 0.4;
   if (p.si && !p.dd) { wmAs(p, drawSeated); g.globalAlpha = 1; return; }                          // sentado (con o sin cigarro)
-  const L = (p.ks && !p.dd) ? 4 : 0;
+  const L = (p.ks && !p.dd) ? SKL : 0;
   const idleDraw = () => drawSprite(key, p.x, p.y, p.d, sprIdx(key, p.m, p.r, Math.floor(p.a), p.z, p.tz > p.z ? 1 : -1, p.hu), p.z, L);
   if (key) {
     const pose = wmPose(key, { dead: p.dd, deadAge: time - p.ddS, atking: p.at, atkAge: time - p.atS, hurtAge: p.hu ? time - p.huS : -1 });
@@ -6979,7 +7048,7 @@ function wmDrawRemote(p) {
   } else if (p.dd) { g.save(); g.translate(Math.round(p.x), Math.round(p.y)); g.rotate(-Math.PI / 2 * p.d); drawChar(0, 0, p.d, 0, false, ch.pal, 0); g.restore(); }
   else if (p.hk) wmAs(p, () => { drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z + L); drawHeld(); });
   else drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z + L);
-  if (L) drawSkates(p.x, p.y, p.z, p.m || Math.abs((p.tx || p.x) - p.x) > 1, p.r);
+  if (L) drawSkates(p.x, p.y, p.z, p.m || Math.abs((p.tx || p.x) - p.x) > 1, p.r, BOARD_ORDER[p.kb | 0]);
   g.globalAlpha = 1;
 }
 function wmWrap(t, n) {
@@ -7324,7 +7393,7 @@ function lifeInit() {
 
 function update(dt) {
   time += dt;
-  player.skl = (leaf.skate.on && !player.sit && mode === 'play' && !booth.inside) ? 4 : 0;
+  player.skl = (leaf.skate.on && !player.sit && mode === 'play' && !booth.inside) ? SKL : 0;
   npcLogoA += (((mode === 'play' && !ui.open && hotNow && hotNow.npc === 'prendero') ? 1 : 0) - npcLogoA) * Math.min(1, dt * 7);
   if (WM.on) wmTick(dt);
   /* vigilantes: si algo deja el juego "trabado" (fundido sin terminar, panel fantasma, joystick pegado) se suelta solo */
