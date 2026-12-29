@@ -216,6 +216,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--red)
 .sizes span{display:grid;place-items:center;min-width:38px;height:28px;border:2px solid #fff;border-right-color:#404040;border-bottom-color:#404040;background:#c0c0c0;font-weight:700;font-size:12px;cursor:pointer}
 .sizes input:checked+span{background:#000080;color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+.vs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;min-height:34px;align-content:start}
+.vs-empty{font-size:12px;font-weight:700;color:#404040;padding:8px 0}
 .win.gal{width:min(760px,96vw);height:min(560px,92vh)}
 .gal-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;background:#000;border:2px solid #808080;border-top-color:#404040;border-left-color:#404040;margin:6px;scrollbar-width:thin;scrollbar-color:#b40000 #1a0000;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .gal-scroll img{display:block;width:100%;height:auto}
@@ -806,6 +808,44 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
   </div>
 </div>
 
+<!-- SKATES (tienda) -->
+<div class="ov" id="ov-skate" hidden>
+  <div class="win">
+    <div class="tb"><span>SKATES.EXE</span><button class="btn xs" data-close type="button" aria-label="Cerrar">&times;</button></div>
+    <div class="body">
+      <div class="sh-img"><canvas id="sk-icon" width="24" height="24" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
+      <div class="sh-info">
+        <div class="k">DRACOMANIA SHOP</div>
+        <h3>SKATES</h3>
+        <div class="sh-price" id="sk-price">40 VOLTIC COINS</div>
+        <div class="k" id="sk-have"></div>
+        <div class="row">
+          <button class="btn pri" id="sk-buy" type="button">COMPRAR</button>
+          <button class="btn" id="sk-equip" type="button">PONER [3]</button>
+          <button class="btn" data-close type="button">CERRAR</button>
+        </div>
+        <p id="sk-msg" style="font-size:11px;font-weight:700;color:#000080;min-height:14px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VESTIDOR (tienda) -->
+<div class="ov" id="ov-vest" hidden>
+  <div class="win">
+    <div class="tb"><span>VESTIDOR.EXE</span><button class="btn xs" data-close type="button" aria-label="Cerrar">&times;</button></div>
+    <div class="body">
+      <div class="sh-img"><canvas id="vs-cv" width="34" height="56" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated"></canvas></div>
+      <div class="sh-info">
+        <div class="row" style="align-items:center;flex-wrap:nowrap"><button class="btn xs" id="vs-prev" type="button" aria-label="Anterior">&lt;</button><h3 id="vs-name" style="flex:1;text-align:center">-</h3><button class="btn xs" id="vs-next" type="button" aria-label="Siguiente">&gt;</button></div>
+        <div class="vs-list" id="vs-list"></div>
+        <div class="row"><button class="btn" data-close type="button">CERRAR</button></div>
+        <p id="vs-msg" style="font-size:11px;font-weight:700;color:#000080;min-height:14px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- GALERIA -->
 <div class="ov" id="ov-gal" hidden>
   <div class="win gal">
@@ -838,15 +878,15 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zx' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zx' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zy' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zy' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
-  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zx',
+  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zy',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zx',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zy',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -877,19 +917,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zx',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zx',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zx',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zx',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zx',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zx',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zx',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zx',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zx',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zx',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zx',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zx',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zx',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zy',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zy',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zy',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zy',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zy',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zy',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zy',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zy',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zy',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zy',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zy',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zy',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zy',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -928,7 +968,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zx',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zy',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -1045,7 +1085,8 @@ function imgCover(o, x, y, w, h, sy0, sh0) {
    ===================================================================== */
 let time = 0, mode = 'title', cam = 0, scene = null;
 const SC = {};
-const player = { x: 90, y: 214, z: 0, vz: 0, dir: 1, anim: 0, moving: false, run: false, hurt: 0 };
+const player = { x: 90, y: 214, z: 0, vz: 0, dir: 1, anim: 0, moving: false, run: false, hurt: 0, skl: 0 };
+const skv = { x: 0, y: 0 };      // velocidad al patinar (skates)
 const ui = { open: null };
 const booth = { inside: false, rec: false, mr: null, stream: null, chunks: [], takes: [], n: 0, t0: 0, ctxA: null, an: null, data: null, level: 0, bg: false, wasPlaying: false, pb: null, pbId: 0 };
 const smk = { kind: 'cigarro', left: 0, on: false, puffT: 0, next: 2, emit: 0, exhaled: true, hm: 0 };
@@ -1290,19 +1331,29 @@ function sprIdx(key, moving, run, anim, z, vz, hurt) {
   if (moving) return walkIdx(key, run, anim);
   return SF.idle;
 }
-function drawSprite(key, x, y, dir, idx, z) {
+function drawSprite(key, x, y, dir, idx, z, lift) {
   const f = SPRITES[key].F[idx]; if (!f) return; z = z || 0;
   const ft = SPRITES[key].fat || 1, sh = Math.max(0.35, 1 - z / 60) * ft;
   R(x - 7 * sh, y - 1, 14 * sh, 2, 'rgba(0,0,0,.45)'); R(x - 5 * sh, y - 2, 10 * sh, 1, 'rgba(0,0,0,.3)');
-  g.save(); g.translate(Math.round(x), Math.round(y - z)); if (dir < 0) g.scale(-1, 1); if (ft !== 1) g.scale(ft, 1);
+  g.save(); g.translate(Math.round(x), Math.round(y - z - (lift | 0))); if (dir < 0) g.scale(-1, 1); if (ft !== 1) g.scale(ft, 1);
   g.drawImage(IMG[key].el, f[0], f[1], f[2], f[3], -f[4], -f[3], f[2], f[3]);
   g.restore();
+}
+/* SKATES: placa + 4 ruedas rojas DEBAJO de los pies (el sprite sube 4 px). x,y = pies; z = salto */
+function drawSkates(x, y, z, rolling, run) {
+  const bx = Math.round(x), by = Math.round(y - (z || 0)), ph = rolling ? (Math.floor(time * (run ? 18 : 11)) & 1) : 0;
+  R(bx - 8, by - 4, 16, 1, '#000'); R(bx - 7, by - 4, 14, 1, '#a8a8b0');
+  [-7, -3, 1, 5].forEach((o, i) => {
+    R(bx + o, by - 3, 3, 3, P.red); R(bx + o, by - 3, 1, 1, '#ff6a6a');
+    R(bx + o, by - 1, 1, 1, '#000'); R(bx + o + 2, by - 1, 1, 1, '#000');
+    R(bx + o + 1, by - 2, 1, 1, ((i + ph) & 1) ? '#f2eee4' : '#4a0004');
+  });
 }
 function drawPlayer() {
   if (!WM.on) { drawPlayer0(); return; }
   if (booth.inside) return;
   const key = spriteOf(CHARACTERS[curChar]); if (WM.sp > 0 && Math.floor(time * 10) % 2) g.globalAlpha = 0.4;
-  if (key && !player.sit) { const pose = wmPose(key, { dead: WM.dead, deadAge: 3 - WM.deadT, atking: WM.atk > 0, atkAge: 0.34 - WM.atk, hurtAge: player.hurt > 0 ? 0.35 - player.hurt : -1 }); if (pose) { wmDrawPose(key, pose, player.x, player.y, player.dir, player.z); g.globalAlpha = 1; return; } }
+  if (key && !player.sit) { const pose = wmPose(key, { dead: WM.dead, deadAge: 3 - WM.deadT, atking: WM.atk > 0, atkAge: 0.34 - WM.atk, hurtAge: player.hurt > 0 ? 0.35 - player.hurt : -1 }); if (pose) { const L = player.skl | 0; wmDrawPose(key, pose, player.x, player.y, player.dir, player.z, L); if (L && !WM.dead) drawSkates(player.x, player.y, player.z, false, false); g.globalAlpha = 1; return; } }
   if (!key && WM.dead) { g.save(); g.translate(Math.round(player.x), Math.round(player.y)); g.rotate(-Math.PI / 2 * player.dir); drawChar(0, 0, player.dir, 0, false, PAL_PLAYER, 0); g.restore(); g.globalAlpha = 1; return; }
   drawPlayer0(); g.globalAlpha = 1;
 }
@@ -1311,9 +1362,11 @@ function drawPlayer0() {
   const key = spriteOf(CHARACTERS[curChar]);
   if (player.sit) { drawSeated(key); return; }
   const ssNow = key && standSmokeNow();
+  const L = player.skl | 0;
   if (ssNow) drawStandSmoke(ssNow);
-  else if (key) drawSprite(key, player.x, player.y, player.dir, sprIdx(key, player.moving, player.run, Math.floor(player.anim), player.z, player.vz, player.hurt), player.z);
-  else drawChar(player.x, player.y, player.dir, Math.floor(player.anim), player.moving, PAL_PLAYER, player.z);
+  else if (key) drawSprite(key, player.x, player.y, player.dir, sprIdx(key, player.moving, player.run, Math.floor(player.anim), player.z, player.vz, player.hurt), player.z, L);
+  else drawChar(player.x, player.y, player.dir, Math.floor(player.anim), player.moving, PAL_PLAYER, player.z + L);
+  if (L) drawSkates(player.x, player.y, player.z, player.moving || Math.hypot(skv.x, skv.y) > 8, player.run);
   drawHeld();
 }
 /* Parado: el cigarro / bate va PEGADO A LA BOCA (la boca se busca en el cuadro actual del sprite). */
@@ -1382,13 +1435,13 @@ function standMouthOff(key) {
 function heldGeom() {
   const d = player.dir, key = spriteOf(CHARACTERS[curChar]), k = smk.on ? smk.kind : leaf.eq;
   const fr = smk.on && smk.dur ? clamp(smk.left / smk.dur, 0, 1) : 1, n = Math.max(3, Math.round(5 * (0.5 + 0.5 * fr)));
-  let mouthX = player.x + d * 4, mouthY = player.y - player.z - 27, mx = player.x + d * 7, my = player.y - player.z - 14;   // mx,my = MANO (donde va el cigarro)
-  if (key) { const o = standMouthOff(key); mouthX = player.x + d * o.dx; mouthY = player.y - player.z + o.dy; mx = player.x + d * (o.hx - 1); my = player.y - player.z + o.hy; }
+  let mouthX = player.x + d * 4, mouthY = player.y - player.z - (player.skl | 0) - 27, mx = player.x + d * 7, my = player.y - player.z - (player.skl | 0) - 14;   // mx,my = MANO (donde va el cigarro)
+  if (key) { const o = standMouthOff(key); mouthX = player.x + d * o.dx; mouthY = player.y - player.z - (player.skl | 0) + o.dy; mx = player.x + d * (o.hx - 1); my = player.y - player.z - (player.skl | 0) + o.hy; }
   const ss = standSmokeNow();       // fumando parado con el atlas: boca y cigarro salen de la pose del cuadro actual
   if (ss) {
     const D = ss.d, c = D.cig[ss.fr] || D.cig[2], bx = (v, ax) => player.x + (d > 0 ? v - ax : -(v - ax));
-    mouthX = bx(D.mouth[0], D.ax); mouthY = player.y - player.z + (D.mouth[1] - D.fh) + 0.5;
-    mx = bx(c[0], D.ax); my = player.y - player.z + (c[1] - D.fh);
+    mouthX = bx(D.mouth[0], D.ax); mouthY = player.y - player.z - (player.skl | 0) + (D.mouth[1] - D.fh) + 0.5;
+    mx = bx(c[0], D.ax); my = player.y - player.z - (player.skl | 0) + (c[1] - D.fh);
   }
   mouthX = Math.round(mouthX); mouthY = Math.round(mouthY);
   const hm = ss ? 0 : (smk.hm || 0); mx = Math.round(mx + (mouthX - mx) * hm); my = Math.round(my + (mouthY - my) * hm);   // el cigarro viaja de la mano a la boca
@@ -1713,7 +1766,7 @@ function standSmokeNow() {
 function drawStandSmoke(ss) {
   const D = ss.d, key = ss.key, ft = SPRITES[key].fat || 1, sh = Math.max(0.35, 1 - player.z / 60) * ft;
   R(player.x - 7 * sh, player.y - 1, 14 * sh, 2, 'rgba(0,0,0,.45)'); R(player.x - 5 * sh, player.y - 2, 10 * sh, 1, 'rgba(0,0,0,.3)');
-  g.save(); g.translate(Math.round(player.x), Math.round(player.y - player.z)); if (player.dir < 0) g.scale(-1, 1); if (ft !== 1) g.scale(ft, 1);
+  g.save(); g.translate(Math.round(player.x), Math.round(player.y - player.z - (player.skl | 0))); if (player.dir < 0) g.scale(-1, 1); if (ft !== 1) g.scale(ft, 1);
   g.drawImage(ss.el, ss.fr * D.fw, 0, D.fw, D.fh, -D.ax, -D.fh, D.fw, D.fh);
   g.restore();
 }
@@ -2468,8 +2521,11 @@ function bakeTienda() {
     [200, 340].forEach(cx => { R(cx - 33, 34, 66, 66, '#000'); R(cx - 30, 37, 60, 60, '#1a1a1c'); R(cx - 4, 22, 8, 12, '#2a2a2a'); });
     // puerta
     R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#2a1810'); R(12, 104, 30, 10, '#000'); R(14, 106, 26, 6, P.red3); txt('SALIDA', 27, 107, P.bone, 6, 'center');
-    // cortinas probador
-    R(470, 52, 0, 0, '#000');
+    // VESTIDOR: puerta con cortina roja
+    R(380, 114, 44, 56, '#000'); R(382, 116, 40, 54, '#1a0e08'); R(384, 118, 36, 52, '#5a0610');
+    for (let x = 386; x < 420; x += 6) { R(x, 118, 2, 52, '#7a0a14'); R(x + 3, 118, 1, 52, '#3a0409'); }
+    R(402, 118, 1, 52, '#14090a'); R(380, 112, 44, 4, '#7a5a40'); R(380, 112, 44, 1, '#a08060');
+    R(374, 100, 56, 12, '#000'); R(376, 102, 52, 8, P.red3); txt('VESTIDOR', 402, 103, P.bone, 6, 'center');
     // cartel caja
     R(468, 62, 60, 16, '#000'); R(470, 64, 56, 12, '#1a0e08');
   });
@@ -2483,6 +2539,7 @@ function tiendaDyn() {
   });
   imgContain(IMG.gorraazul, 247, 40, 46, 26); imgContain(IMG.gorracafe, 247, 68, 46, 26);
   g.save(); g.globalAlpha = .07; for (let i = 0; i < 10; i++) R(265 - i * 3, 100 + i * 7, 10 + i * 6, 7, '#fff'); g.restore();
+  txt('E', 402, 90 + Math.round(Math.sin(time * 4 + 2) * 1.5), P.red, 8, 'center');
   if (bagCount > 0) { R(396, 4, 80, 14, 'rgba(0,0,0,.65)'); txt('BOLSA ' + bagCount, 436, 8, '#79ff79', 8, 'center'); }
 }
 function rackDraw(x, y, col, pr, price) {
@@ -2505,8 +2562,15 @@ function capStand(x, y, imgKey, price) {
   R(x - 11, y - 18, 22, 9, P.bone); R(x - 11, y - 18, 22, 1, '#fff'); txt(price, x, y - 16, '#111', 6, 'center');
   txt('E', x, y - 80 + Math.round(Math.sin(time * 4) * 1.5), P.red, 8, 'center');
 }
+function skateStand(x, y) {
+  R(x - 13, y - 2, 26, 3, '#1a1a1a'); R(x - 3, y - 24, 6, 22, '#6a4a30'); R(x - 3, y - 24, 2, 22, '#8a6a48'); R(x - 17, y - 29, 34, 5, '#3a2418'); R(x - 17, y - 29, 34, 1, '#7a5a40');
+  g.imageSmoothingEnabled = false; g.drawImage(getSkateIcon(), x - 24, y - 76, 48, 48);
+  R(x - 12, y - 18, 24, 9, P.bone); R(x - 12, y - 18, 24, 1, '#fff'); drawCoin(x - 10, y - 17, 7); txt('40', x + 5, y - 16, '#111', 6, 'center');
+  txt('E', x, y - 92 + Math.round(Math.sin(time * 4 + 1) * 1.5), P.red, 8, 'center');
+}
 function buildTienda() {
   const props = [];
+  props.push({ y: 222, draw: () => skateStand(146, 222) });
   props.push({ y: 222, draw: () => capStand2(270, 222) });
   props.push({ y: 222, draw: () => rackDraw(200, 222, '#111', P.red, '1800') });
   props.push({ y: 222, draw: () => rackDraw(340, 222, P.bone, '#111', '1800') });
@@ -2523,7 +2587,7 @@ function buildTienda() {
   const mannequin = cycler(['SOY UN MANIQUI. NO TENGO OPINIONES SOBRE LA SENAL.']);
   return {
     name: 'TIENDA DE ROPA', w: 560, yMin: 188, yMax: 250, spawn: { x: 72, y: 212 }, baked: bakeTienda(), dyn: tiendaDyn, props,
-    solids: [{ x: 253, y: 217, w: 34, h: 5 }, { x: 190, y: 217, w: 20, h: 5 }, { x: 330, y: 217, w: 20, h: 5 }, { x: 468, y: 210, w: 86, h: 6 }, { x: 82, y: 227, w: 16, h: 5 }],
+    solids: [{ x: 253, y: 217, w: 34, h: 5 }, { x: 190, y: 217, w: 20, h: 5 }, { x: 330, y: 217, w: 20, h: 5 }, { x: 468, y: 210, w: 86, h: 6 }, { x: 82, y: 227, w: 16, h: 5 }, { x: 134, y: 217, w: 24, h: 5 }],
     hot: [
       { x: 27, w: 52, label: 'SALIR A LA CALLE', act: () => leave('tienda', 900) },
       { x: 200, w: 56, label: 'VER VOLTICMANIA', act: () => openShop('volticmania-tee') },
@@ -2532,6 +2596,8 @@ function buildTienda() {
       { x: 283, w: 26, label: 'VER GORRA VOLTIC CAFE', act: () => openShop('gorra-voltic-cafe') },
       { x: 490, w: 70, label: 'IR A CAJA', act: goCheckout },
       { x: 90, w: 30, label: 'MIRAR', act: mannequin },
+      { x: 146, w: 40, label: 'VER SKATES', act: () => openSkate() },
+      { x: 402, w: 44, label: 'ENTRAR AL VESTIDOR', act: () => openVestidor() },
       { x: 478, w: 18, y0: 186, y1: 204, label: 'HABLAR', act: cashier },
     ],
   };
@@ -4348,7 +4414,7 @@ function sceneSides() {            // sala mas angosta que la pantalla: la pared
   if (Rg > 0) { ctx.drawImage(b, scene.w - 4, 0, 1, b.height, scene.w, 0, Rg, b.height); R(scene.w, 0, Rg, H, 'rgba(0,0,0,.4)'); }
 }
 function setScene(id, spawn) {
-  scene = SC[id]; const s = spawn || scene.spawn;
+  scene = SC[id]; const s = spawn || scene.spawn; skv.x = skv.y = 0;
   player.sit = null; smk.on = false; smokeP.length = 0; booth.inside = false; high.n = 0; high.lvl = 0; high.hal.length = 0;
   player.x = s.x; player.y = s.y; player.z = 0; player.vz = 0; toast = null;
   cam = clampCam(player.x - W / 2);
@@ -4784,8 +4850,8 @@ const LEAF_ITEMS = {
 };
 // PERSONAJES BLOQUEADOS: precio en Voltic Coins (se desbloquean una sola vez y quedan guardados)
 const CHAR_LOCK = { 'JUNAA': 100, 'LITTLE LOVE': 100, 'BRONCO': 25, 'LITTLE DEMON': 50, 'FELONIA': 50, 'LULOWORLD': 50 };
-const leaf = { inv: { cigarro: 0, bate: 0 }, eq: null, coins: 5, unlocked: [] };
-try { const sv = JSON.parse(localStorage.getItem('dracomania.leaf') || 'null'); if (sv) { leaf.inv.cigarro = (sv.inv && sv.inv.cigarro) | 0; leaf.inv.bate = (sv.inv && sv.inv.bate) | 0; leaf.eq = LEAF_ITEMS[sv.eq] ? sv.eq : null; if (Number.isFinite(sv.coins)) leaf.coins = Math.max(0, sv.coins | 0); if (Array.isArray(sv.unlocked)) leaf.unlocked = sv.unlocked.filter(n => CHAR_LOCK[n]); } } catch (e) {}
+const leaf = { inv: { cigarro: 0, bate: 0 }, eq: null, coins: 5, unlocked: [], skate: { own: false, on: false }, ward: { own: [], wear: {} } };
+try { const sv = JSON.parse(localStorage.getItem('dracomania.leaf') || 'null'); if (sv) { leaf.inv.cigarro = (sv.inv && sv.inv.cigarro) | 0; leaf.inv.bate = (sv.inv && sv.inv.bate) | 0; leaf.eq = LEAF_ITEMS[sv.eq] ? sv.eq : null; if (Number.isFinite(sv.coins)) leaf.coins = Math.max(0, sv.coins | 0); if (Array.isArray(sv.unlocked)) leaf.unlocked = sv.unlocked.filter(n => CHAR_LOCK[n]); if (sv.skate && sv.skate.own) { leaf.skate.own = true; leaf.skate.on = !!sv.skate.on; } if (sv.ward) { if (Array.isArray(sv.ward.own)) leaf.ward.own = sv.ward.own.filter(x => typeof x === 'string').slice(0, 200); if (sv.ward.wear && typeof sv.ward.wear === 'object') Object.keys(sv.ward.wear).slice(0, 60).forEach(n => { if (typeof sv.ward.wear[n] === 'string') leaf.ward.wear[n] = sv.ward.wear[n]; }); } } } catch (e) {}
 function drawCoin(x, y, sz) { const im = IMG.voltic; if (im && im.el && im.el.complete && im.el.naturalWidth) { g.imageSmoothingEnabled = false; g.drawImage(im.el, Math.round(x), Math.round(y), sz, sz); } }
 function coinAward(n) { leaf.coins += n; leafSave(); FA.coinGain = (FA.coinGain || 0) + n; fightSfx('coin', true); }
 function drawCoinHud() { const t = String(leaf.coins), w = t.length * 6 + 18; R(6, 22, w, 12, 'rgba(0,0,0,.6)'); drawCoin(9, 23, 10); txt(t, 22, 25, P.gold, 6); }
@@ -4830,8 +4896,8 @@ $('#lf-buy').addEventListener('click', () => {
 });
 $('#lf-equip').addEventListener('click', () => equipSlot(LEAF_ORDER.indexOf(leafView) + 1));
 /* barra de items (arriba al centro): 1 = cigarro, 2 = bate */
-const hbRect = i => ({ x: (W >> 1) - 22 + i * 26, y: 4, w: 22, h: 22 });
-const hbVisible = () => leaf.inv.cigarro + leaf.inv.bate > 0 || !!leaf.eq;
+const hbRect = i => ({ x: (W >> 1) - 22 - (leaf.skate.own ? 13 : 0) + i * 26, y: 4, w: 22, h: 22 });
+const hbVisible = () => leaf.inv.cigarro + leaf.inv.bate > 0 || !!leaf.eq || leaf.skate.own;
 function drawHotbar() {
   if (!hbVisible()) return;
   LEAF_ORDER.forEach((k, i) => {
@@ -4842,12 +4908,95 @@ function drawHotbar() {
     txt(String(i + 1), b.x + 2, b.y + 2, sel ? P.bone : P.bone2, 5); txt(String(n), b.x + b.w - 2, b.y + b.h - 7, n > 0 ? '#9adf8a' : P.bone2, 5, 'right');
     if (smk.on && smk.kind === k && smk.dur) { R(b.x, b.y + b.h + 3, b.w, 2, '#2a0408'); R(b.x, b.y + b.h + 3, Math.round(b.w * clamp(smk.left / smk.dur, 0, 1)), 2, '#ff7a20'); }
   });
+  if (leaf.skate.own) {
+    const b = hbRect(2), sel = leaf.skate.on;
+    R(b.x - 1, b.y - 1, b.w + 2, b.h + 2, '#000'); R(b.x, b.y, b.w, b.h, sel ? '#3a0a10' : 'rgba(13,2,2,.85)');
+    R(b.x, b.y, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y + b.h - 1, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y, 1, b.h, sel ? P.red : P.red3); R(b.x + b.w - 1, b.y, 1, b.h, sel ? P.red : P.red3);
+    g.save(); g.globalAlpha = sel ? 1 : 0.55; g.drawImage(getSkateIcon(), b.x + 3, b.y + 3, 16, 16); g.restore();
+    txt('3', b.x + 2, b.y + 2, sel ? P.bone : P.bone2, 5);
+  }
 }
 cv.addEventListener('pointerdown', e => {
   if (mode !== 'play' || ui.open || fade.busy || SP.on || !hbVisible()) return;
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
   LEAF_ORDER.forEach((k, i) => { const b = hbRect(i); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) equipSlot(i + 1); });
+  if (leaf.skate.own) { const b = hbRect(2); if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) equipSkate(); }
 });
+
+/* =====================================================================
+   SKATES (tienda de ropa, 40 Voltic Coins)  tecla 3 = poner / quitar
+   ===================================================================== */
+const SKATE_PRICE = 40;
+function bakeSkateIcon() {
+  return bake(24, 24, () => {
+    R(4, 2, 11, 12, '#000'); R(4, 11, 19, 7, '#000');
+    R(5, 3, 9, 10, '#26262c'); R(5, 12, 17, 5, '#26262c'); R(5, 3, 9, 2, P.red);
+    R(9, 6, 3, 1, P.bone); R(9, 8, 3, 1, P.bone); R(9, 10, 3, 1, P.bone);
+    R(18, 13, 3, 2, '#4a4a54'); R(5, 16, 17, 1, P.bone2);
+    R(4, 17, 19, 2, '#000'); R(5, 17, 17, 1, '#a8a8b0');
+    [6, 10, 14, 18].forEach(wx => R(wx - 1, 18, 5, 5, '#000'));
+    [6, 10, 14, 18].forEach(wx => { R(wx, 19, 3, 3, P.red); R(wx, 19, 1, 1, '#ff6a6a'); R(wx + 1, 20, 1, 1, P.bone); });
+  });
+}
+let skateIcon = null;
+function getSkateIcon() { return skateIcon || (skateIcon = bakeSkateIcon()); }
+function equipSkate() {
+  if (!leaf.skate.own) return;
+  leaf.skate.on = !leaf.skate.on; skv.x = skv.y = 0;
+  say(leaf.skate.on ? 'SKATES PUESTOS. [3]' : 'SKATES GUARDADOS.', 1.5);
+  leafSave(); if (ui.open === 'skate') renderSkate();
+}
+function skMsg(t) { $('#sk-msg').textContent = t; }
+function renderSkate() {
+  const own = leaf.skate.own;
+  $('#sk-price').textContent = SKATE_PRICE + ' VOLTIC COINS   |   TIENES ' + leaf.coins;
+  $('#sk-have').textContent = own ? (leaf.skate.on ? 'TUYOS   [PUESTOS]' : 'TUYOS') : '';
+  const cx = $('#sk-icon').getContext('2d'); cx.imageSmoothingEnabled = false; cx.clearRect(0, 0, 24, 24); cx.drawImage(getSkateIcon(), 0, 0);
+  const buy = $('#sk-buy'); buy.textContent = own ? 'COMPRADOS' : 'COMPRAR'; buy.disabled = own || leaf.coins < SKATE_PRICE; buy.style.opacity = buy.disabled ? .5 : 1;
+  const eq = $('#sk-equip'); eq.textContent = (leaf.skate.on ? 'QUITAR [' : 'PONER [') + '3]'; eq.disabled = !own; eq.style.opacity = eq.disabled ? .5 : 1;
+}
+function openSkate() { skMsg(''); renderSkate(); openUI('skate'); }
+$('#sk-buy').addEventListener('click', () => {
+  if (leaf.skate.own) return;
+  if (leaf.coins < SKATE_PRICE) { fightSfx('error', true); skMsg('TE FALTAN ' + (SKATE_PRICE - leaf.coins) + ' COINS.'); return; }
+  leaf.coins -= SKATE_PRICE; leaf.skate.own = true; leaf.skate.on = true; skv.x = skv.y = 0; leafSave();
+  skMsg('LISTO. YA PATINAS.'); renderSkate();
+});
+$('#sk-equip').addEventListener('click', equipSkate);
+
+/* =====================================================================
+   VESTIDOR (dentro de la tienda): cambiar la ropa de los personajes
+   WARDROBE = prendas { id, name, price (Voltic Coins), img } -> vacio hasta recibir las ropas
+   ===================================================================== */
+const WARDROBE = [];
+let vsChar = 0;
+function vsMsg(t) { $('#vs-msg').textContent = t; }
+function vsList() { const a = []; CHARACTERS.forEach((c, i) => { if (charOwned(i)) a.push(i); }); return a; }
+function vsRender() {
+  const ls = vsList(); if (ls.indexOf(vsChar) < 0) vsChar = ls.indexOf(curChar) >= 0 ? curChar : (ls[0] || 0);
+  const ch = CHARACTERS[vsChar]; if (!ch) return;
+  $('#vs-name').textContent = ch.name; paintSprite($('#vs-cv'), ch.pal, 0, false);
+  const box = $('#vs-list'); box.textContent = '';
+  if (!WARDROBE.length) { const p = document.createElement('p'); p.className = 'vs-empty'; p.textContent = 'SIN PRENDAS'; box.appendChild(p); return; }
+  WARDROBE.forEach(it => {
+    const own = leaf.ward.own.indexOf(it.id) >= 0, on = leaf.ward.wear[ch.name] === it.id, b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn' + (on ? ' pri' : ''); b.textContent = it.name + ' ' + (own ? (on ? '[PUESTA]' : '') : '- ' + it.price);
+    b.addEventListener('click', () => vsPick(it)); box.appendChild(b);
+  });
+}
+function vsPick(it) {
+  const ch = CHARACTERS[vsChar]; if (!ch) return;
+  if (leaf.ward.own.indexOf(it.id) < 0) {
+    if (leaf.coins < it.price) { fightSfx('error', true); vsMsg('TE FALTAN ' + (it.price - leaf.coins) + ' COINS.'); return; }
+    leaf.coins -= it.price; leaf.ward.own.push(it.id); leaf.ward.wear[ch.name] = it.id; vsMsg('+ ' + it.name);
+  } else if (leaf.ward.wear[ch.name] === it.id) { delete leaf.ward.wear[ch.name]; vsMsg(''); }
+  else { leaf.ward.wear[ch.name] = it.id; vsMsg(''); }
+  leafSave(); vsRender();
+}
+function openVestidor() { vsChar = curChar; vsMsg(''); vsRender(); openUI('vest'); }
+function vsStep(d) { const ls = vsList(); if (!ls.length) return; vsChar = ls[(Math.max(0, ls.indexOf(vsChar)) + d + ls.length) % ls.length]; vsRender(); }
+$('#vs-prev').addEventListener('click', () => vsStep(-1));
+$('#vs-next').addEventListener('click', () => vsStep(1));
 
 /* =====================================================================
    SELECTOR DE FUMAR  (mismo estilo que la seleccion de personaje del ring)
@@ -4950,7 +5099,7 @@ function closeUI() {
   if (wasChars && csWorld) { const w = csWorld; csWorld = false; if (w === 'go') startGame(); else if (mode === 'title') fmOpen('mode'); }
 }
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeUI));
-['cine', 'booth', 'daw', 'shop', 'gal', 'leaf', 'chars', 'credits', 'controls', 'exit'].forEach(n => $('#ov-' + n).addEventListener('pointerdown', e => { if (e.target.id === 'ov-' + n) closeUI(); }));
+['cine', 'booth', 'daw', 'shop', 'gal', 'leaf', 'skate', 'vest', 'chars', 'credits', 'controls', 'exit'].forEach(n => $('#ov-' + n).addEventListener('pointerdown', e => { if (e.target.id === 'ov-' + n) closeUI(); }));
 
 /* =====================================================================
    ENTRADA (teclado + tactil)
@@ -4987,6 +5136,7 @@ window.addEventListener('keydown', e => {
   if (k === 'escape') { e.preventDefault(); openUI('exit'); return; }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   if ((k === '1' || k === '2') && !e.repeat) { equipSlot(Number(k)); return; }
+  if (k === '3' && !e.repeat && mode === 'play') { equipSkate(); return; }
   if (WM.on && !e.repeat) { if (k === 'j') { wmAttack(); return; } if (k === 't') { e.preventDefault(); wmChatOpen(); return; } if (k === 'b') { wmToggleSafe(); return; } if (k === 'n') { wmOpenServers(); return; } if (k === 'k') { wmShoot(); return; } if (k === 'r') { wmReload(); return; } }
   if (player.sit && ['z', 'x', 'c', 'v'].includes(k)) {            // AJUSTE EN VIVO del sprite sentado (ver nota en SITADJ)
     if (k === 'z') SITADJ.Y -= 1; if (k === 'x') SITADJ.Y += 1;
@@ -6000,7 +6150,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zx';
+const BUILD = '20261219zy';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -6580,13 +6730,13 @@ function wmHubData(c, m) {
 function wmSck() { return WM._sck || (WM._sck = Object.keys(SC)); }
 function wmPack(o) {
   return [o.c | 0, wmSck().indexOf(o.sc), o.x | 0, o.y | 0, o.z | 0, o.d < 0 ? 0 : 1, (o.m ? 1 : 0) | (o.r ? 2 : 0) | (o.sf ? 4 : 0) | (o.at ? 8 : 0) | (o.dd ? 16 : 0) | (o.hu ? 32 : 0) | (o.sp ? 64 : 0) | (o.gn ? 128 : 0) |
-    (o.si ? 256 : 0) | (((o.sk | 0) & 3) << 9) | (((o.hk | 0) & 3) << 11) | (((o.lf | 0) & 31) << 13) | (o.fg ? 262144 : 0), o.hp | 0];   /* bits 8+: sentado, pose de fumar, cigarro/bate en la mano, altura del asiento, peleando */
+    (o.si ? 256 : 0) | (((o.sk | 0) & 3) << 9) | (((o.hk | 0) & 3) << 11) | (((o.lf | 0) & 31) << 13) | (o.fg ? 262144 : 0) | (o.ks ? 524288 : 0), o.hp | 0];   /* bits 8+: sentado, pose de fumar, cigarro/bate en la mano, altura del asiento, peleando */
 }
 function wmUnpack(a, id, n) {
   if (!Array.isArray(a) || a.length < 8) return null;
   const c = a[0] | 0, f = a[6] | 0;
   return { i: id, n, c: c >= 0 && c < CHARACTERS.length ? c : 0, sc: wmSck()[a[1] | 0] || '', x: clamp(+a[2] || 0, 0, 4000), y: clamp(+a[3] || 0, 0, 400), z: clamp(+a[4] || 0, 0, 200),
-    d: a[5] ? 1 : -1, m: f & 1, r: (f >> 1) & 1, sf: (f >> 2) & 1, at: (f >> 3) & 1, dd: (f >> 4) & 1, hu: (f >> 5) & 1, sp: (f >> 6) & 1, gn: (f >> 7) & 1, si: (f >> 8) & 1, sk: (f >> 9) & 3, hk: (f >> 11) & 3, lf: (f >> 13) & 31, fg: (f >> 18) & 1, hp: clamp(+a[7] || 0, 0, WM_HP) };
+    d: a[5] ? 1 : -1, m: f & 1, r: (f >> 1) & 1, sf: (f >> 2) & 1, at: (f >> 3) & 1, dd: (f >> 4) & 1, hu: (f >> 5) & 1, sp: (f >> 6) & 1, gn: (f >> 7) & 1, si: (f >> 8) & 1, sk: (f >> 9) & 3, hk: (f >> 11) & 3, lf: (f >> 13) & 31, fg: (f >> 18) & 1, ks: (f >> 19) & 1, hp: clamp(+a[7] || 0, 0, WM_HP) };
 }
 function wmFull() { return wmAllStates().map(o => [String(o.i), o.n].concat(wmPack(o))); }          /* lista completa con nombres (entrada y cada 1.5 s) */
 function wmDecode(list, named) {
@@ -6602,12 +6752,12 @@ function wmDecode(list, named) {
 }
 function wmCleanState(m, r) {
   return { i: r.id, n: r.n, c: (m.c | 0) >= 0 && (m.c | 0) < CHARACTERS.length ? (m.c | 0) : 0, sc: SC[m.sc] ? m.sc : '', x: clamp(+m.x || 0, 0, 4000), y: clamp(+m.y || 0, 0, 400), z: clamp(+m.z || 0, 0, 200),
-    d: m.d < 0 ? -1 : 1, m: m.m ? 1 : 0, r: m.r ? 1 : 0, hp: clamp(+m.hp || 0, 0, WM_HP), sf: m.sf ? 1 : 0, at: m.at ? 1 : 0, dd: m.dd ? 1 : 0, hu: m.hu ? 1 : 0, sp: m.sp ? 1 : 0 };
+    d: m.d < 0 ? -1 : 1, m: m.m ? 1 : 0, r: m.r ? 1 : 0, hp: clamp(+m.hp || 0, 0, WM_HP), sf: m.sf ? 1 : 0, at: m.at ? 1 : 0, dd: m.dd ? 1 : 0, hu: m.hu ? 1 : 0, sp: m.sp ? 1 : 0, ks: m.ks ? 1 : 0 };
 }
 function wmMyState() {
   return { i: WM.id, n: WM.name, c: curChar, sc: ((mode === 'play' || mode === 'fight') && !booth.inside) ? wmScene() : '', x: Math.round(player.x), y: Math.round(player.y), z: Math.round(player.z), d: player.dir, m: player.moving ? 1 : 0, r: player.run ? 1 : 0,
     hp: Math.round(WM.hp), sf: WM.safe ? 1 : 0, at: WM.atk > 0 ? 1 : 0, dd: WM.dead ? 1 : 0, hu: player.hurt > 0 ? 1 : 0, sp: WM.sp > 0 ? 1 : 0, gn: wmHasGun() ? 1 : 0,
-    si: player.sit ? 1 : 0, lf: player.sit ? clamp(Math.round(player.sit.lift || 0), 0, 31) : 0, sk: wmSmokeCode(), hk: wmHeldCode(), fg: mode === 'fight' ? 1 : 0 };
+    si: player.sit ? 1 : 0, lf: player.sit ? clamp(Math.round(player.sit.lift || 0), 0, 31) : 0, sk: wmSmokeCode(), hk: wmHeldCode(), fg: mode === 'fight' ? 1 : 0, ks: (leaf.skate.on && !player.sit && mode === 'play') ? 1 : 0 };
 }
 function wmSmokeCode() { if (!smk.on) return 0; return smk.puffT > 0.4 ? 1 : (smk.puffT > 0 ? 2 : 3); }          /* 0 apagado | 1 calada | 2 exhala | 3 pausa (igual que sitPose) */
 function wmHeldCode() { const k = smk.on ? smk.kind : leaf.eq; if (!k || (!smk.on && !(leaf.inv[k] > 0))) return 0; return k === 'bate' ? 2 : 1; }   /* 0 nada | 1 cigarro | 2 bate en la mano */
@@ -6635,7 +6785,7 @@ function wmApplySnap(list, prune) {
     let p = WM.players.get(id);
     if (!p) { p = { id, x: s.x, y: s.y, z: s.z, a: 0, atS: 0, ddS: 0, huS: 0, wasAt: 0, wasDd: 0, wasHu: 0, sc: s.sc }; WM.players.set(id, p); }
     if (p.sc !== s.sc) { p.x = s.x; p.y = s.y; }
-    Object.assign(p, { n: s.n, c: s.c, sc: s.sc, tx: s.x, ty: s.y, tz: s.z, d: s.d, m: s.m, r: s.r, hp: s.hp, sf: s.sf, at: s.at, dd: s.dd, hu: s.hu, sp: s.sp, si: s.si, sk: s.sk, hk: s.hk, lf: s.lf, fg: s.fg });
+    Object.assign(p, { n: s.n, c: s.c, sc: s.sc, tx: s.x, ty: s.y, tz: s.z, d: s.d, m: s.m, r: s.r, hp: s.hp, sf: s.sf, at: s.at, dd: s.dd, hu: s.hu, sp: s.sp, si: s.si, sk: s.sk, hk: s.hk, lf: s.lf, fg: s.fg, ks: s.ks });
     if (s.sk && !p.wasSk) p.skS = time; p.wasSk = s.sk ? 1 : 0;
     if (s.at && !p.wasAt) p.atS = time; p.wasAt = s.at;
     if (s.dd && !p.wasDd) p.ddS = time; p.wasDd = s.dd;
@@ -6763,15 +6913,15 @@ function wmTick(dt) {
 function wmAs(p, fn) {
   const kind = p.hk === 2 ? 'bate' : 'cigarro', iv = leaf.inv[kind];
   const sv = { x: player.x, y: player.y, z: player.z, d: player.dir, m: player.moving, r: player.run, a: player.anim, h: player.hurt, v: player.vz, s: player.sit,
-    cc: curChar, eq: leaf.eq, so: smk.on, sk: smk.kind, sp: smk.puffT, sh: smk.hm, sl: smk.left, sd: smk.dur };
+    cc: curChar, eq: leaf.eq, so: smk.on, sk: smk.kind, sp: smk.puffT, sh: smk.hm, sl: smk.left, sd: smk.dur, kl: player.skl };
   player.x = p.x; player.y = p.y; player.z = p.z || 0; player.dir = p.d; player.moving = !!p.m; player.run = !!p.r; player.anim = p.a || 0; player.hurt = p.hu ? 0.3 : 0; player.vz = 0;
-  player.sit = p.si ? { x: p.x, y: p.y, lift: p.lf || 0 } : null;
+  player.sit = p.si ? { x: p.x, y: p.y, lift: p.lf || 0 } : null; player.skl = (p.ks && !p.si && !p.dd) ? 4 : 0;
   curChar = p.c; leaf.eq = p.hk ? kind : null; if (p.hk) leaf.inv[kind] = Math.max(1, iv | 0);
   const dur = (LEAF_ITEMS[kind] || {}).dur || 150;
   smk.on = p.sk > 0; smk.kind = kind; smk.puffT = p.sk === 1 ? 1 : (p.sk === 2 ? 0.2 : 0); smk.hm = p.hm || 0; smk.dur = dur; smk.left = smk.on ? Math.max(0, dur - (time - (p.skS || time))) : dur;
   try { return fn(); } finally {
     player.x = sv.x; player.y = sv.y; player.z = sv.z; player.dir = sv.d; player.moving = sv.m; player.run = sv.r; player.anim = sv.a; player.hurt = sv.h; player.vz = sv.v; player.sit = sv.s;
-    curChar = sv.cc; leaf.eq = sv.eq; leaf.inv[kind] = iv; smk.on = sv.so; smk.kind = sv.sk; smk.puffT = sv.sp; smk.hm = sv.sh; smk.left = sv.sl; smk.dur = sv.sd;
+    curChar = sv.cc; leaf.eq = sv.eq; leaf.inv[kind] = iv; smk.on = sv.so; smk.kind = sv.sk; smk.puffT = sv.sp; smk.hm = sv.sh; smk.left = sv.sl; smk.dur = sv.sd; player.skl = sv.kl;
   }
 }
 function wmSmokeTick(p, dt) {
@@ -6804,12 +6954,12 @@ function wmPose(key, st) {
   if (st.atking) { const a = (SPRITES[key].fa || {})[st.atkAge < 0.1 ? 'jabB' : 'jabA']; if (a != null) return { i: a }; }
   return null;
 }
-function wmDrawPose(key, pose, x, y, dir, z) {
-  if (!pose.fs) { drawSprite(key, x, y, dir, pose.i, z); return; }
+function wmDrawPose(key, pose, x, y, dir, z, lift) {
+  if (!pose.fs) { drawSprite(key, x, y, dir, pose.i, z, lift); return; }
   const F = pose.fs.F[pose.i]; if (!F) return; z = z || 0;
   const sh = Math.max(0.35, 1 - z / 60);
   R(x - 7 * sh, y - 1, 14 * sh, 2, 'rgba(0,0,0,.45)'); R(x - 5 * sh, y - 2, 10 * sh, 1, 'rgba(0,0,0,.3)');
-  g.save(); g.translate(Math.round(x), Math.round(y - z)); if (dir < 0) g.scale(-1, 1);
+  g.save(); g.translate(Math.round(x), Math.round(y - z - (lift | 0))); if (dir < 0) g.scale(-1, 1);
   g.drawImage(IMG[pose.fs.img].el, F[0], F[1], F[2], F[3], -F[4], -F[3], F[2], F[3]);
   g.restore();
 }
@@ -6817,17 +6967,19 @@ function wmDrawRemote(p) {
   const ch = CHARACTERS[p.c]; if (!ch) return; const key = spriteOf(ch);
   const blink = p.sp && Math.floor(time * 10) % 2; if (blink) g.globalAlpha = 0.4;
   if (p.si && !p.dd) { wmAs(p, drawSeated); g.globalAlpha = 1; return; }                          // sentado (con o sin cigarro)
-  const idleDraw = () => drawSprite(key, p.x, p.y, p.d, sprIdx(key, p.m, p.r, Math.floor(p.a), p.z, p.tz > p.z ? 1 : -1, p.hu), p.z);
+  const L = (p.ks && !p.dd) ? 4 : 0;
+  const idleDraw = () => drawSprite(key, p.x, p.y, p.d, sprIdx(key, p.m, p.r, Math.floor(p.a), p.z, p.tz > p.z ? 1 : -1, p.hu), p.z, L);
   if (key) {
     const pose = wmPose(key, { dead: p.dd, deadAge: time - p.ddS, atking: p.at, atkAge: time - p.atS, hurtAge: p.hu ? time - p.huS : -1 });
     const fs = p.fg ? fightSetOf(key) : null;
-    if (pose) wmDrawPose(key, pose, p.x, p.y, p.d, p.z);
-    else if (fs && fs.anim && fs.anim.idle) wmDrawPose(key, { fs, i: fs.anim.idle[Math.floor(time * 7) % fs.anim.idle.length] }, p.x, p.y, p.d, 0);   // en pelea: postura de combate
+    if (pose) wmDrawPose(key, pose, p.x, p.y, p.d, p.z, L);
+    else if (fs && fs.anim && fs.anim.idle) wmDrawPose(key, { fs, i: fs.anim.idle[Math.floor(time * 7) % fs.anim.idle.length] }, p.x, p.y, p.d, 0, L);   // en pelea: postura de combate
     else if (p.hk && !p.dd) wmAs(p, () => { const ss = standSmokeNow(); if (ss) drawStandSmoke(ss); else idleDraw(); drawHeld(); });
     else idleDraw();
   } else if (p.dd) { g.save(); g.translate(Math.round(p.x), Math.round(p.y)); g.rotate(-Math.PI / 2 * p.d); drawChar(0, 0, p.d, 0, false, ch.pal, 0); g.restore(); }
-  else if (p.hk) wmAs(p, () => { drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z); drawHeld(); });
-  else drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z);
+  else if (p.hk) wmAs(p, () => { drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z + L); drawHeld(); });
+  else drawChar(p.x, p.y, p.d, Math.floor(p.a), p.m, ch.pal, p.z + L);
+  if (L) drawSkates(p.x, p.y, p.z, p.m || Math.abs((p.tx || p.x) - p.x) > 1, p.r);
   g.globalAlpha = 1;
 }
 function wmWrap(t, n) {
@@ -7172,6 +7324,7 @@ function lifeInit() {
 
 function update(dt) {
   time += dt;
+  player.skl = (leaf.skate.on && !player.sit && mode === 'play' && !booth.inside) ? 4 : 0;
   npcLogoA += (((mode === 'play' && !ui.open && hotNow && hotNow.npc === 'prendero') ? 1 : 0) - npcLogoA) * Math.min(1, dt * 7);
   if (WM.on) wmTick(dt);
   /* vigilantes: si algo deja el juego "trabado" (fundido sin terminar, panel fantasma, joystick pegado) se suelta solo */
@@ -7187,11 +7340,11 @@ function update(dt) {
     else if (fade.dir === -1 && fade.a <= 0) { fade.a = 0; fade.dir = 0; fade.busy = false; }
   }
   if (mode === 'fight') { updateFight(dt); return; }
-  if (mode !== 'play' || ui.open || fade.busy || WM.dead) { player.moving = false; hotNow = null; wantInteract = false; wantJump = false; wantSmoke = false; return; }
+  if (mode !== 'play' || ui.open || fade.busy || WM.dead) { skv.x = skv.y = 0; player.moving = false; hotNow = null; wantInteract = false; wantJump = false; wantSmoke = false; return; }
   if (SP.on) { SP.t += dt; player.moving = false; hotNow = null; if (wantInteract) spConfirm(); wantInteract = false; wantJump = false; wantSmoke = false; return; }
 
   if (player.sit) {
-    hotNow = null; player.moving = false;
+    skv.x = skv.y = 0; hotNow = null; player.moving = false;
     const mv = ['arrowright', 'arrowleft', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].some(k => keys.has(k) && !(player.sitHeld && player.sitHeld.has(k))) || (joy.id !== null && joy.mag > 0.5 && time - player.sitAt > 0.5);
     if (wantInteract || mv) standUp();
     else if (wantJump || wantSmoke) smokeKey();
@@ -7207,13 +7360,25 @@ function update(dt) {
   const len = Math.hypot(ax, ay); if (len > 1) { ax /= len; ay /= len; }
   const run = keys.has('shift') || touchRun || (joy.mag > 0.92 && joy.id !== null);
   player.run = run;
-  const sp = run ? 118 : 72;
-  const nx = clamp(player.x + ax * sp * dt, 12, scene.w - 12);
-  if (!collides(scene, nx, player.y)) player.x = nx;
-  const ny = clamp(player.y + ay * sp * 0.62 * dt, scene.yMin, scene.yMax);
-  if (!collides(scene, player.x, ny)) player.y = ny;
-  if (ax) player.dir = ax > 0 ? 1 : -1;
-  player.moving = !!(ax || ay); if (player.moving) player.anim += dt * (run ? 14 : 9);
+  if (leaf.skate.on) {      // SKATES: mas rapido y con inercia (al soltar resbalas un poco)
+    const inp = !!(ax || ay), ss = run ? 150 : 100, kk = Math.min(1, dt * (inp ? 5 : 2.6));
+    skv.x += (ax * ss - skv.x) * kk; skv.y += (ay * ss * 0.62 - skv.y) * kk;
+    if (!inp && Math.abs(skv.x) < 3 && Math.abs(skv.y) < 3) { skv.x = 0; skv.y = 0; }
+    const wx = player.x + skv.x * dt, nx = clamp(wx, 12, scene.w - 12);
+    if (!collides(scene, nx, player.y)) { if (nx !== wx) skv.x = 0; player.x = nx; } else skv.x = 0;
+    const wy = player.y + skv.y * dt, ny = clamp(wy, scene.yMin, scene.yMax);
+    if (!collides(scene, player.x, ny)) { if (ny !== wy) skv.y = 0; player.y = ny; } else skv.y = 0;
+    if (ax) player.dir = ax > 0 ? 1 : -1;
+    player.moving = inp; if (inp) player.anim += dt * (run ? 14 : 9);
+  } else {
+    const sp = run ? 118 : 72;
+    const nx = clamp(player.x + ax * sp * dt, 12, scene.w - 12);
+    if (!collides(scene, nx, player.y)) player.x = nx;
+    const ny = clamp(player.y + ay * sp * 0.62 * dt, scene.yMin, scene.yMax);
+    if (!collides(scene, player.x, ny)) player.y = ny;
+    if (ax) player.dir = ax > 0 ? 1 : -1;
+    player.moving = !!(ax || ay); if (player.moving) player.anim += dt * (run ? 14 : 9);
+  }
 
   if (wantJump && player.z === 0) player.vz = 150; wantJump = false;
   if (player.z > 0 || player.vz > 0) { player.vz -= 420 * dt; player.z = Math.max(0, player.z + player.vz * dt); if (player.z === 0) player.vz = 0; }
