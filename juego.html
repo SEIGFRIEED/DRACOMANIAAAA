@@ -425,7 +425,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
 .dc.q{border-left-color:var(--red2)}.dc.on{background:var(--red);border-color:var(--bone)}.dc.ph{outline:2px solid var(--bone);outline-offset:-2px}
 #dw-grid.dr .dc{height:min(64px,14dvh)}
 /* cursor de mano roja (igual que el de la pagina) */
-@media (pointer:fine){html,body,body *,body *::before,body *::after{cursor:url("assets/system/site-cursor-hand.png?v=20261229a") 1 1,auto !important}}
+html,html *,html *::before,html *::after{cursor:url("assets/system/site-cursor-hand.png?v=20261229b") 1 1,auto !important}
 </style>
 </head>
 <body>
@@ -819,7 +819,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
       <div class="sh-img"><canvas id="sk-icon" width="96" height="96" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
       <div class="sh-info">
         <div class="row" style="align-items:center;flex-wrap:nowrap"><button class="btn xs" id="sk-prev" type="button" aria-label="Anterior">&lt;</button><h3 id="sk-name" style="flex:1;text-align:center">-</h3><button class="btn xs" id="sk-next" type="button" aria-label="Siguiente">&gt;</button></div>
-        <div class="sh-price" id="sk-price">40 VOLTIC COINS</div>
+        <div class="sh-price" id="sk-price">10 VOLTIC COINS</div>
         <div class="k" id="sk-have"></div>
         <div class="row">
           <button class="btn pri" id="sk-buy" type="button">COMPRAR</button>
@@ -879,16 +879,16 @@ const PRODUCTS = {
   'volticmania-tee': { name: 'VOLTICMANIA', desc: 'TEE NEGRA',             price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/volticmania.png?v=20260722a' },
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zzf' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zzf' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zzg' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zzg' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
-  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zzf',
-  dlogo: 'assets/ui/d-logo.png?v=20261219zzf',
+  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zzg',
+  dlogo: 'assets/ui/d-logo.png?v=20261219zzg',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zzf',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zzg',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -917,19 +917,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zzf',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zzf',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zzf',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zzf',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zzf',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zzf',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zzf',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zzf',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zzf',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zzf',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zzf',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zzf',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zzf',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zzg',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zzg',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zzg',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zzg',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zzg',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zzg',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zzg',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zzg',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zzg',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zzg',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zzg',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zzg',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zzg',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -968,7 +968,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zzf',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zzg',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -1090,9 +1090,9 @@ const skv = { x: 0, y: 0 };      // velocidad al patinar (patineta)
 const SKL = 6;                   // el sprite sube 6 px: patineta debajo de los pies
 const BOARD_ORDER = ['voltic', 'dracomania', 'v95'];
 const BOARD_DEF = {
-  voltic:     { name: 'VOLTIC BOARD',     price: 40, deck: '#17181c', edge: '#34363e', band: '#8c8a52', logo: 'volticlogo', tint: null, text: null },
-  dracomania: { name: 'DRACOMANIA BOARD', price: 40, deck: '#e8e2d2', edge: '#fffaf0', band: '#b0000c', logo: 'dlogo',      tint: null, text: null },
-  v95:        { name: 'VOLTIC 95 BOARD',  price: 40, deck: '#1b3f9a', edge: '#3a66d0', band: '#f2eee4', logo: null,         tint: null, text: ['VOLTIC', '95'] },
+  voltic:     { name: 'VOLTIC BOARD',     price: 10, deck: '#17181c', edge: '#34363e', band: '#8c8a52', logo: 'volticlogo', tint: null, text: null },
+  dracomania: { name: 'DRACOMANIA BOARD', price: 10, deck: '#e8e2d2', edge: '#fffaf0', band: '#b0000c', logo: 'dlogo',      tint: null, text: null },
+  v95:        { name: 'VOLTIC 95 BOARD',  price: 10, deck: '#1b3f9a', edge: '#3a66d0', band: '#f2eee4', logo: null,         tint: null, text: ['VOLTIC', '95'] },
 };
 /* logo del diseno ya reducido a su tamano final (suavizado una sola vez, luego se dibuja 1:1 sin borrosidad) */
 const logoPxCache = {};
@@ -2360,7 +2360,7 @@ function bakeEstudio() {
     R(838, 86, 36, 12, '#8a5c34'); R(852, 104, 2, 30, '#000'); R(846, 100, 14, 6, '#000'); R(850, 96, 6, 5, '#000'); R(836, 136, 40, 3, '#3a3a40');
     R(832, 144, 2, 10, '#8a8a90'); R(836, 56, 40, 12, '#000'); R(837, 57, 38, 10, '#1a0204');
     // ---- puerta de salida ----
-    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#2a1408'); R(12, 104, 30, 10, '#000'); R(14, 106, 26, 6, P.red3); txt('SALIDA', 27, 107, P.bone, 6, 'center');
+    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#2a1408'); R(6, 103, 42, 12, '#000'); R(7, 104, 40, 10, P.red3); txt('SALIDA', 27, 106, P.bone, 6, 'center');
     // ---- pantalla gigante (marco) ----
     R(96, 30, 170, 90, '#030303'); R(98, 32, 166, 86, '#14100e'); R(160, 120, 42, 4, '#1a1210');
     // ---- monitores de soffit gigantes ----
@@ -2598,7 +2598,7 @@ function bakeTienda() {
     R(270 - 28, 34, 56, 66, '#000'); R(270 - 25, 37, 50, 60, '#1a1a1c'); R(266, 22, 8, 12, '#2a2a2a');
     [200, 340].forEach(cx => { R(cx - 33, 34, 66, 66, '#000'); R(cx - 30, 37, 60, 60, '#1a1a1c'); R(cx - 4, 22, 8, 12, '#2a2a2a'); });
     // puerta
-    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#2a1810'); R(12, 104, 30, 10, '#000'); R(14, 106, 26, 6, P.red3); txt('SALIDA', 27, 107, P.bone, 6, 'center');
+    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#2a1810'); R(6, 103, 42, 12, '#000'); R(7, 104, 40, 10, P.red3); txt('SALIDA', 27, 106, P.bone, 6, 'center');
     // VESTIDOR: puerta con cortina roja
     R(380, 114, 44, 56, '#000'); R(382, 116, 40, 54, '#1a0e08'); R(384, 118, 36, 52, '#5a0610');
     for (let x = 386; x < 420; x += 6) { R(x, 118, 2, 52, '#7a0a14'); R(x + 3, 118, 1, 52, '#3a0409'); }
@@ -2690,7 +2690,7 @@ function bakeMuseo() {
     R(0, 170, 720, 100, 'rgba(0,0,0,.28)'); R(0, 170, 720, 6, 'rgba(0,0,0,.4)');
     FRAMES.forEach(cx => { R(cx - 31, 36, 62, 68, '#6a5a2a'); R(cx - 29, 38, 58, 64, P.gold); R(cx - 26, 41, 52, 58, '#0a0205'); R(cx - 8, 110, 16, 6, P.bone); R(cx - 6, 112, 12, 1, '#222'); R(cx - 6, 114, 8, 1, '#222'); R(cx - 3, 24, 6, 12, '#222'); R(cx - 6, 22, 12, 4, '#333'); });
     R(360 - 46, 22, 92, 92, '#6a5a2a'); R(360 - 44, 24, 88, 88, P.gold); R(360 - 40, 28, 80, 80, '#0a0205'); R(352, 114, 16, 6, P.bone);
-    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#14090a'); R(12, 104, 30, 10, '#000'); R(14, 106, 26, 6, P.red3); txt('SALIDA', 27, 107, P.bone, 6, 'center');
+    R(8, 116, 38, 54, '#000'); R(10, 118, 34, 52, '#14090a'); R(6, 103, 42, 12, '#000'); R(7, 104, 40, 10, P.red3); txt('SALIDA', 27, 106, P.bone, 6, 'center');
     R(682, 30, 28, 110, '#3a2418'); R(684, 32, 24, 106, '#14090a'); R(688, 40, 16, 10, P.red2);
   });
 }
@@ -2827,7 +2827,7 @@ function bakeClub() {
     // carteles pegados
     clubPoster(62, 96, 32, 40, 'FIGHT', 'DRACO', 'VS ???'); clubPoster(104, 102, 32, 34, 'NOCHE', 'DE', 'JAULA'); clubPoster(776, 100, 34, 40, 'SENAL', '#11604', 'SOLO');
     // ---- puerta de salida ----
-    doorArt(44, 34, 56, '#1e1c22', 172); R(28, 104, 32, 10, '#000'); txt('SALIDA', 44, 106, P.bone, 6, 'center'); R(40, 98, 8, 3, P.red);
+    doorArt(44, 34, 56, '#1e1c22', 172); R(23, 103, 42, 12, '#000'); txt('SALIDA', 44, 106, P.bone, 6, 'center'); R(40, 98, 8, 3, P.red);
 
     // ---- piso de concreto manchado ----
     R(0, 172, WW, 98, '#2a2226');
@@ -6287,7 +6287,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zzf';
+const BUILD = '20261219zzg';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
