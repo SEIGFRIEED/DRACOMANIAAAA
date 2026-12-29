@@ -791,7 +791,7 @@ html,body{position:fixed;inset:0;height:100%;-webkit-text-size-adjust:100%;text-
   <div class="win">
     <div class="tb"><span id="lf-bar">LEAFWOODS.EXE</span><button class="btn xs" data-close type="button" aria-label="Cerrar">&times;</button></div>
     <div class="body">
-      <div class="sh-img"><canvas id="lf-icon" width="24" height="24" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
+      <div class="sh-img"><canvas id="lf-icon" width="48" height="48" style="width:100%;height:100%;image-rendering:pixelated"></canvas></div>
       <div class="sh-info">
         <div class="k">LEAFWOODS</div>
         <h3 id="lf-name">PRODUCTO</h3>
@@ -878,16 +878,16 @@ const PRODUCTS = {
   'sawpulse-tee':    { name: 'SAWPULSE',    desc: 'TEE BONE / LOGO PIXEL', price: 1800, sizes: ['S','M','L','XL'], img: 'assets/store/sawpulse.png?v=20260722a' },
 };
 PRODUCTS['gorra'] = { name: 'GORRA', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO BORDADO', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra.png?v=20261218z' };
-PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zzb' };
-PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zzb' };
+PRODUCTS['gorra-voltic-azul'] = { name: 'GORRA VOLTIC AZUL', desc: 'TRUCKER AZUL Y BLANCA / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-azul.png?v=20261219zzc' };
+PRODUCTS['gorra-voltic-cafe'] = { name: 'GORRA VOLTIC CAFE', desc: 'TRUCKER BLANCA / MALLA CAFE / LOGO VOLTIC', price: 3000, sizes: ['UNICA'], img: 'assets/store/gorra-voltic-cafe.png?v=20261219zzc' };
 const SHIPPING = 400;
 
 const IMG_SRC = {
   voltic: 'assets/ui/voltic-coin.png',
-  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zzb',
-  dlogo: 'assets/ui/d-logo.png?v=20261219zzb',
+  volticlogo: 'assets/ui/voltic-logo.png?v=20261219zzc',
+  dlogo: 'assets/ui/d-logo.png?v=20261219zzc',
   yamblogo: 'assets/yamb-logo-80.png',
-  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zzb',
+  trailerlogo: 'assets/maps/trailer-logo.png?v=20261219zzc',
   yambsign: 'assets/yamb-logo-sign.png',
   fanm: 'assets/characters/yamb-fan-m.png',
   fanf: 'assets/characters/yamb-fan-f.png',
@@ -918,19 +918,19 @@ const IMG_SRC = {
   kinofight: 'assets/characters/kino-fight-sprites-v2.png?v=20261218zj',
   mykefight: 'assets/characters/myke-fight-sprites-v2.png?v=20261218zk',
   navyfight: 'assets/characters/navy-fight-sprites-v2.png?v=20261218zl',
-  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zzb',
-  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zzb',
-  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zzb',
-  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zzb',
-  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zzb',
-  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zzb',
-  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zzb',
-  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zzb',
-  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zzb',
-  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zzb',
-  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zzb',
-  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zzb',
-  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zzb',
+  ecsfight: 'assets/characters/ecstasy-fight-sprites-v2.png?v=20261219zzc',
+  lovfight: 'assets/characters/littlelove-fight-sprites-v2.png?v=20261219zzc',
+  rusfight: 'assets/characters/ruso-fight-sprites-v2.png?v=20261219zzc',
+  trefight: 'assets/characters/treenty-fight-sprites-v2.png?v=20261219zzc',
+  forfight: 'assets/characters/fortuna-fight-sprites-v2.png?v=20261219zzc',
+  felfight: 'assets/characters/felonia-fight-sprites-v2.png?v=20261219zzc',
+  demfight: 'assets/characters/littledemon-fight-sprites-v2.png?v=20261219zzc',
+  yarfight: 'assets/characters/yari-fight-sprites-v2.png?v=20261219zzc',
+  lulfight: 'assets/characters/luloworld-fight-sprites-v2.png?v=20261219zzc',
+  trifight: 'assets/characters/tricky-fight-sprites-v2.png?v=20261219zzc',
+  wzzfight: 'assets/characters/wzzard-fight-sprites-v2.png?v=20261219zzc',
+  julfight: 'assets/characters/donjulio-fight-sprites-v2.png?v=20261219zzc',
+  luigifight: 'assets/characters/luiginoodle-fight-sprites-v2.png?v=20261219zzc',
   jefffight: 'assets/characters/jeff-fight-sprites-v2.png?v=20261218zm',
   broncofight: 'assets/characters/bronco-fight-sprites-v2.png?v=20261218zn',
   junaafight2: 'assets/characters/junaa-fight-sprites-v2.png?v=20261218zo',
@@ -969,7 +969,7 @@ const IMG_SRC = {
   youngjeff2: 'assets/characters/jeff-sprites-v2.png?v=20261218k',
   curadora: 'assets/characters/curadora-sprite.png?v=20261218k',
   prendero: 'assets/characters/prendero-npc.png?v=20261218z',
-  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zzb',
+  vendedor: 'assets/characters/vendedor-npc.png?v=20261219zzc',
   logoMini: 'assets/ui/logo-mini.png?v=20261218z',
   kinorose: 'assets/characters/kinorose-sprites-v2.png?v=20261217m',
   navy: 'assets/characters/navy-sprites.png?v=20261215',
@@ -1114,7 +1114,7 @@ const smk = { kind: 'cigarro', left: 0, on: false, puffT: 0, next: 2, emit: 0, e
 const high = { n: 0, lvl: 0, m1: false, m2: false, hal: [], spawn: 0, flash: 0, nextFlash: 4 };
 const hiBuf = document.createElement('canvas'); hiBuf.width = W; hiBuf.height = H;
 const hiX = hiBuf.getContext('2d'); hiX.imageSmoothingEnabled = false;
-let hintUntil = 0;   // el aviso de [F]/[E] al sentarse solo se muestra unos segundos
+let hintUntil = 0, logoHudUntil = 0, sceneNameUntil = 0;   // logoHudUntil: el contador LOGO n/3 se ve 5 s al recoger un logo y al empezar a jugar   // el aviso de [F]/[E] al sentarse solo se muestra unos segundos
 const smokeP = [];
 const keys = new Set();
 let wantInteract = false, wantJump = false, wantSmoke = false;
@@ -2493,7 +2493,7 @@ function leafCartDraw(x, y) {
   R(x - 29, y - 31, 58, 22, '#000'); R(x - 28, y - 30, 56, 20, '#4a2a14'); R(x - 28, y - 30, 56, 3, '#7a4a28');
   for (let i = 0; i < 6; i++) R(x - 26 + i * 10, y - 26, 1, 15, '#2a1608');
   R(x - 31, y - 35, 62, 5, '#000'); R(x - 30, y - 34, 60, 3, '#8a5a38');
-  ['cigarro', 'bate'].forEach((k, i) => { const ic = getLeafIcon(k); for (let j = 0; j < 2; j++) g.drawImage(ic, Math.round(x - 25 + i * 28 + j * 10), y - 53, 16, 16); });
+  ['cigarro', 'bate'].forEach((k, i) => { const ic = getLeafIcon(k); g.save(); g.imageSmoothingEnabled = true; for (let j = 0; j < 2; j++) g.drawImage(ic, Math.round(x - 25 + i * 28 + j * 10), y - 53, 16, 16); g.restore(); });
   R(x - 29, y - 69, 2, 34, '#2a1608'); R(x + 27, y - 69, 2, 34, '#2a1608');
   for (let i = 0; i < 10; i++) { const c = i % 2 ? '#2a6a38' : '#e8e0d0'; R(Math.round(x - 32 + i * 6.4), y - 74, 7, 7, c); R(Math.round(x - 32 + i * 6.4), y - 67, 7, 2, c); }
   R(x - 32, y - 75, 64, 1, '#000');
@@ -2543,20 +2543,43 @@ function deckBack(x, y, id, phase) {            // x,y = esquina superior izquie
   R(x + 8, y + 1, L - 16, 1, d.edge); R(x + 5, y + 3, 3, W - 6, d.band); R(x + L - 8, y + 3, 3, W - 6, d.band);
   [t1, t2].forEach(tx => { R(tx - 3, y + 2, 7, W - 4, '#8a8a92'); R(tx - 3, y + 2, 7, 1, '#b8b8c0'); R(tx - 3, y + W - 3, 7, 1, '#5a5a62'); [[-2, 3], [2, 3], [-2, W - 5], [2, W - 5]].forEach(([dx, dy]) => R(tx + dx, y + dy, 1, 1, '#2a2a30')); });
 }
-/* PARED DE PATINETAS: 3 tablas colgadas de un riel (estilo tienda de skate) */
-const WALL_BOARDS = ['voltic', 'dracomania', 'v95'], WALL_BX = 64, WALL_BY = [46, 84, 122];
+/* PARED DE PATINETAS: 3 tablas VERTICALES colgadas de un riel (estilo tienda de skate) */
+const BV_W = 15, BV_L = 64;
+function pillV(x, y, w, h, c) { const r = w >> 1; for (let j = 0; j < h; j++) { const t = Math.min(j, h - 1 - j), e = t < r ? r - Math.round(Math.sqrt(r * r - (r - t - 0.5) * (r - t - 0.5))) : 0; R(x + e, y + j, w - 2 * e, 1, c); } }
+const FONT_V = { V: ['1001', '1001', '1001', '1001', '0110'], O: ['0110', '1001', '1001', '1001', '0110'], L: ['1000', '1000', '1000', '1000', '1111'], T: ['1111', '0110', '0110', '0110', '0110'],
+  I: ['1111', '0110', '0110', '0110', '1111'], C: ['0111', '1000', '1000', '1000', '0111'], '9': ['0110', '1001', '0111', '0001', '0110'], '5': ['1111', '1000', '1110', '0001', '1110'] };
+/* texto en pixeles propios (4x5), girado: se lee de abajo hacia arriba. x0 = borde izquierdo de la linea, yb = donde empieza (abajo) */
+function vTxt(str, x0, yb, col) {
+  for (let k = 0; k < str.length; k++) { const gl = FONT_V[str[k]]; if (!gl) continue;
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) if (gl[r][c] === '1') R(x0 + r, yb - (k * 5 + c), 1, 1, col); }
+}
+function deckBackV(x, y, id, phase) {            // x,y = esquina superior izquierda de la tabla (vertical)
+  const d = BOARD_DEF[id], W = BV_W, L = BV_L, t1 = y + 11, t2 = y + L - 12;
+  if (phase === 'art') {                          // grafico: logo o texto (se dibuja aparte porque las imagenes cargan despues)
+    const lg = d.logo ? logoPx(id, 13) : null;
+    if (lg) { g.imageSmoothingEnabled = false; g.drawImage(lg, x + ((W - 13) >> 1), y + ((L - 13) >> 1)); }
+    if (d.text) { const a = d.text[0], b = d.text[1]; vTxt(a, x + 2, y + ((L + a.length * 5 - 1) >> 1), d.band); vTxt(b, x + 9, y + ((L + b.length * 5 - 1) >> 1), d.band); }
+    return;
+  }
+  [t1, t2].forEach(ty => [x - 4, x + W].forEach(wx => { const ix = wx + (wx < x ? 1 : 0); R(wx, ty - 4, 4, 9, '#000'); R(ix, ty - 3, 3, 7, '#f2eee4'); R(ix, ty - 3, 1, 7, '#fff'); }));
+  pillV(x - 1, y - 1, W + 2, L + 2, '#000'); pillV(x, y, W, L, d.deck);
+  R(x + 1, y + 9, 1, L - 18, d.edge); R(x + 3, y + 3, W - 6, 3, d.band); R(x + 3, y + L - 6, W - 6, 3, d.band);
+  [t1, t2].forEach(ty => { R(x + 2, ty - 3, W - 4, 7, '#8a8a92'); R(x + 2, ty - 3, W - 4, 1, '#b8b8c0'); R(x + 2, ty + 3, W - 4, 1, '#5a5a62'); [[3, -2], [W - 4, -2], [3, 2], [W - 4, 2]].forEach(([dx, dy]) => R(x + dx, ty + dy, 1, 1, '#2a2a30')); });
+}
+const WALL_BOARDS = ['voltic', 'dracomania', 'v95'], WALL_CX = 112, WALL_PITCH = 30, WALL_BY = 52;
+const wallBx = i => WALL_CX + (i - 1) * WALL_PITCH - 7;      // esquina izquierda de cada tabla
 function boardWallBake() {
-  R(48, 32, 116, 3, '#5a3a22'); R(48, 32, 116, 1, '#8a6a48'); R(49, 35, 113, 124, '#1c0e0a');
-  for (let x = 57; x < 160; x += 8) R(x, 35, 1, 124, '#150a07');
-  R(48, 158, 116, 3, '#5a3a22'); R(48, 158, 116, 1, '#8a6a48'); R(46, 35, 3, 125, '#3a2418'); R(161, 35, 3, 125, '#3a2418');
-  R(56, 36, 3, 122, '#1b1b1e'); R(56, 36, 1, 122, '#3a3a40');
+  R(62, 36, 100, 3, '#5a3a22'); R(62, 36, 100, 1, '#8a6a48'); R(63, 39, 98, 87, '#1c0e0a');
+  for (let x = 71; x < 161; x += 8) R(x, 39, 1, 87, '#150a07');
+  R(62, 125, 100, 3, '#5a3a22'); R(62, 125, 100, 1, '#8a6a48'); R(60, 39, 3, 89, '#3a2418'); R(161, 39, 3, 89, '#3a2418');
+  R(66, 44, 92, 3, '#1b1b1e'); R(66, 44, 92, 1, '#3a3a40');                                   // riel horizontal
   WALL_BOARDS.forEach((id, i) => {
-    const y = WALL_BY[i];
-    R(59, y + 9, 6, 4, '#000'); R(59, y + 10, 6, 2, '#8a8a92'); R(59, y + 10, 6, 1, '#b8b8c0');     // soporte del riel
-    deckBack(WALL_BX, y, id, 'base');
+    const bx = wallBx(i);
+    R(bx + 5, 47, 5, 6, '#000'); R(bx + 6, 47, 3, 5, '#8a8a92'); R(bx + 6, 47, 3, 1, '#b8b8c0');   // gancho del riel
+    deckBackV(bx, WALL_BY, id, 'base');
   });
 }
-function boardWallDyn() { WALL_BOARDS.forEach((id, i) => deckBack(WALL_BX, WALL_BY[i], id, 'art')); }
+function boardWallDyn() { WALL_BOARDS.forEach((id, i) => deckBackV(wallBx(i), WALL_BY, id, 'art')); }
 function bakeTienda() {
   return bake(560, 270, () => {
     const rnd = rng(21);
@@ -2591,7 +2614,7 @@ function bakeTienda() {
 }
 function tiendaDyn() {
   boardWallDyn();
-  txt('E', 105, 21 + Math.round(Math.sin(time * 4 + 1) * 1.5), P.red, 8, 'center');
+  txt('E', 112, 24 + Math.round(Math.sin(time * 4 + 1) * 1.5), P.red, 8, 'center');
   neon('DRACOMANIA SHOP', 280, 8, P.red, '#ff2030', 10);
   txt('CAJA', 498, 67, P.bone, 8, 'center');
   [['volticmania', 200, '#111', P.red], ['sawpulse', 340, P.bone, '#111']].forEach(([k, cx, col, pr]) => {
@@ -4468,7 +4491,7 @@ function sceneSides() {            // sala mas angosta que la pantalla: la pared
   if (Rg > 0) { ctx.drawImage(b, scene.w - 4, 0, 1, b.height, scene.w, 0, Rg, b.height); R(scene.w, 0, Rg, H, 'rgba(0,0,0,.4)'); }
 }
 function setScene(id, spawn) {
-  scene = SC[id]; const s = spawn || scene.spawn; skv.x = skv.y = 0;
+  scene = SC[id]; sceneNameUntil = time + 5; const s = spawn || scene.spawn; skv.x = skv.y = 0;
   player.sit = null; smk.on = false; smokeP.length = 0; booth.inside = false; high.n = 0; high.lvl = 0; high.hal.length = 0;
   player.x = s.x; player.y = s.y; player.z = 0; player.vz = 0; toast = null;
   cam = clampCam(player.x - W / 2);
@@ -4910,18 +4933,56 @@ function drawCoin(x, y, sz) { const im = IMG.voltic; if (im && im.el && im.el.co
 function coinAward(n) { leaf.coins += n; leafSave(); FA.coinGain = (FA.coinGain || 0) + n; fightSfx('coin', true); }
 function drawCoinHud() { const t = String(leaf.coins), w = t.length * 6 + 18; R(6, 22, w, 12, 'rgba(0,0,0,.6)'); drawCoin(9, 23, 10); txt(t, 22, 25, P.gold, 6); }
 function leafSave() { try { localStorage.setItem('dracomania.leaf', JSON.stringify(leaf)); } catch (e) {} }
-/* icono pixel-art (24x24): bate marron / cigarro blanco, brasa y humito */
-function bakeLeafIcon(kind) {
-  return bake(24, 24, () => {
-    const bate = kind === 'bate', body = bate ? ['#6a3a1e', '#563018'] : ['#f2eee4', '#d4cec0'], pts = [];
-    for (let t = 0; t <= 13; t++) pts.push([7 + t, 17 - Math.round(t * 0.92)]);
-    pts.forEach(([x, y]) => R(x - 3, y - 3, 6, 6, '#000'));
-    pts.forEach(([x, y], i) => R(x - 2, y - 2, 4, 4, (!bate && i >= 11) ? '#d8883a' : body[(i >> 1) % 2]));
-    if (bate) { R(12, 11, 1, 1, '#4aa04a'); R(15, 8, 1, 1, '#4aa04a'); R(10, 14, 1, 1, '#4aa04a'); }
-    R(3, 15, 7, 7, '#000'); R(4, 16, 5, 5, '#e03a10'); R(5, 17, 3, 3, '#ffb040');
-    [[3, 5, 1, 5, '#9a9a9a'], [5, 2, 1, 5, '#b8b8b8'], [7, 6, 1, 4, '#9a9a9a'], [4, 11, 1, 3, '#b8b8b8']].forEach(([x, y, w, h, c]) => R(x, y, w, h, c));
-  });
+/* ICONOS REALISTAS de cigarro y bate (liado). Se pintan pixel a pixel en 48x48 con luz arriba a la izquierda:
+   cigarro = brasa, ceniza, papel blanco, anillo y filtro de corcho | bate = brasa, ceniza con hierba, hoja marron con espiral y brillo.
+   getLeafIconHi = 48x48 (ventana de compra) | getLeafIcon = 24x24 reducido (barra de items, carrito y ventana) */
+function leafHi(kind) {
+  const N = 48, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N), D = im.data;
+  const bate = kind === 'bate', ang = 0.73, dX = Math.cos(ang), dY = -Math.sin(ang), nX = -dY, nY = dX;     // eje: de la brasa (abajo-izq) a la boquilla (arriba-der)
+  const Lc = bate ? 41 : 44, ox = 9, oy = bate ? 38 : 39;
+  const hs = (p, q) => { let n = (Math.imul(p, 374761393) + Math.imul(q, 668265263)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const pick = (ramp, t) => hex(ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(t * ramp.length)))]);
+  const ASH = ['#4a4a50', '#68686e', '#8a8a90', '#aaaab0', '#c8c8cc'], PAPER = ['#a29c90', '#c8c3b6', '#e4dfd2', '#f4f1e8', '#ffffff'],
+    RING = ['#6a4a1c', '#8a6428', '#b0843a', '#d0a456', '#e8c476'], FILT = ['#7a4a18', '#a06a2a', '#c48a3e', '#dca458', '#ecbe76'],
+    ASH2 = ['#3a3630', '#5a544a', '#7c766a', '#9c968a', '#b8b2a4'], WR = ['#24120a', '#3e200e', '#5c3418', '#7c4a24', '#9c6434'];
+  const rad = u => bate ? (u < 8 ? 4.6 : 5.2 + 0.5 * Math.sin(Math.PI * u / Lc) - (u > Lc - 5 ? 0.7 * Math.pow((u - (Lc - 5)) / 5, 2) : 0)) : (u < 9.5 && u > 2.4 ? 3.7 + (u - 2.4) * 0.04 : 4.1);
+  const cov = new Uint8Array(N * N);
+  for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+    const rx = px + 0.5 - ox, ry = py + 0.5 - oy, u = rx * dX + ry * dY, v = rx * nX + ry * nY, r = rad(u);
+    if (u < -0.4 || u > Lc || Math.abs(v) > r) continue;
+    const sh = v / r, t = 0.5 - 0.5 * sh, n = hs(px, py); let col;
+    if (!bate) {
+      if (u < 2.6) { const e = Math.hypot(u - 0.6, v * 0.8); col = e < 1.5 ? hex('#ffe080') : e < 2.5 ? hex('#ffa030') : Math.abs(sh) > 0.8 ? hex('#8a1a08') : hex('#e04a14'); if (u < 0.8 && n > 0.72) col = hex('#ffd060'); }
+      else if (u < 9.5) { let tt = t + (n - 0.5) * 0.35 - (u < 4.2 ? 0.28 : 0); col = n > 0.9 ? hex('#34343a') : pick(ASH, tt); }
+      else if (u < 33.2) { let tt = t; if (sh > -0.66 && sh < -0.46) tt = 1; if (Math.abs(v - 1.6) < 0.5) tt -= 0.2; if (u < 13) tt -= (13 - u) * 0.035; if (u > 30 && u < 31.2) col = hex('#c9c2b0'); else col = pick(PAPER, tt); }
+      else if (u < 35.2) col = pick(RING, t);
+      else { let k = t; if (n > 0.86) k -= 0.3; else if (n < 0.08) k += 0.15; if (u > 43) k += 0.12; col = pick(FILT, k); }
+    } else {
+      if (u < 2.2) { const e = Math.hypot(u - 0.6, v * 0.7); col = e < 2 ? hex('#ffe080') : e < 3.2 ? hex('#ffa030') : e < 4.2 ? hex('#e04a14') : hex('#7a1006'); if (u < 0.8 && n > 0.72) col = hex('#ffd060'); }
+      else if (u < 8.5) { col = n > 0.84 ? hex('#5a8a34') : n < 0.1 ? hex('#24201a') : pick(ASH2, t + (n - 0.5) * 0.3 - (u < 4.5 ? 0.25 : 0)); }
+      else {
+        let tt = t * 0.9 + 0.05 + (hs(Math.floor(u * 0.8) + 17, Math.floor(v * 1.4)) - 0.5) * 0.35;
+        const q = (((u + v * 0.85) / 7.2) % 1 + 1) % 1; if (q < 0.1) tt -= 0.38; else if (q < 0.18) tt += 0.12;
+        if (hs(Math.floor(u * 0.5) + 5, Math.floor(v * 2.2) + 9) > 0.88) tt -= 0.15;
+        if (sh > -0.66 && sh < -0.4) tt += 0.28; if (u < 13) tt -= (13 - u) * 0.025; if (u > Lc - 3.2) tt -= 0.2;
+        col = (u < 16 && hs(px * 3 + 1, py * 5 + 2) > 0.97) ? hex('#6a9a44') : (u > Lc - 0.9 ? hex('#1a0c06') : pick(WR, tt));
+      }
+    }
+    const i = (py * N + px) * 4; D[i] = col[0]; D[i + 1] = col[1]; D[i + 2] = col[2]; D[i + 3] = 255; cov[py * N + px] = 1;
+  }
+  const ex = ox + dX, ey = oy + dY;                           // centro de la brasa: contorno negro y resplandor
+  for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+    if (cov[py * N + px]) continue; const i = (py * N + px) * 4;
+    const nb = (px > 0 && cov[py * N + px - 1]) || (px < N - 1 && cov[py * N + px + 1]) || (py > 0 && cov[(py - 1) * N + px]) || (py < N - 1 && cov[(py + 1) * N + px]);
+    if (nb) { D[i] = D[i + 1] = D[i + 2] = 0; D[i + 3] = 255; continue; }
+    const dd = Math.hypot(px + 0.5 - ex, py + 0.5 - ey); if (dd < 6.5) { D[i] = 255; D[i + 1] = 130; D[i + 2] = 30; D[i + 3] = Math.round(255 * 0.4 * Math.pow(1 - dd / 6.5, 2)); }
+  }
+  x.putImageData(im, 0, 0); return c;
 }
+const leafIconsHi = {};
+function getLeafIconHi(k) { return leafIconsHi[k] || (leafIconsHi[k] = leafHi(k)); }
+function bakeLeafIcon(kind) { return bake(24, 24, () => { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(getLeafIconHi(kind), 0, 0, 24, 24); }); }
 const leafIcons = {};
 function getLeafIcon(k) { return leafIcons[k] || (leafIcons[k] = bakeLeafIcon(k)); }
 function equipSlot(n) {
@@ -4939,7 +5000,7 @@ function renderLeafItem() {
   $('#lf-bar').textContent = it.name + '.EXE'; $('#lf-name').textContent = it.name; $('#lf-desc').textContent = it.desc + ' DURA ' + fmt(it.dur) + '.';
   $('#lf-price').textContent = it.price + ' VOLTIC COINS   |   TIENES ' + leaf.coins;
   $('#lf-have').textContent = 'TIENES: ' + leaf.inv[k] + (leaf.eq === k ? '   [EQUIPADO]' : '');
-  const cx = $('#lf-icon').getContext('2d'); cx.imageSmoothingEnabled = false; cx.clearRect(0, 0, 24, 24); cx.drawImage(getLeafIcon(k), 0, 0);
+  const cx = $('#lf-icon').getContext('2d'); cx.imageSmoothingEnabled = false; cx.clearRect(0, 0, 48, 48); cx.drawImage(getLeafIconHi(k), 0, 0);
   const buy = $('#lf-buy'); buy.disabled = leaf.coins < it.price; buy.style.opacity = buy.disabled ? .5 : 1;
   const eq = $('#lf-equip'); eq.textContent = (leaf.eq === k ? 'GUARDAR [' : 'EQUIPAR [') + slot + ']'; eq.disabled = leaf.inv[k] <= 0 && leaf.eq !== k; eq.style.opacity = eq.disabled ? .5 : 1;
 }
@@ -4960,7 +5021,7 @@ function drawHotbar() {
     const b = hbRect(i), sel = leaf.eq === k, n = leaf.inv[k];
     R(b.x - 1, b.y - 1, b.w + 2, b.h + 2, '#000'); R(b.x, b.y, b.w, b.h, sel ? '#3a0a10' : 'rgba(13,2,2,.85)');
     R(b.x, b.y, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y + b.h - 1, b.w, 1, sel ? P.red : P.red3); R(b.x, b.y, 1, b.h, sel ? P.red : P.red3); R(b.x + b.w - 1, b.y, 1, b.h, sel ? P.red : P.red3);
-    g.save(); g.globalAlpha = n > 0 ? 1 : 0.3; g.drawImage(getLeafIcon(k), b.x + 3, b.y + 3, 16, 16); g.restore();
+    g.save(); g.globalAlpha = n > 0 ? 1 : 0.3; g.imageSmoothingEnabled = true; g.drawImage(getLeafIcon(k), b.x + 3, b.y + 3, 16, 16); g.restore();
     txt(String(i + 1), b.x + 2, b.y + 2, sel ? P.bone : P.bone2, 5); txt(String(n), b.x + b.w - 2, b.y + b.h - 7, n > 0 ? '#9adf8a' : P.bone2, 5, 'right');
     if (smk.on && smk.kind === k && smk.dur) { R(b.x, b.y + b.h + 3, b.w, 2, '#2a0408'); R(b.x, b.y + b.h + 3, Math.round(b.w * clamp(smk.left / smk.dur, 0, 1)), 2, '#ff7a20'); }
   });
@@ -5063,7 +5124,7 @@ $('#vs-next').addEventListener('click', () => vsStep(1));
    SELECTOR DE FUMAR  (mismo estilo que la seleccion de personaje del ring)
    F = abrir   A/D o flechas = elegir   E / ENTER = fumar   1 / 2 = elegir directo   ESC = volver
    ===================================================================== */
-const SP = { on: false, sel: 0, t: 0, shop: false, msg: '', msgT: 0, bad: false };
+const SP = { on: false, sel: 0, t: 0, shop: false, msg: '', msgT: 0, bad: false, buyT: -9 };
 function fightSfxSafe() {}
 function spOpen(shop, pick) {
   if (mode !== 'play' || ui.open || fade.busy) return;
@@ -5084,7 +5145,7 @@ function spConfirm() {
   const k = LEAF_ORDER[SP.sel], it = LEAF_ITEMS[k];
   if (SP.shop) {
     if (leaf.coins < it.price) { SP.msg = 'FALTAN COINS'; SP.bad = true; SP.msgT = SP.t + 1.4; errFx(); return; }
-    leaf.coins -= it.price; leaf.inv[k]++; leafSave(); SP.msg = '+1 ' + it.name; SP.bad = false; SP.msgT = SP.t + 1.4; return;
+    leaf.coins -= it.price; leaf.inv[k]++; leafSave(); SP.msg = '+1 ' + it.name; SP.bad = false; SP.msgT = SP.t + 1.4; SP.buyT = SP.t; fightSfx('coin', true); buzz(16); return;
   }
   if (leaf.inv[k] <= 0) { say('SIN ' + it.name + '.', 1.8); return; }
   SP.on = false; smk.on = false; leaf.eq = k; toggleSmoke();
@@ -5110,13 +5171,22 @@ function drawSmokePicker() {
     const it = LEAF_ITEMS[k], on = SP.sel === i, n = leaf.inv[k], cx = i ? 350 : 130, bob = on ? Math.round(Math.sin(SP.t * 4) * 2) : 0, fc = on ? P.red : P.red3;
     R(cx - 58, 40, 116, 138, on ? 'rgba(150,0,8,.22)' : 'rgba(255,255,255,.03)');
     R(cx - 58, 40, 116, 2, fc); R(cx - 58, 176, 116, 2, fc); R(cx - 58, 40, 2, 138, fc); R(cx + 56, 40, 2, 138, fc);
-    g.save(); g.globalAlpha = on ? 1 : (SP.shop || n > 0 ? 0.5 : 0.22); g.drawImage(getLeafIcon(k), cx - 48, 54 + bob, 96, 96); g.restore();
+    if (SP.shop && on && SP.t - SP.buyT < 0.3) R(cx - 58, 40, 116, 138, 'rgba(255,214,110,' + ((1 - (SP.t - SP.buyT) / 0.3) * 0.28).toFixed(2) + ')');
+    g.save(); g.globalAlpha = on ? 1 : (SP.shop || n > 0 ? 0.5 : 0.22); g.imageSmoothingEnabled = false; g.drawImage(getLeafIconHi(k), cx - 48, 54 + bob, 96, 96); g.restore();
+    if (SP.shop) txtS(String(i + 1), cx - 52, 46, on ? P.bone : P.bone2, 6);
+    if (SP.shop && on && SP.t - SP.buyT < 0.7) { const pp = (SP.t - SP.buyT) / 0.7; g.save(); g.globalAlpha = 1 - pp; txtS('+1', cx + 44, 50 - pp * 18, '#9adf8a', 10, 'center'); g.restore(); }
     if (on && (SP.shop || n > 0)) for (let j = 0; j < 5; j++) {          // humito saliendo de la brasa
       const p = (SP.t * 0.55 + j * 0.2) % 1, sz = 3 + Math.round(p * 4);
-      R(cx - 30 + Math.sin(SP.t * 2 + j * 2) * 8 + (j - 2) * 5, 54 + bob + 60 - p * 46, sz, sz, 'rgba(' + (k === 'bate' ? '196,238,196' : '214,214,220') + ',' + ((1 - p) * 0.5).toFixed(2) + ')');
+      R(cx - 28 + Math.sin(SP.t * 2 + j * 2) * 8 + (j - 2) * 4, 54 + bob + 70 - p * 52, sz, sz, 'rgba(' + (k === 'bate' ? '196,238,196' : '214,214,220') + ',' + ((1 - p) * 0.5).toFixed(2) + ')');
     }
     txtS(it.name, cx, 184, on ? P.gold : P.bone2, 12, 'center');
-    if (SP.shop) { const can = leaf.coins >= it.price, pl = 'COMPRAR ' + it.price; txtS(pl, cx - 6, 200, !on ? P.bone2 : can ? P.red : P.red3, 8, 'center'); drawCoin(cx - 6 + pl.length * 2.4 + 3, 198, 10); txtS('TIENES ' + n, cx, 213, n > 0 ? '#9adf8a' : P.bone2, 6, 'center'); }
+    if (SP.shop) {            // recuadro de compra: COMPRAR a la izquierda, moneda + PRECIO a la derecha (el precio ya no queda tapado por la moneda)
+      const can = leaf.coins >= it.price, by = 196, bw = 104, bx = cx - (bw >> 1), ps = String(it.price), pw = ps.length * 8;
+      R(bx - 1, by - 1, bw + 2, 16, '#000'); R(bx, by, bw, 14, !on ? 'rgba(255,255,255,.06)' : can ? '#8a0008' : '#2a0a0e');
+      if (on) { R(bx, by, bw, 1, can ? '#e03a44' : P.red3); R(bx, by + 13, bw, 1, '#000'); }
+      txtS('COMPRAR', bx + 6, by + 3, !on ? P.bone2 : can ? P.bone : P.bone2, 7);
+      drawCoin(bx + bw - 6 - pw - 13, by + 2, 10); txtS(ps, bx + bw - 6, by + 3, !on ? P.bone2 : can ? '#e8c040' : P.red, 8, 'right');
+      txtS('TIENES ' + n, cx, 215, n > 0 ? '#9adf8a' : P.bone2, 6, 'center'); }
     else { txtS(n > 0 ? 'TIENES ' + n : 'SIN STOCK', cx, 200, n > 0 ? '#9adf8a' : P.red, 6, 'center');
     txtS('DURA ' + fmt(it.dur), cx, 211, P.bone2, 6, 'center'); }
   });
@@ -5658,7 +5728,7 @@ try { const sv = Number(localStorage.getItem('dracomania.char')); if (Number.isI
 updateMenuChar();
 
 function startGame() {
-  if (mode !== 'title') return; mode = 'play'; document.body.classList.add('playing'); $('#ov-start').hidden = true; cv.focus();
+  if (mode !== 'title') return; mode = 'play'; logoHudUntil = time + 5; sceneNameUntil = time + 5; document.body.classList.add('playing'); $('#ov-start').hidden = true; cv.focus();
   if (WM.want) { WM.want = false; wmStart(); }
 }
 
@@ -6222,7 +6292,7 @@ const NET = { peer: null, conn: null, role: null, code: '', roomName: 'SALA', he
   fs: [0, 1], my: 0, rm: [0, 0, 0, 0],                  // fs: puesto de la sala de cada peleador; my: mi puesto; rm: votos de revancha por peleador
   lob: { ci: [-1, -1, -1, -1], lk: [0, 0, 0, 0], hr: [0, 0, 0, 0], mode: 'ffa' } };   // estado de la sala: el anfitrion lo manda, todos lo ven
 const NET_VER = 3;      // version del protocolo de las salas: si no coincide, la sala avisa que hay que recargar
-const BUILD = '20261219zzb';
+const BUILD = '20261219zzc';
 const NET_PFX = 'dracomania-pelea2-', NET_ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const netCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += NET_ALPH[(Math.random() * NET_ALPH.length) | 0]; return s; };
 const netOpen = p => !!(p && p.conn && p.conn.open);
@@ -7337,7 +7407,7 @@ function colTake(it) {
   if (it.k === 'coin') {
     VIDA.coins[it.id] = Date.now(); leaf.coins += 1; leafSave(); vidaSave(); fightSfx('coin', true); buzz(10, .15, .2); pop('+1', it.x, it.y - 12);
   } else {
-    VIDA.logos[it.id] = 1; leaf.coins += 10; const n = logosFound(); let bonus = false;
+    VIDA.logos[it.id] = 1; logoHudUntil = time + 5; leaf.coins += 10; const n = logosFound(); let bonus = false;
     if (n >= LOGO_TOTAL) { leaf.coins += 20; bonus = true; }
     leafSave(); vidaSave(); fightSfx('coin', true); fightSfx('spready', true); buzz([18, 30, 30], .35, .3); pop('+10', it.x, it.y - 24, P.red);
     say(bonus ? 'LOGOS COMPLETOS +20' : 'LOGO ' + n + '/' + LOGO_TOTAL, 2.4);
@@ -7379,7 +7449,7 @@ function drawVidaHud() {
   const nl = logosFound(); if (VIDA.food <= 0 && nl <= 0) return;
   let x = 6; const y = 36;
   if (VIDA.food > 0) { const t = String(VIDA.food), w = t.length * 6 + 17; R(x, y, w, 12, 'rgba(0,0,0,.6)'); drawMiniCan(x + 3, y + 3); txt(t, x + 14, y + 3, P.bone, 6); x += w + 3; }
-  if (nl > 0) { const t = 'LOGO ' + nl + '/' + LOGO_TOTAL, w = t.length * 6 + 8; R(x, y, w, 12, 'rgba(0,0,0,.6)'); txt(t, x + 4, y + 3, P.red, 6); }
+  if (nl > 0 && time < logoHudUntil) { const t = 'LOGO ' + nl + '/' + LOGO_TOTAL, w = t.length * 5 + 6; g.save(); g.globalAlpha = clamp((logoHudUntil - time) / 0.4, 0, 1); R(x, y + 1, w, 9, 'rgba(0,0,0,.6)'); txt(t, x + 3, y + 3, P.red, 5); g.restore(); }
 }
 function lifeInit() {
   bakeCats(); bakeLogo();
@@ -7521,7 +7591,7 @@ function render() {
   if (high.lvl > 0.02) drawHigh();
   ctx.drawImage(scan, 0, 0); ctx.drawImage(vig, 0, 0);
   if (mode === 'play') {
-    const nm = scene.name; R(6, 6, nm.length * 8 + 12, 14, 'rgba(0,0,0,.6)'); txt(nm, 12, 9, P.bone, 8);
+    if (time < sceneNameUntil) { const nm = scene.name; g = ctx; ctx.save(); ctx.globalAlpha = clamp((sceneNameUntil - time) / 0.4, 0, 1); R(6, 6, nm.length * 8 + 12, 14, 'rgba(0,0,0,.6)'); txt(nm, 12, 9, P.bone, 8); ctx.restore(); }
     if (SP.on) drawSmokePicker(); else { drawHotbar(); drawCoinHud(); drawVidaHud(); drawPrompt(); }
     wmDrawHud();
     drawToast();
